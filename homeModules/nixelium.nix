@@ -440,14 +440,99 @@ in
         ${optionalString cfg.profile.unrestricted-ai.enable (readFile ../agents/vm-workflow.md)}
       '';
       programs.claude-code.enableMcpIntegration = true;
+      programs.claude-code.lspServers.bashls.command =
+        "${pkgs.pkgsUnstable.bash-language-server}/bin/bash-language-server";
+      programs.claude-code.lspServers.bashls.args = [ "start" ];
+      programs.claude-code.lspServers.bashls.extensionToLanguage.".bash" = "shellscript";
+      programs.claude-code.lspServers.bashls.extensionToLanguage.".sh" = "shellscript";
+      programs.claude-code.lspServers.basedpyright.command =
+        "${pkgs.pkgsUnstable.basedpyright}/bin/basedpyright-langserver";
+      programs.claude-code.lspServers.basedpyright.args = [ "--stdio" ];
+      programs.claude-code.lspServers.basedpyright.extensionToLanguage.".py" = "python";
+      programs.claude-code.lspServers.basedpyright.extensionToLanguage.".pyi" = "python";
+      programs.claude-code.lspServers.basedpyright.settings.basedpyright.analysis.typeCheckingMode =
+        "standard";
+      programs.claude-code.lspServers.basedpyright.settings.basedpyright.disableOrganizeImports = true;
+      programs.claude-code.lspServers.clangd.command = "${pkgs.pkgsUnstable.clang-tools}/bin/clangd";
+      programs.claude-code.lspServers.clangd.args = [ "--background-index" ];
+      programs.claude-code.lspServers.clangd.extensionToLanguage.".C" = "cpp";
+      programs.claude-code.lspServers.clangd.extensionToLanguage.".H" = "cpp";
+      programs.claude-code.lspServers.clangd.extensionToLanguage.".c" = "c";
+      programs.claude-code.lspServers.clangd.extensionToLanguage.".cc" = "cpp";
+      programs.claude-code.lspServers.clangd.extensionToLanguage.".cpp" = "cpp";
+      programs.claude-code.lspServers.clangd.extensionToLanguage.".cxx" = "cpp";
+      programs.claude-code.lspServers.clangd.extensionToLanguage.".h" = "c";
+      programs.claude-code.lspServers.clangd.extensionToLanguage.".hpp" = "cpp";
+      programs.claude-code.lspServers.clangd.extensionToLanguage.".hxx" = "cpp";
+      programs.claude-code.lspServers.cssls.command =
+        "${pkgs.pkgsUnstable.vscode-langservers-extracted}/bin/vscode-css-language-server";
+      programs.claude-code.lspServers.cssls.args = [ "--stdio" ];
+      programs.claude-code.lspServers.cssls.extensionToLanguage.".css" = "css";
+      programs.claude-code.lspServers.cssls.extensionToLanguage.".less" = "less";
+      programs.claude-code.lspServers.cssls.extensionToLanguage.".scss" = "scss";
+      programs.claude-code.lspServers.dockerls.command =
+        "${pkgs.pkgsUnstable.dockerfile-language-server}/bin/docker-langserver";
+      programs.claude-code.lspServers.dockerls.args = [ "--stdio" ];
+      programs.claude-code.lspServers.dockerls.extensionToLanguage.".dockerfile" = "dockerfile";
+      programs.claude-code.lspServers.gopls.command = "${pkgs.pkgsUnstable.gopls}/bin/gopls";
+      programs.claude-code.lspServers.gopls.args = [ "serve" ];
+      programs.claude-code.lspServers.gopls.extensionToLanguage.".go" = "go";
+      programs.claude-code.lspServers.gopls.settings.gopls.analyses.unusedparams = true;
+      programs.claude-code.lspServers.gopls.settings.gopls.gofumpt = true;
+      programs.claude-code.lspServers.gopls.settings.gopls.staticcheck = true;
+      programs.claude-code.lspServers.hls.command =
+        "${pkgs.pkgsUnstable.haskell-language-server}/bin/haskell-language-server-wrapper";
+      programs.claude-code.lspServers.hls.args = [ "--lsp" ];
+      programs.claude-code.lspServers.hls.extensionToLanguage.".hs" = "haskell";
+      programs.claude-code.lspServers.hls.extensionToLanguage.".lhs" = "lhaskell";
+      programs.claude-code.lspServers.html.command =
+        "${pkgs.pkgsUnstable.vscode-langservers-extracted}/bin/vscode-html-language-server";
+      programs.claude-code.lspServers.html.args = [ "--stdio" ];
+      programs.claude-code.lspServers.html.extensionToLanguage.".htm" = "html";
+      programs.claude-code.lspServers.html.extensionToLanguage.".html" = "html";
+      programs.claude-code.lspServers.lua_ls.command =
+        "${pkgs.lua-language-server}/bin/lua-language-server";
+      programs.claude-code.lspServers.lua_ls.extensionToLanguage.".lua" = "lua";
+      programs.claude-code.lspServers.nixd.command = "${pkgs.pkgsUnstable.nixd}/bin/nixd";
+      programs.claude-code.lspServers.nixd.extensionToLanguage.".nix" = "nix";
+      programs.claude-code.lspServers.nixd.settings.nixd.formatting.command = [
+        "${pkgs.pkgsUnstable.nixfmt}/bin/nixfmt"
+      ];
+      programs.claude-code.lspServers.omnisharp.command =
+        "${pkgs.pkgsUnstable.omnisharp-roslyn}/bin/omnisharp";
+      programs.claude-code.lspServers.omnisharp.args = [ "--languageserver" ];
+      programs.claude-code.lspServers.omnisharp.extensionToLanguage.".cs" = "csharp";
+      programs.claude-code.lspServers.rust_analyzer.command =
+        "${pkgs.fenix.stable.rust-analyzer}/bin/rust-analyzer";
+      programs.claude-code.lspServers.rust_analyzer.extensionToLanguage.".rs" = "rust";
+      programs.claude-code.lspServers.rust_analyzer.settings.rust-analyzer.assist.emitMustUse = true;
+      programs.claude-code.lspServers.rust_analyzer.settings.rust-analyzer.cargo.features = "all";
+      programs.claude-code.lspServers.rust_analyzer.settings.rust-analyzer.imports.granularity.enforce =
+        true;
+      programs.claude-code.lspServers.rust_analyzer.settings.rust-analyzer.imports.preferNoStd = true;
+      programs.claude-code.lspServers.taplo.command = "${pkgs.pkgsUnstable.taplo}/bin/taplo";
+      programs.claude-code.lspServers.taplo.args = [
+        "lsp"
+        "stdio"
+      ];
+      programs.claude-code.lspServers.taplo.extensionToLanguage.".toml" = "toml";
+      programs.claude-code.lspServers.ts_ls.command =
+        "${pkgs.pkgsUnstable.typescript-language-server}/bin/typescript-language-server";
+      programs.claude-code.lspServers.ts_ls.args = [ "--stdio" ];
+      programs.claude-code.lspServers.ts_ls.extensionToLanguage.".cjs" = "javascript";
+      programs.claude-code.lspServers.ts_ls.extensionToLanguage.".cts" = "typescript";
+      programs.claude-code.lspServers.ts_ls.extensionToLanguage.".js" = "javascript";
+      programs.claude-code.lspServers.ts_ls.extensionToLanguage.".jsx" = "javascriptreact";
+      programs.claude-code.lspServers.ts_ls.extensionToLanguage.".mjs" = "javascript";
+      programs.claude-code.lspServers.ts_ls.extensionToLanguage.".mts" = "typescript";
+      programs.claude-code.lspServers.ts_ls.extensionToLanguage.".ts" = "typescript";
+      programs.claude-code.lspServers.ts_ls.extensionToLanguage.".tsx" = "typescriptreact";
       programs.claude-code.settings.alwaysThinkingEnabled = true;
       programs.claude-code.settings.editorMode = "vim";
       programs.claude-code.settings.effortLevel = "high";
-      programs.claude-code.settings.enabledPlugins."clangd-lsp@claude-plugins-official" = true;
       programs.claude-code.settings.enabledPlugins."codex@openai-codex" = true;
       programs.claude-code.settings.enabledPlugins."context7@claude-plugins-official" = true;
       programs.claude-code.settings.enabledPlugins."frontend-design@claude-plugins-official" = true;
-      programs.claude-code.settings.enabledPlugins."rust-analyzer-lsp@claude-plugins-official" = true;
       programs.claude-code.settings.enabledPlugins."swift-lsp@claude-plugins-official" = true;
       programs.claude-code.settings.env.DO_NOT_TRACK = "0";
       programs.claude-code.settings.extraKnownMarketplaces.openai-codex.source.repo =
