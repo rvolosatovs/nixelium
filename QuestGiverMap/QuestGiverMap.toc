@@ -1,0 +1,9 @@
+## Interface: 16001, 16002, 16003, 16100, 16101, 16200
+## Title: Quest Giver Map
+## Notes: Quest givers you can pick a quest up from now, with the quests' levels, on the world map. Data from QuestieDB.
+## Version: 0.2.0
+## Dependencies: QuestieDB
+## SavedVariables: QuestGiverMapDB
+
+Hidden.lua
+QuestGiverMap.lua
