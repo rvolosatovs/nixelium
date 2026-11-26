@@ -22,6 +22,7 @@
     {
       overlays.default = final: prev: {
         wow-forever-quest-giver-map = final.callPackage ./nix/quest-giver-map { inherit questie; };
+        wow-forever-recipe-skill-levels = final.callPackage ./nix/recipe-skill-levels { };
       };
 
       packages = forAllSystems (
@@ -31,6 +32,7 @@
         in
         {
           quest-giver-map = pkgs.wow-forever-quest-giver-map;
+          recipe-skill-levels = pkgs.wow-forever-recipe-skill-levels;
         }
       );
 

@@ -1,0 +1,7 @@
+## Interface: 16001, 16002, 16003, 16100, 16101, 16200
+## Title: Recipe Skill Levels
+## Notes: The skill levels at which a recipe turns yellow, green and grey, on the Professions recipe list tooltip.
+## Version: 0.1.0
+
+Levels.lua
+RecipeSkillLevels.lua
