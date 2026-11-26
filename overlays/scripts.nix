@@ -16,6 +16,43 @@ let
       ${pkgs.git}/bin/git checkout -q "''${base}" && ${pkgs.git}/bin/git branch --merged | grep -v '\*' | ${pkgs.findutils}/bin/xargs -r ${pkgs.git}/bin/git branch -d
     '';
 
+    nix-flake-update-releases = pkgs.writeShellScriptBin "nix-flake-update-releases" ''
+      set -euo pipefail
+
+      flake=''${1:-flake.nix}
+
+      while read -r url <&3; do
+        path=''${url#https://github.com/}
+        repo=$(${pkgs.coreutils}/bin/cut -d/ -f1-2 <<<"$path")
+        rest=''${path#"$repo"/releases/download/}
+        asset=''${rest##*/}
+        tag=''${rest%/*}
+        tag=$(printf '%b' "''${tag//%/\\x}")
+        tag_prefix=''${tag%%[0-9]*}
+        asset_prefix=''${asset%%[0-9]*}
+
+        latest=$(${pkgs.gh}/bin/gh release list -R "$repo" -L 1000 --exclude-drafts --exclude-pre-releases --json tagName -q '.[].tagName' \
+          | ${pkgs.gawk}/bin/awk -v p="$tag_prefix" 'index($0, p) == 1 && substr($0, length(p) + 1, 1) ~ /[0-9]/' \
+          | ${pkgs.coreutils}/bin/sort -V | ${pkgs.coreutils}/bin/tail -n 1)
+        if [ -z "$latest" ] || [ "$latest" = "$tag" ]; then
+          continue
+        fi
+        if [ "$(printf '%s\n%s\n' "$tag" "$latest" | ${pkgs.coreutils}/bin/sort -V | ${pkgs.coreutils}/bin/tail -n 1)" != "$latest" ]; then
+          continue
+        fi
+        new=$(${pkgs.gh}/bin/gh release view -R "$repo" "$latest" --json assets \
+          | ${pkgs.jq}/bin/jq -r --arg p "$asset_prefix" --arg a "$asset" 'def suffix: capture("(?<s>(-[A-Za-z]+)*\\.[A-Za-z0-9]+)$").s; ($a | suffix) as $s | first(.assets[] | select((.name | startswith($p)) and (.name[($p | length):] | test("^[0-9]")) and (.name | suffix) == $s) | .url) // empty')
+
+        if [ -n "$new" ] && [ "$new" != "$url" ]; then
+          content=$(<"$flake")
+          printf '%s\n' "''${content//"file+$url"/"file+$new"}" > "$flake"
+          echo "$asset -> ''${new##*/}"
+        fi
+      done 3< <(${pkgs.gnugrep}/bin/grep -o 'file+https://github.com/[^"]*/releases/download/[^"]*' "$flake" | ${pkgs.gnused}/bin/sed 's/^file+//' | ${pkgs.coreutils}/bin/sort -u)
+
+      ${pkgs.nix}/bin/nix flake lock "$(${pkgs.coreutils}/bin/dirname "$flake")"
+    '';
+
     gh-merge-dependabot = pkgs.writeShellScriptBin "gh-merge-dependabot" ''
       set -euo pipefail
 

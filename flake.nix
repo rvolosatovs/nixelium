@@ -161,6 +161,7 @@
               #install-iso-aarch64-linux
               #install-iso-x86_64-linux
               neovim
+              nix-flake-update-releases
               partition-osmium
               ssh-for-each
               ;
