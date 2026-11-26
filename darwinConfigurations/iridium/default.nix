@@ -1,7 +1,22 @@
 {
   self,
   flake-utils,
+  improved-forever,
+  improved-forever-auction,
+  improved-forever-camp,
+  improved-forever-chat,
+  improved-forever-fishing,
+  improved-forever-immersion,
+  improved-forever-journal,
+  improved-forever-junk,
+  improved-forever-map,
+  improved-forever-minimap,
+  improved-forever-quest-tracker,
+  improved-forever-vibration,
+  improved-forever-wheel,
+  improved-forever-wiki,
   nix-darwin,
+  questie,
   ...
 }:
 with flake-utils.lib.system;
@@ -24,6 +39,23 @@ nix-darwin.lib.darwinSystem {
 
         nixelium.profile.dev.enable = true;
         nixelium.profile.laptop.enable = true;
+        nixelium.wow.forever.addons = [
+          improved-forever
+          improved-forever-auction
+          improved-forever-camp
+          improved-forever-chat
+          improved-forever-fishing
+          improved-forever-immersion
+          improved-forever-journal
+          improved-forever-junk
+          improved-forever-map
+          improved-forever-minimap
+          improved-forever-quest-tracker
+          improved-forever-vibration
+          improved-forever-wheel
+          improved-forever-wiki
+          questie
+        ];
 
         system.stateVersion = 6;
       }
