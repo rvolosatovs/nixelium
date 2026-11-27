@@ -1,6 +1,7 @@
 ## Interface: 16001, 16002, 16003, 16100, 16101, 16200
 ## Title: Nameplate Class Icons
 ## Notes: Players' class and talent spec icons above their nameplates.
+## IconTexture: Interface\Icons\ClassIcon_Warrior
 ## Version: 0.1.0
 
 NameplateClassIcons.lua
