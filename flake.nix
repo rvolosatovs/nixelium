@@ -20,11 +20,7 @@
       ];
     in
     {
-      overlays.default = final: prev: {
-        wow-forever-nameplate-class-icons = final.callPackage ./nix/nameplate-class-icons { };
-        wow-forever-quest-giver-map = final.callPackage ./nix/quest-giver-map { inherit questie; };
-        wow-forever-recipe-skill-levels = final.callPackage ./nix/recipe-skill-levels { };
-      };
+      overlays.default = import ./nix/overlay.nix { inherit questie; };
 
       packages = forAllSystems (
         system:
