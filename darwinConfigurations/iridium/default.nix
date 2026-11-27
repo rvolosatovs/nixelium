@@ -56,6 +56,7 @@ nix-darwin.lib.darwinSystem {
           improved-forever-wiki
           questie
           pkgs.wow-forever-quest-giver-map
+          pkgs.wow-forever-recipe-skill-levels
         ];
 
         system.stateVersion = 6;
