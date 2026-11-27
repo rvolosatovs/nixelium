@@ -24,7 +24,7 @@ nix-darwin.lib.darwinSystem {
   system = aarch64-darwin;
   modules = [
     (
-      { ... }:
+      { pkgs, ... }:
       {
         imports = [ self.darwinModules.default ];
 
@@ -55,6 +55,7 @@ nix-darwin.lib.darwinSystem {
           improved-forever-wheel
           improved-forever-wiki
           questie
+          pkgs.wow-forever-quest-giver-map
         ];
 
         system.stateVersion = 6;

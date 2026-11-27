@@ -26,6 +26,7 @@ let
   install = import ./install.nix inputs;
   quake3 = import ./quake3.nix inputs;
   scripts = import ./scripts.nix inputs;
+  wow-forever = import ./wow-forever inputs;
 
   firefox-addons' = final: prev: {
     firefox-addons = firefox-addons.packages.${final.stdenv.hostPlatform.system};
@@ -97,6 +98,7 @@ in
     quake3
     scripts
     unstable
+    wow-forever
     ;
 
   neovim = neovim';
@@ -119,6 +121,7 @@ in
     infrastructure
     install
     scripts
+    wow-forever
 
     images
 
