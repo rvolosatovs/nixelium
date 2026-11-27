@@ -44,7 +44,7 @@ local PROFESSION_ICONS = {
   [762] = "Spell_Nature_Swiftness",
 }
 
-local DUNGEON_BADGE = { key = "dungeon", texture = "Interface\\Minimap\\Dungeon" }
+local DUNGEON_BADGE = { key = "dungeon", atlas = "Dungeon" }
 
 local QuestGiverMap = { turnedIn = {} }
 _G.QuestGiverMap = QuestGiverMap
@@ -402,7 +402,9 @@ local function InlineIcons(badges)
   local icons = ""
   for _, badge in ipairs(badges) do
     local c = badge.coords
-    if c then
+    if badge.atlas then
+      icons = icons .. format("|A:%s:0:0|a ", badge.atlas)
+    elseif c then
       icons = icons .. format("|T%s:0:0:0:0:256:256:%d:%d:%d:%d|t ", badge.texture, c[1] * 256, c[2] * 256, c[3] * 256,
         c[4] * 256)
     else
@@ -433,7 +435,7 @@ local function Pin(i)
   pin:SetSize(16, 16)
   pin.Icon = pin:CreateTexture(nil, "ARTWORK")
   pin.Icon:SetAllPoints()
-  pin.Icon:SetTexture("Interface\\GossipFrame\\AvailableQuestIcon")
+  pin.Icon:SetAtlas("QuestNormal")
   pin.Badges = {}
   for b = 1, 3 do
     local badge = pin:CreateTexture(nil, "OVERLAY")
@@ -520,8 +522,12 @@ local function Draw()
     for b, badge in ipairs(pin.Badges) do
       local info = data.giver.badges[b]
       if info then
-        badge:SetTexture(info.texture)
-        badge:SetTexCoord(unpack(info.coords or { 0, 1, 0, 1 }))
+        if info.atlas then
+          badge:SetAtlas(info.atlas)
+        else
+          badge:SetTexture(info.texture)
+          badge:SetTexCoord(unpack(info.coords or { 0, 1, 0, 1 }))
+        end
         badge:Show()
       else
         badge:Hide()
