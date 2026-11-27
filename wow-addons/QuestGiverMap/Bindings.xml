@@ -1,0 +1,11 @@
+<Bindings>
+  <Binding name="QUESTGIVERMAP_LOWLEVEL" header="QUESTGIVERMAP" category="ADDONS">
+    QuestGiverMap.ToggleLowLevel()
+  </Binding>
+  <Binding name="QUESTGIVERMAP_LEVELS" category="ADDONS">
+    QuestGiverMap.ToggleLevels()
+  </Binding>
+  <Binding name="QUESTGIVERMAP_SOON" category="ADDONS">
+    QuestGiverMap.ToggleSoon()
+  </Binding>
+</Bindings>
