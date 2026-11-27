@@ -55,6 +55,7 @@ nix-darwin.lib.darwinSystem {
           improved-forever-wheel
           improved-forever-wiki
           questie
+          pkgs.wow-forever-craft-profit
           pkgs.wow-forever-nameplate-class-icons
           pkgs.wow-forever-quest-giver-map
           pkgs.wow-forever-recipe-skill-levels

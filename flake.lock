@@ -109,6 +109,22 @@
         "type": "github"
       }
     },
+    "craft-profit": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795431750,
+        "narHash": "sha256-iLjT2SCI2wB5eAC01VRjAK/96WZ3C2OHbcxBTPiiHDo=",
+        "owner": "Vystery",
+        "repo": "CraftProfit",
+        "rev": "d1c7d0f3674fbc03f82101adb76a56c033688286",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Vystery",
+        "repo": "CraftProfit",
+        "type": "github"
+      }
+    },
     "crane": {
       "locked": {
         "lastModified": 1781825982,
@@ -1421,6 +1437,7 @@
         "base16-shell": "base16-shell",
         "claude-code-nix": "claude-code-nix",
         "codex-cli-nix": "codex-cli-nix",
+        "craft-profit": "craft-profit",
         "determinate": "determinate",
         "fenix": "fenix",
         "firefox-addons": "firefox-addons",

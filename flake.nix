@@ -35,6 +35,8 @@
   inputs.codex-cli-nix.inputs.flake-utils.follows = "flake-utils";
   inputs.codex-cli-nix.inputs.nixpkgs.follows = "nixpkgs-unstable";
   inputs.codex-cli-nix.url = "github:sadjow/codex-cli-nix";
+  inputs.craft-profit.flake = false;
+  inputs.craft-profit.url = "github:Vystery/CraftProfit";
   inputs.determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
   inputs.fenix.url = "github:nix-community/fenix";
   inputs.firefox-addons.inputs.nixpkgs.follows = "nixpkgs-unstable";
