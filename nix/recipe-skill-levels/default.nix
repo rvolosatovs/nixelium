@@ -22,6 +22,7 @@ runCommand "RecipeSkillLevels.zip"
   ''
     cp -r ${../../RecipeSkillLevels} RecipeSkillLevels
     chmod -R u+w RecipeSkillLevels
+    cp ${../../LICENSE} RecipeSkillLevels/LICENSE
     luajit ${./levels.lua} ${skillLineAbility} > RecipeSkillLevels/Levels.lua
     zip -qr $out RecipeSkillLevels
   ''
