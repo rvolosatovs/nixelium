@@ -1,0 +1,108 @@
+--- a/ImprovedForever/Bags.lua
++++ b/ImprovedForever/Bags.lua
+@@ -1,5 +1,6 @@
+ -- L3 (the left stick click, not changeable) cleans up bags while any bag
+--- frame is open. Off in the General tab: IF.db.bagSort = false.
++-- frame or the bank is open, and the bank tab shown with it. Off in the
++-- General tab: IF.db.bagSort = false.
+ local _, IF = ...
+ 
+ local DEFAULT_KEY = "PADLSTICK"
+@@ -37,6 +38,10 @@
+         IF.Print("bag sorting is not available on this client.")
+         return
+     end
++    local bankType = BankFrame and BankFrame:IsShown() and BankFrame.GetActiveBankType and BankFrame:GetActiveBankType()
++    if bankType and C_Container and C_Container.SortBank and C_Bank.FetchNumPurchasedBankTabs(bankType) > 0 then
++        C_Container.SortBank(bankType)
++    end
+     PlaySound(SOUNDKIT and SOUNDKIT.UI_BAG_SORTING_01 or 852)
+ end
+ 
+@@ -100,6 +105,7 @@
+ 
+ local function WatchBagFrames()
+     WatchFrame(_G.ContainerFrameCombinedBags)
++    WatchFrame(_G.BankFrame)
+     local count = NUM_CONTAINER_FRAMES or 13
+     for i = 1, count do
+         WatchFrame(_G["ContainerFrame" .. i])
+@@ -119,3 +125,51 @@
+         UpdateBinding()
+     end
+ end)
++
++-- Square moves the item the game's cursor is on between the bags and the
++-- bank tab shown, while the bank is open and the pad is on a window. Watched,
++-- not taken: on a bag item the game gives Square to (equip, use, read, open:
++-- a right-click, which deposits while the bank is open) it is left to the
++-- game. Off in the General tab: IF.db.bankMove = false.
++local BANK_MOVE_KEY = "PAD3"
++
++local function GameMoves(button, info)
++    if info.hasLoot or (button.IsReadable and button:IsReadable()) then return true end
++    local id = info.itemID
++    return id ~= nil and (C_Item.IsUsableItem(id) or C_Item.IsEquippableItem(id))
++end
++
++local function MoveFocused()
++    local bankType = BankFrame:GetActiveBankType()
++    local nav = _G.SmartNavigation
++    local button = bankType and nav and nav.GetCurrentButton and nav:GetCurrentButton()
++    if not button or CursorHasItem() then return end
++    if button.GetBankTabID and button.GetContainerSlotID then
++        C_Container.UseContainerItem(button:GetBankTabID(), button:GetContainerSlotID())
++        return
++    end
++    if not (button.GetBagID and button.GetID) then return end
++    local bag, slot = button:GetBagID(), button:GetID()
++    local info = C_Container.GetContainerItemInfo(bag, slot)
++    if not info or GameMoves(button, info) then return end
++    local location = ItemLocation:CreateFromBagAndSlot(bag, slot)
++    if BankUtil_IsAccountBankDepositRefundable and BankUtil_IsAccountBankDepositRefundable(location) then
++        IF.Print("that item can still be refunded: move it into the Warband bank with the game's own press.")
++        return
++    end
++    C_Container.UseContainerItem(bag, slot, nil, bankType, false)
++end
++
++local bankWatch = CreateFrame("Frame")
++local bankWasDown = false
++bankWatch:SetScript("OnUpdate", function()
++    if not (IF.db and BankFrame and BankFrame:IsShown() and BankFrame.GetActiveBankType and IsKeyDown) then
++        bankWasDown = false
++        return
++    end
++    local down = IsKeyDown(BANK_MOVE_KEY) and not Modified()
++    if down and not bankWasDown and IF.db.bankMove ~= false and not IF.Binds.InGame() then
++        MoveFocused()
++    end
++    bankWasDown = down
++end)
+--- a/ImprovedForever/General.lua
++++ b/ImprovedForever/General.lua
+@@ -44,7 +44,8 @@
+     end, "Square always attacks")),
+     Item({
+         key = "bagSort", group = "gamepad", label = "L3 cleans up the bags",
+-        tip = "While a bag is open, L3 (the left stick click) sorts the items in your bags. Once they close, "
++        tip = "While a bag or the bank is open, L3 (the left stick click) sorts the items in your bags and the "
++            .. "bank tab you're on. Once they close, "
+             .. "the button does its own job again. The button can't be changed.",
+     }, OnOff(function() return IF.db.bagSort ~= false end, function(on)
+         IF.db.bagSort = on
+@@ -52,6 +53,13 @@
+         IF.UpdateBagBinding()
+     end, "L3 cleans up the bags")),
+     Item({
++        key = "bankMove", group = "gamepad", label = "Square moves items to and from the bank",
++        tip = "While the bank is open, Square moves the item the cursor is on: from your bags into the bank tab "
++            .. "you're on, or from the bank into your bags. The button can't be changed.",
++    }, OnOff(function() return IF.db.bankMove ~= false end, function(on)
++        IF.db.bankMove = on
++    end, "Square moves items to and from the bank")),
++    Item({
+         key = "cornerKeys", group = "gamepad", label = "Touchpad corners from Steam Input",
+         tip = "For SteamOS / Steam Deck with Steam Input on: the game sees an Xbox pad there and no touchpad "
+             .. "finger, so the touchpad's corners come as the numpad keys 7 / 9 / 1 / 3 (the Improved Forever "
+Only in t020/ImprovedForever: General.lua.orig

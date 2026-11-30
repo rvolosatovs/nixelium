@@ -1,7 +1,6 @@
 {
   self,
   flake-utils,
-  improved-forever,
   improved-forever-auction,
   improved-forever-camp,
   improved-forever-chat,
@@ -40,7 +39,7 @@ nix-darwin.lib.darwinSystem {
         nixelium.profile.dev.enable = true;
         nixelium.profile.laptop.enable = true;
         nixelium.wow.forever.addons = [
-          improved-forever
+          pkgs.wow-forever-improved-forever
           improved-forever-auction
           improved-forever-camp
           improved-forever-chat
