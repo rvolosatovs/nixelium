@@ -79,7 +79,8 @@ Starstream and wasm-tokio; project memory adds repo-specific ones.
   `.unwrap()`, `.expect(..)`, `.unwrap_err()`, `.expect_err(..)`,
   `.context(..)` and `.map_err(..)`; `f(x.await)` and
   `assert_eq!(x.await, y)` are fine. Also fine: `let Some(x) = expr? else
-  { .. }` (preferred over a separate binding), and `?` in expression slots of
+  { .. }` (preferred over a separate binding), `for x in expr? { .. }`
+  (no separate binding for the iterator), and `?` in expression slots of
   macros whose expansion `let`-binds them
   (`$decode!(.., _i => self.read_u8().await?)`).
 - Import with `use` instead of qualifying at the call site, preferring
