@@ -14,8 +14,8 @@ hidden.
 
 ## Requirements
 
-[Questie](https://www.curseforge.com/wow/addons/questie), which ships the
-QuestieDB addon this one reads its data from.
+[QuestieDB](https://www.curseforge.com/wow/addons/questiedb), on its own or
+as part of [Questie](https://www.curseforge.com/wow/addons/questie).
 
 ## Options
 
@@ -37,3 +37,12 @@ Pin tooltips also work with the gamepad soft cursor.
 Quest, NPC and object data come from QuestieDB, and the list of quests that
 never show up from Questie's quest blacklist, both by the
 [Questie](https://github.com/Questie/Questie) team.
+
+## License
+
+Copyright © 2023 Romāns Volosatovs
+
+Quest Giver Map is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any
+later version. See [LICENSE](LICENSE).

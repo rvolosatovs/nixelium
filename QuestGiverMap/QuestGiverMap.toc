@@ -4,7 +4,7 @@
 ## IconAtlas: QuestNormal
 ## Version: 0.2.0
 ## Dependencies: QuestieDB
-## X-Curse-Required-Dependencies: questie
+## X-Curse-Required-Dependencies: questiedb
 ## SavedVariables: QuestGiverMapDB
 
 Hidden.lua

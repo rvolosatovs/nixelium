@@ -2,7 +2,7 @@
 
 | Addon                                            | What it does                                                                      |
 | ------------------------------------------------ | --------------------------------------------------------------------------------- |
-| [Quest Giver Map](QuestGiverMap)                 | Quest givers you can pick a quest up from now, on the world map. Needs Questie.   |
+| [Quest Giver Map](QuestGiverMap)                 | Quest givers you can pick a quest up from now, on the world map. Needs QuestieDB. |
 | [Recipe Skill Levels](RecipeSkillLevels)         | A recipe's yellow, green and grey skill levels in the Professions window.         |
 | [Nameplate Class Icons](NameplateClassIcons)     | Class and talent spec icons above other players' nameplates.                      |
 
@@ -50,4 +50,6 @@ repository secret.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE), except Quest Giver Map, which is
+[GPL-3.0-or-later](QuestGiverMap/LICENSE) because it ships data derived from
+Questie.
