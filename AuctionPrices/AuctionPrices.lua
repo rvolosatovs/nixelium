@@ -82,17 +82,27 @@ end)
 frame:RegisterEvent("PLAYER_LOGIN")
 frame:RegisterEvent("AUCTION_HOUSE_SHOW")
 
+local function Age(seconds)
+  if seconds < 3600 then return string.format("%d min ago", seconds / 60) end
+  if seconds < 48 * 3600 then return string.format("%d h ago", seconds / 3600) end
+  return string.format("%d days ago", seconds / 86400)
+end
+
 TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, function(tooltip, data)
   local id = data and data.id
   if not id or (issecretvalue and issecretvalue(id)) then return end
+  if not db or not db.scanned then
+    tooltip:AddDoubleLine("Auction", "|cff808080open the auction house to scan|r", 1, 0.82, 0)
+    return
+  end
   local price = Price(id)
-  if price then tooltip:AddDoubleLine("Auction", Money(price), 1, 0.82, 0, 1, 1, 1) end
+  tooltip:AddDoubleLine("Auction |cff808080" .. Age(time() - db.scanned) .. "|r",
+    price and Money(price) or "|cff808080no listings|r", 1, 0.82, 0, 1, 1, 1)
 end)
 
 EventUtil.ContinueOnAddOnLoaded("Blizzard_Professions", function()
   local form = ProfessionsFrame.CraftingPage.SchematicForm
-  local cost = form.Reagents:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-  cost.ignoreInLayout = true
+  local cost = form:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
   cost:SetPoint("LEFT", form.Reagents.Label, "RIGHT", 6, 0)
   local recipeID
   refresh = function()
