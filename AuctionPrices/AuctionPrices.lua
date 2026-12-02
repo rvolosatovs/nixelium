@@ -2,7 +2,7 @@ local addonName = ...
 
 local REPLICATE_INTERVAL = 15 * 60
 
-local db
+local db, neutral, scanning
 local replicated = 0
 local refresh
 
@@ -47,22 +47,36 @@ local function Replicated()
       if not prices[itemID] or unit < prices[itemID] then prices[itemID] = unit end
     end
   end
-  db.prices = prices
-  db.scanned = time()
+  scanning.prices = prices
+  scanning.scanned = time()
   local items = 0
   for _ in pairs(prices) do items = items + 1 end
-  print(string.format("%s: priced %d items", addonName, items))
+  print(string.format("%s: priced %d items%s", addonName, items, scanning == neutral and " (neutral)" or ""))
   if refresh then refresh() end
 end
 
+local function Store(faction)
+  local key = GetRealmName() .. "-" .. faction
+  AuctionPricesDB[key] = AuctionPricesDB[key] or { prices = {} }
+  return AuctionPricesDB[key]
+end
+
 local function Scan()
+  local faction = UnitFactionGroup("npc")
+  local store = (faction == "Alliance" or faction == "Horde") and Store(faction) or neutral
   local now = time()
   if now - replicated < REPLICATE_INTERVAL then
-    print(string.format("%s: prices are %d min old, next scan in %d min", addonName,
-      math.floor((now - (db.scanned or replicated)) / 60), math.ceil((replicated + REPLICATE_INTERVAL - now) / 60)))
+    local wait = math.ceil((replicated + REPLICATE_INTERVAL - now) / 60)
+    if store.scanned then
+      print(string.format("%s: prices are %d min old, next scan in %d min", addonName,
+        math.floor((now - store.scanned) / 60), wait))
+    else
+      print(string.format("%s: next scan in %d min", addonName, wait))
+    end
     return
   end
   replicated = now
+  scanning = store
   frame:RegisterEvent("REPLICATE_ITEM_LIST_UPDATE")
   C_AuctionHouse.ReplicateItems()
 end
@@ -70,9 +84,8 @@ end
 frame:SetScript("OnEvent", function(_, event)
   if event == "PLAYER_LOGIN" then
     AuctionPricesDB = AuctionPricesDB or {}
-    local key = GetRealmName() .. "-" .. (UnitFactionGroup("player") or "Neutral")
-    AuctionPricesDB[key] = AuctionPricesDB[key] or { prices = {} }
-    db = AuctionPricesDB[key]
+    db = Store(UnitFactionGroup("player") or "Neutral")
+    neutral = Store("Neutral")
   elseif event == "AUCTION_HOUSE_SHOW" then
     Scan()
   elseif event == "REPLICATE_ITEM_LIST_UPDATE" then
@@ -88,16 +101,21 @@ local function Age(seconds)
   return string.format("%d days ago", seconds / 86400)
 end
 
+local function Line(tooltip, label, store, id)
+  local price = store.prices[id]
+  tooltip:AddDoubleLine(label .. " |cff808080" .. Age(time() - store.scanned) .. "|r",
+    price and Money(price) or "|cff808080no listings|r", 1, 0.82, 0, 1, 1, 1)
+end
+
 TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, function(tooltip, data)
   local id = data and data.id
-  if not id or (issecretvalue and issecretvalue(id)) then return end
-  if not db or not db.scanned then
+  if not db or not id or (issecretvalue and issecretvalue(id)) then return end
+  if db.scanned then
+    Line(tooltip, "Auction", db, id)
+  else
     tooltip:AddDoubleLine("Auction", "|cff808080open the auction house to scan|r", 1, 0.82, 0)
-    return
   end
-  local price = Price(id)
-  tooltip:AddDoubleLine("Auction |cff808080" .. Age(time() - db.scanned) .. "|r",
-    price and Money(price) or "|cff808080no listings|r", 1, 0.82, 0, 1, 1, 1)
+  if neutral ~= db and neutral.scanned then Line(tooltip, "Neutral", neutral, id) end
 end)
 
 EventUtil.ContinueOnAddOnLoaded("Blizzard_Professions", function()

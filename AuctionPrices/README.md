@@ -13,5 +13,9 @@ so it works the same with a controller.
   craft: each reagent's cheapest buyout times the quantity needed. Reagents
   nobody is selling, such as vendor-only ones, are counted as unpriced.
 
-Prices are kept per realm and faction. Each scan replaces the previous one, so
-an item with no listings at scan time has no price until it is listed again.
+Prices are kept per realm, separately for your faction's auction house and the
+neutral ones (Booty Bay, Gadgetzan, Everlook), told apart by the auctioneer's
+faction. Tooltips add a `Neutral` line once a neutral auction house has been
+scanned; recipe costs use only your faction's prices. Each scan replaces the
+previous one for that auction house, so an item with no listings at scan time
+has no price until it is listed again.
