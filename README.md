@@ -1,10 +1,11 @@
 # World of Warcraft: Forever addons
 
-| Addon                                            | What it does                                                                      |
-| ------------------------------------------------ | --------------------------------------------------------------------------------- |
-| [Quest Giver Map](QuestGiverMap)                 | Quest givers you can pick a quest up from now, on the world map. Needs QuestieDB. |
-| [Recipe Skill Levels](RecipeSkillLevels)         | A recipe's yellow, green and grey skill levels in the Professions window.         |
-| [Nameplate Class Icons](NameplateClassIcons)     | Class and talent spec icons above other players' nameplates.                      |
+| Addon                                        | What it does                                                                           |
+| -------------------------------------------- | -------------------------------------------------------------------------------------- |
+| [Quest Giver Map](QuestGiverMap)             | Quest givers you can pick a quest up from now, on the world map. Needs QuestieDB.      |
+| [Recipe Skill Levels](RecipeSkillLevels)     | A recipe's yellow, green and grey skill levels in the Professions window.              |
+| [Nameplate Class Icons](NameplateClassIcons) | Class and talent spec icons above other players' nameplates.                           |
+| [Auction Prices](AuctionPrices)              | Auction prices on item tooltips and a recipe's reagent cost in the Professions window. |
 
 ## Installing
 
@@ -19,6 +20,7 @@ With Nix, `overlays.default` provides each addon as a zip,
 nix build .#quest-giver-map
 nix build .#recipe-skill-levels
 nix build .#nameplate-class-icons
+nix build .#auction-prices
 ```
 
 Each zip holds one top-level directory, the addon folder. Some files are
