@@ -22,8 +22,8 @@ vim.filetype.add({
 mini_base16.setup {
     palette = {
         -- TODO: Unify with Nix config
-        base00 = '#1d1f21',
-        base01 = '#282a2e',
+        base00 = '#000000',
+        base01 = '#1d1f21',
         base02 = '#373b41',
         base03 = '#969896',
         base04 = '#b4b7b4',
