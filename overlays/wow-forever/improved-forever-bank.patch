@@ -1,25 +1,30 @@
+diff --git a/ImprovedForever/Bags.lua b/ImprovedForever/Bags.lua
+index 093b582..1af722e 100755
 --- a/ImprovedForever/Bags.lua
 +++ b/ImprovedForever/Bags.lua
-@@ -1,5 +1,6 @@
+@@ -1,5 +1,7 @@
  -- L3 (the left stick click, not changeable) cleans up bags while any bag
 --- frame is open. Off in the General tab: IF.db.bagSort = false.
-+-- frame or the bank is open, and the bank tab shown with it. Off in the
-+-- General tab: IF.db.bagSort = false.
++-- frame is open, or the bank tab shown while the bank is open (not both: a
++-- second sort sent while the first holds the items is refused as locked).
++-- Off in the General tab: IF.db.bagSort = false.
  local _, IF = ...
  
  local DEFAULT_KEY = "PADLSTICK"
-@@ -37,6 +38,10 @@
-         IF.Print("bag sorting is not available on this client.")
-         return
-     end
-+    local bankType = BankFrame and BankFrame:IsShown() and BankFrame.GetActiveBankType and BankFrame:GetActiveBankType()
-+    if bankType and C_Container and C_Container.SortBank and C_Bank.FetchNumPurchasedBankTabs(bankType) > 0 then
-+        C_Container.SortBank(bankType)
-+    end
-     PlaySound(SOUNDKIT and SOUNDKIT.UI_BAG_SORTING_01 or 852)
+@@ -29,7 +31,11 @@ local function Modified()
  end
  
-@@ -100,6 +105,7 @@
+ local function SortAllBags()
+-    if C_Container and C_Container.SortBags then
++    local bankType = BankFrame and BankFrame:IsShown() and BankFrame.GetActiveBankType and BankFrame:GetActiveBankType()
++    if bankType then
++        if C_Bank.FetchNumPurchasedBankTabs(bankType) == 0 then return end
++        C_Container.SortBank(bankType)
++    elseif C_Container and C_Container.SortBags then
+         C_Container.SortBags()
+     elseif SortBags then
+         SortBags()
+@@ -100,6 +106,7 @@ end
  
  local function WatchBagFrames()
      WatchFrame(_G.ContainerFrameCombinedBags)
@@ -27,7 +32,7 @@
      local count = NUM_CONTAINER_FRAMES or 13
      for i = 1, count do
          WatchFrame(_G["ContainerFrame" .. i])
-@@ -119,3 +125,51 @@
+@@ -119,3 +126,51 @@ owner:SetScript("OnEvent", function()
          UpdateBinding()
      end
  end)
@@ -79,30 +84,30 @@
 +    end
 +    bankWasDown = down
 +end)
+diff --git a/ImprovedForever/General.lua b/ImprovedForever/General.lua
+index c93d590..2c7e89e 100755
 --- a/ImprovedForever/General.lua
 +++ b/ImprovedForever/General.lua
-@@ -44,7 +44,8 @@
+@@ -52,13 +52,21 @@ local ITEMS = {
      end, "Square always attacks")),
      Item({
          key = "bagSort", group = "gamepad", label = "L3 cleans up the bags",
 -        tip = "While a bag is open, L3 (the left stick click) sorts the items in your bags. Once they close, "
-+        tip = "While a bag or the bank is open, L3 (the left stick click) sorts the items in your bags and the "
-+            .. "bank tab you're on. Once they close, "
++        tip = "While a bag is open, L3 (the left stick click) sorts the items in your bags, and while the bank "
++            .. "is open, the bank tab you're on. Once they close, "
              .. "the button does its own job again. The button can't be changed.",
      }, OnOff(function() return IF.db.bagSort ~= false end, function(on)
          IF.db.bagSort = on
-@@ -52,6 +53,13 @@
+         IF.db.bagSortKey = nil
          IF.UpdateBagBinding()
      end, "L3 cleans up the bags")),
-     Item({
++    Item({
 +        key = "bankMove", group = "gamepad", label = "Square moves items to and from the bank",
 +        tip = "While the bank is open, Square moves the item the cursor is on: from your bags into the bank tab "
 +            .. "you're on, or from the bank into your bags. The button can't be changed.",
 +    }, OnOff(function() return IF.db.bankMove ~= false end, function(on)
 +        IF.db.bankMove = on
 +    end, "Square moves items to and from the bank")),
-+    Item({
+     Item({
          key = "cornerKeys", group = "gamepad", label = "Touchpad corners from Steam Input",
          tip = "For SteamOS / Steam Deck with Steam Input on: the game sees an Xbox pad there and no touchpad "
-             .. "finger, so the touchpad's corners come as the numpad keys 7 / 9 / 1 / 3 (the Improved Forever "
-Only in t020/ImprovedForever: General.lua.orig
