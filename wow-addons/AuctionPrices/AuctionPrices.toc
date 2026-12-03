@@ -1,0 +1,8 @@
+## Interface: 16001, 16002, 16003, 16100, 16101, 16200
+## Title: Auction Prices
+## Notes: Auction house prices on item tooltips, and what a recipe's reagents cost in the Professions window.
+## IconTexture: Interface\Icons\INV_Misc_Coin_01
+## Version: 0.1.0
+## SavedVariables: AuctionPricesDB
+
+AuctionPrices.lua

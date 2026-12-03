@@ -28,6 +28,7 @@
           pkgs = nixpkgs.legacyPackages.${system}.extend self.overlays.default;
         in
         {
+          auction-prices = pkgs.wow-forever-auction-prices;
           nameplate-class-icons = pkgs.wow-forever-nameplate-class-icons;
           quest-giver-map = pkgs.wow-forever-quest-giver-map;
           recipe-skill-levels = pkgs.wow-forever-recipe-skill-levels;

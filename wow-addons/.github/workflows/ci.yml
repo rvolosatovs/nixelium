@@ -1,0 +1,17 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v31
+      - run: nix fmt -- --ci
+      - run: nix flake check -L
+      - run: nix build -L .#auction-prices .#nameplate-class-icons .#quest-giver-map .#recipe-skill-levels
+      - run: nix shell nixpkgs#luajit -c sh -c 'for f in */*.lua; do luajit -bl "$f" > /dev/null || exit 1; done'
