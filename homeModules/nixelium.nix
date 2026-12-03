@@ -73,6 +73,19 @@ let
   exec = cmd: "exec '${cmd}'";
   lockCmd = "${pkgs.swaylock}/bin/swaylock -t -f -F -i ${config.home.homeDirectory}/pictures/lock";
   typeStdin = "${pkgs.ydotool}/bin/ydotool type --file -";
+
+  tintedShellScript =
+    let
+      from = schemes.${cfg.base24.theme};
+      to = cfg.base24.colors;
+      names = attrNames from;
+      slashed = c: "${substring 0 2 c}/${substring 2 2 c}/${substring 4 2 c}";
+    in
+    pkgs.writeText "base24-${cfg.base24.theme}.sh" (
+      replaceStrings (map (n: slashed from.${n}) names ++ map (n: from.${n}) names) (
+        map (n: slashed to.${n}) names ++ map (n: to.${n}) names
+      ) (readFile "${tinted-shell}/scripts/base24-${cfg.base24.theme}.sh")
+    );
 in
 {
   options.nixelium.user.email = mkOption {
@@ -250,6 +263,11 @@ in
     on disposable hosts (VMs, sandboxes) where there is no host state worth protecting'';
   config = mkMerge [
     {
+      nixelium.base24.colors.base00 = mkDefault "000000";
+      nixelium.base24.colors.base01 = mkDefault "1d1f21";
+      nixelium.base24.colors.base10 = mkDefault "000000";
+      nixelium.base24.colors.base11 = mkDefault "000000";
+
       gtk.colorScheme = "dark";
       gtk.font.name = "Fira Sans";
       gtk.font.package = pkgs.fira;
@@ -963,7 +981,7 @@ in
             direnv allow
           }
 
-          source '${tinted-shell}/scripts/base24-${cfg.base24.theme}.sh'
+          source '${tintedShellScript}'
 
           zstyle ':completion:*' completer _complete _correct _approximate
           zstyle ':completion:*' completer _expand_alias _complete _approximate
