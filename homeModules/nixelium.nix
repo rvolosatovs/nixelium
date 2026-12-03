@@ -95,7 +95,7 @@ in
   };
 
   options.nixelium.base24.theme = mkOption {
-    type = types.str;
+    type = types.enum (attrNames schemes);
     example = "tomorrow-night";
     default = "tomorrow-night";
     description = "Base24 theme name";
@@ -1255,6 +1255,14 @@ in
       xresources.properties."*.base0D" = "#${cfg.base24.colors.base0D}";
       xresources.properties."*.base0E" = "#${cfg.base24.colors.base0E}";
       xresources.properties."*.base0F" = "#${cfg.base24.colors.base0F}";
+      xresources.properties."*.base10" = "#${cfg.base24.colors.base10}";
+      xresources.properties."*.base11" = "#${cfg.base24.colors.base11}";
+      xresources.properties."*.base12" = "#${cfg.base24.colors.base12}";
+      xresources.properties."*.base13" = "#${cfg.base24.colors.base13}";
+      xresources.properties."*.base14" = "#${cfg.base24.colors.base14}";
+      xresources.properties."*.base15" = "#${cfg.base24.colors.base15}";
+      xresources.properties."*.base16" = "#${cfg.base24.colors.base16}";
+      xresources.properties."*.base17" = "#${cfg.base24.colors.base17}";
       xresources.properties."*.color0" = "#${cfg.base24.colors.base00}";
       xresources.properties."*.color1" = "#${cfg.base24.colors.base08}";
       xresources.properties."*.color2" = "#${cfg.base24.colors.base0B}";
