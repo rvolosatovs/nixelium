@@ -582,37 +582,37 @@
     "improved-forever": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-MXx8kcxQR8GveF4D3VijR0/4lfVBLPWj7P0VbicSLa8=",
+        "narHash": "sha256-kVrVYoqsLQi/bqOWe7erJx3aDw8YewzzHfozBkoZuOM=",
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Core-v0.20.1/ImprovedForever-0.20.1.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Core-v0.21.0/ImprovedForever-0.21.0.zip"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Core-v0.20.1/ImprovedForever-0.20.1.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Core-v0.21.0/ImprovedForever-0.21.0.zip"
       }
     },
     "improved-forever-auction": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-oYQMk9JNBEQfkzZRDwyjYAYXsGs7qZZTE9no9CrTiWc=",
+        "narHash": "sha256-NeRuoY3Bg6XFuFAFMcoPXqUthO2SqZzlXg06DkP6UwY=",
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Auction-v0.10.1/ImprovedForever_Auction-0.10.1.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Auction-v0.10.3/ImprovedForever_Auction-0.10.3.zip"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Auction-v0.10.1/ImprovedForever_Auction-0.10.1.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Auction-v0.10.3/ImprovedForever_Auction-0.10.3.zip"
       }
     },
     "improved-forever-camp": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-BBdgZrY4xDPS6mSUts43AxRDQ1Xijej9v2Pp6dE0yk8=",
+        "narHash": "sha256-hZ9p/5BGh+7uhlgaXSnivn73TfXjvr3SBEyLq1hzks0=",
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Camp-v0.2.0/ImprovedForever_Camp-0.2.0.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Camp-v0.2.1/ImprovedForever_Camp-0.2.1.zip"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Camp-v0.2.0/ImprovedForever_Camp-0.2.0.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Camp-v0.2.1/ImprovedForever_Camp-0.2.1.zip"
       }
     },
     "improved-forever-chat": {
@@ -642,13 +642,13 @@
     "improved-forever-immersion": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-KLXEw+Od5g6uJUYOb2LxSakANELtnxgXu2ucyEgLYig=",
+        "narHash": "sha256-fvyu3Joy650BknZgvNPRBa89HWU9KNYnbV/nmgxmBmk=",
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Immersion-v0.14.0/ImprovedForever_Immersion-0.14.0.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Immersion-v0.15.0/ImprovedForever_Immersion-0.15.0.zip"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Immersion-v0.14.0/ImprovedForever_Immersion-0.14.0.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Immersion-v0.15.0/ImprovedForever_Immersion-0.15.0.zip"
       }
     },
     "improved-forever-journal": {
@@ -726,25 +726,25 @@
     "improved-forever-wheel": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-vw58ABD7N19fTrpkJb8C7/lRfVHdI1dyO9UCPpCqK5Q=",
+        "narHash": "sha256-Qjnh74K3DQ4zDi4zxVcvV179QeVkYSHIb1+6/qIIilc=",
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Wheel-v0.13.1/ImprovedForever_Wheel-0.13.1.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Wheel-v0.13.2/ImprovedForever_Wheel-0.13.2.zip"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Wheel-v0.13.1/ImprovedForever_Wheel-0.13.1.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Wheel-v0.13.2/ImprovedForever_Wheel-0.13.2.zip"
       }
     },
     "improved-forever-wiki": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-APVH6tUdF1D5PUMWjiNIYVAne0wWQfkxhT8Gb+jRWpE=",
+        "narHash": "sha256-YVCnRdT06huLXV1kEChTOPsFNUbdag5dlmhlbKYlh1A=",
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Wiki-v0.9.0/ImprovedForever_Wiki-0.9.0.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Wiki-v0.10.0/ImprovedForever_Wiki-0.10.0.zip"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Wiki-v0.9.0/ImprovedForever_Wiki-0.9.0.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Wiki-v0.10.0/ImprovedForever_Wiki-0.10.0.zip"
       }
     },
     "ioquake3-mac-install": {
@@ -1423,13 +1423,13 @@
     "questie": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-gekNN9Fi6wG1q2X/u2+l7EWNy1HnUgcyMev1TKFovqk=",
+        "narHash": "sha256-RUYyszzqJWaUKQF4k1lC7lEuSBlmwiY10v9fp+ZrQoo=",
         "type": "file",
-        "url": "https://github.com/Questie/Questie/releases/download/bundle/v12.15.0%2Bv1.1.6/Questie-v12.15.0%2Bv1.1.6.zip"
+        "url": "https://github.com/Questie/Questie/releases/download/bundle/v12.18.0%2Bv1.1.10/Questie-v12.18.0%2Bv1.1.10.zip"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/Questie/Questie/releases/download/bundle/v12.15.0%2Bv1.1.6/Questie-v12.15.0%2Bv1.1.6.zip"
+        "url": "https://github.com/Questie/Questie/releases/download/bundle/v12.18.0%2Bv1.1.10/Questie-v12.18.0%2Bv1.1.10.zip"
       }
     },
     "root": {
