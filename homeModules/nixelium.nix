@@ -724,7 +724,7 @@ in
       programs.kitty.settings.color12 = "#${cfg.base24.colors.base16}";
       programs.kitty.settings.color13 = "#${cfg.base24.colors.base17}";
       programs.kitty.settings.color14 = "#${cfg.base24.colors.base15}";
-      programs.kitty.settings.color15 = "#${cfg.base24.colors.base05}";
+      programs.kitty.settings.color15 = "#${cfg.base24.colors.base07}";
       programs.kitty.settings.color16 = "#${cfg.base24.colors.base09}";
       programs.kitty.settings.color17 = "#${cfg.base24.colors.base0F}";
       programs.kitty.settings.color18 = "#${cfg.base24.colors.base01}";
@@ -1264,12 +1264,12 @@ in
       xresources.properties."*.color6" = "#${cfg.base24.colors.base0C}";
       xresources.properties."*.color7" = "#${cfg.base24.colors.base05}";
       xresources.properties."*.color8" = "#${cfg.base24.colors.base03}";
-      xresources.properties."*.color9" = "#${cfg.base24.colors.base08}";
-      xresources.properties."*.color10" = "#${cfg.base24.colors.base0B}";
-      xresources.properties."*.color11" = "#${cfg.base24.colors.base0A}";
-      xresources.properties."*.color12" = "#${cfg.base24.colors.base0D}";
-      xresources.properties."*.color13" = "#${cfg.base24.colors.base0E}";
-      xresources.properties."*.color14" = "#${cfg.base24.colors.base0C}";
+      xresources.properties."*.color9" = "#${cfg.base24.colors.base12}";
+      xresources.properties."*.color10" = "#${cfg.base24.colors.base14}";
+      xresources.properties."*.color11" = "#${cfg.base24.colors.base13}";
+      xresources.properties."*.color12" = "#${cfg.base24.colors.base16}";
+      xresources.properties."*.color13" = "#${cfg.base24.colors.base17}";
+      xresources.properties."*.color14" = "#${cfg.base24.colors.base15}";
       xresources.properties."*.color15" = "#${cfg.base24.colors.base07}";
       xresources.properties."*.color16" = "#${cfg.base24.colors.base09}";
       xresources.properties."*.color17" = "#${cfg.base24.colors.base0F}";
