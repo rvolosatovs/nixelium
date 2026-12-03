@@ -1,4 +1,4 @@
-{ base16-shell, nixlib, ... }:
+{ nixlib, tinted-shell, ... }:
 {
   config,
   lib,
@@ -27,6 +27,14 @@ let
   schemes.tomorrow-night.base0D = "81a2be";
   schemes.tomorrow-night.base0E = "b294bb";
   schemes.tomorrow-night.base0F = "a3685a";
+  schemes.tomorrow-night.base10 = "080909";
+  schemes.tomorrow-night.base11 = "2d3135";
+  schemes.tomorrow-night.base12 = "e74c3c";
+  schemes.tomorrow-night.base13 = "f7dc6f";
+  schemes.tomorrow-night.base14 = "b8d4b3";
+  schemes.tomorrow-night.base15 = "95d3ce";
+  schemes.tomorrow-night.base16 = "85c1e9";
+  schemes.tomorrow-night.base17 = "d7a3ca";
 
   rust =
     with pkgs.fenix;
@@ -86,107 +94,155 @@ in
     default = "rvolosatovs";
   };
 
-  options.nixelium.base16.theme = mkOption {
+  options.nixelium.base24.theme = mkOption {
     type = types.str;
     example = "tomorrow-night";
     default = "tomorrow-night";
-    description = "Base16 theme name";
+    description = "Base24 theme name";
   };
 
-  options.nixelium.base16.colors.base00 = mkOption {
+  options.nixelium.base24.colors.base00 = mkOption {
     type = types.str;
     visible = false;
-    default = schemes.${cfg.base16.theme}.base00;
+    default = schemes.${cfg.base24.theme}.base00;
   };
 
-  options.nixelium.base16.colors.base01 = mkOption {
+  options.nixelium.base24.colors.base01 = mkOption {
     type = types.str;
     visible = false;
-    default = schemes.${cfg.base16.theme}.base01;
+    default = schemes.${cfg.base24.theme}.base01;
   };
 
-  options.nixelium.base16.colors.base02 = mkOption {
+  options.nixelium.base24.colors.base02 = mkOption {
     type = types.str;
     visible = false;
-    default = schemes.${cfg.base16.theme}.base02;
+    default = schemes.${cfg.base24.theme}.base02;
   };
 
-  options.nixelium.base16.colors.base03 = mkOption {
+  options.nixelium.base24.colors.base03 = mkOption {
     type = types.str;
     visible = false;
-    default = schemes.${cfg.base16.theme}.base03;
+    default = schemes.${cfg.base24.theme}.base03;
   };
 
-  options.nixelium.base16.colors.base04 = mkOption {
+  options.nixelium.base24.colors.base04 = mkOption {
     type = types.str;
     visible = false;
-    default = schemes.${cfg.base16.theme}.base04;
+    default = schemes.${cfg.base24.theme}.base04;
   };
 
-  options.nixelium.base16.colors.base05 = mkOption {
+  options.nixelium.base24.colors.base05 = mkOption {
     type = types.str;
     visible = false;
-    default = schemes.${cfg.base16.theme}.base05;
+    default = schemes.${cfg.base24.theme}.base05;
   };
 
-  options.nixelium.base16.colors.base06 = mkOption {
+  options.nixelium.base24.colors.base06 = mkOption {
     type = types.str;
     visible = false;
-    default = schemes.${cfg.base16.theme}.base06;
+    default = schemes.${cfg.base24.theme}.base06;
   };
 
-  options.nixelium.base16.colors.base07 = mkOption {
+  options.nixelium.base24.colors.base07 = mkOption {
     type = types.str;
     visible = false;
-    default = schemes.${cfg.base16.theme}.base07;
+    default = schemes.${cfg.base24.theme}.base07;
   };
 
-  options.nixelium.base16.colors.base08 = mkOption {
+  options.nixelium.base24.colors.base08 = mkOption {
     type = types.str;
     visible = false;
-    default = schemes.${cfg.base16.theme}.base08;
+    default = schemes.${cfg.base24.theme}.base08;
   };
 
-  options.nixelium.base16.colors.base09 = mkOption {
+  options.nixelium.base24.colors.base09 = mkOption {
     type = types.str;
     visible = false;
-    default = schemes.${cfg.base16.theme}.base09;
+    default = schemes.${cfg.base24.theme}.base09;
   };
 
-  options.nixelium.base16.colors.base0A = mkOption {
+  options.nixelium.base24.colors.base0A = mkOption {
     type = types.str;
     visible = false;
-    default = schemes.${cfg.base16.theme}.base0A;
+    default = schemes.${cfg.base24.theme}.base0A;
   };
 
-  options.nixelium.base16.colors.base0B = mkOption {
+  options.nixelium.base24.colors.base0B = mkOption {
     type = types.str;
     visible = false;
-    default = schemes.${cfg.base16.theme}.base0B;
+    default = schemes.${cfg.base24.theme}.base0B;
   };
 
-  options.nixelium.base16.colors.base0C = mkOption {
+  options.nixelium.base24.colors.base0C = mkOption {
     type = types.str;
     visible = false;
-    default = schemes.${cfg.base16.theme}.base0C;
+    default = schemes.${cfg.base24.theme}.base0C;
   };
 
-  options.nixelium.base16.colors.base0D = mkOption {
+  options.nixelium.base24.colors.base0D = mkOption {
     type = types.str;
     visible = false;
-    default = schemes.${cfg.base16.theme}.base0D;
+    default = schemes.${cfg.base24.theme}.base0D;
   };
 
-  options.nixelium.base16.colors.base0E = mkOption {
+  options.nixelium.base24.colors.base0E = mkOption {
     type = types.str;
     visible = false;
-    default = schemes.${cfg.base16.theme}.base0E;
+    default = schemes.${cfg.base24.theme}.base0E;
   };
 
-  options.nixelium.base16.colors.base0F = mkOption {
+  options.nixelium.base24.colors.base0F = mkOption {
     type = types.str;
     visible = false;
-    default = schemes.${cfg.base16.theme}.base0F;
+    default = schemes.${cfg.base24.theme}.base0F;
+  };
+
+  options.nixelium.base24.colors.base10 = mkOption {
+    type = types.str;
+    visible = false;
+    default = schemes.${cfg.base24.theme}.base10;
+  };
+
+  options.nixelium.base24.colors.base11 = mkOption {
+    type = types.str;
+    visible = false;
+    default = schemes.${cfg.base24.theme}.base11;
+  };
+
+  options.nixelium.base24.colors.base12 = mkOption {
+    type = types.str;
+    visible = false;
+    default = schemes.${cfg.base24.theme}.base12;
+  };
+
+  options.nixelium.base24.colors.base13 = mkOption {
+    type = types.str;
+    visible = false;
+    default = schemes.${cfg.base24.theme}.base13;
+  };
+
+  options.nixelium.base24.colors.base14 = mkOption {
+    type = types.str;
+    visible = false;
+    default = schemes.${cfg.base24.theme}.base14;
+  };
+
+  options.nixelium.base24.colors.base15 = mkOption {
+    type = types.str;
+    visible = false;
+    default = schemes.${cfg.base24.theme}.base15;
+  };
+
+  options.nixelium.base24.colors.base16 = mkOption {
+    type = types.str;
+    visible = false;
+    default = schemes.${cfg.base24.theme}.base16;
+  };
+
+  options.nixelium.base24.colors.base17 = mkOption {
+    type = types.str;
+    visible = false;
+    default = schemes.${cfg.base24.theme}.base17;
   };
   options.nixelium.profile.unrestricted-ai.enable = mkEnableOption ''
     coding-agent CLIs (Claude Code, Codex, Gemini) running in their least-restrictive
@@ -651,49 +707,49 @@ in
 
       programs.htop.enable = true;
 
-      # Colors based on https://github.com/kdrag0n/base16-kitty/blob/742d0326db469cae2b77ede3e10bedc323a41547/templates/default-256.mustache#L3-L42
-      programs.kitty.settings.color0 = "#${cfg.base16.colors.base00}";
-      programs.kitty.settings.color1 = "#${cfg.base16.colors.base08}";
-      programs.kitty.settings.color2 = "#${cfg.base16.colors.base0B}";
-      programs.kitty.settings.color3 = "#${cfg.base16.colors.base0A}";
-      programs.kitty.settings.color4 = "#${cfg.base16.colors.base0D}";
-      programs.kitty.settings.color5 = "#${cfg.base16.colors.base0E}";
-      programs.kitty.settings.color6 = "#${cfg.base16.colors.base0C}";
-      programs.kitty.settings.color7 = "#${cfg.base16.colors.base05}";
-      programs.kitty.settings.color8 = "#${cfg.base16.colors.base03}";
-      programs.kitty.settings.color9 = "#${cfg.base16.colors.base08}";
+      # Colors based on https://github.com/tinted-theming/tinted-terminal/blob/405e4e2f978ed8f668d3adbf4f013e3683b44bf0/templates/kitty-base24.mustache#L41-L67
+      programs.kitty.settings.color0 = "#${cfg.base24.colors.base00}";
+      programs.kitty.settings.color1 = "#${cfg.base24.colors.base08}";
+      programs.kitty.settings.color2 = "#${cfg.base24.colors.base0B}";
+      programs.kitty.settings.color3 = "#${cfg.base24.colors.base0A}";
+      programs.kitty.settings.color4 = "#${cfg.base24.colors.base0D}";
+      programs.kitty.settings.color5 = "#${cfg.base24.colors.base0E}";
+      programs.kitty.settings.color6 = "#${cfg.base24.colors.base0C}";
+      programs.kitty.settings.color7 = "#${cfg.base24.colors.base05}";
+      programs.kitty.settings.color8 = "#${cfg.base24.colors.base03}";
+      programs.kitty.settings.color9 = "#${cfg.base24.colors.base12}";
 
-      programs.kitty.settings.color10 = "#${cfg.base16.colors.base0B}";
-      programs.kitty.settings.color11 = "#${cfg.base16.colors.base0A}";
-      programs.kitty.settings.color12 = "#${cfg.base16.colors.base0D}";
-      programs.kitty.settings.color13 = "#${cfg.base16.colors.base0E}";
-      programs.kitty.settings.color14 = "#${cfg.base16.colors.base0C}";
-      programs.kitty.settings.color15 = "#${cfg.base16.colors.base05}";
-      programs.kitty.settings.color16 = "#${cfg.base16.colors.base09}";
-      programs.kitty.settings.color17 = "#${cfg.base16.colors.base0F}";
-      programs.kitty.settings.color18 = "#${cfg.base16.colors.base01}";
-      programs.kitty.settings.color19 = "#${cfg.base16.colors.base02}";
-      programs.kitty.settings.color20 = "#${cfg.base16.colors.base04}";
-      programs.kitty.settings.color21 = "#${cfg.base16.colors.base06}";
+      programs.kitty.settings.color10 = "#${cfg.base24.colors.base14}";
+      programs.kitty.settings.color11 = "#${cfg.base24.colors.base13}";
+      programs.kitty.settings.color12 = "#${cfg.base24.colors.base16}";
+      programs.kitty.settings.color13 = "#${cfg.base24.colors.base17}";
+      programs.kitty.settings.color14 = "#${cfg.base24.colors.base15}";
+      programs.kitty.settings.color15 = "#${cfg.base24.colors.base05}";
+      programs.kitty.settings.color16 = "#${cfg.base24.colors.base09}";
+      programs.kitty.settings.color17 = "#${cfg.base24.colors.base0F}";
+      programs.kitty.settings.color18 = "#${cfg.base24.colors.base01}";
+      programs.kitty.settings.color19 = "#${cfg.base24.colors.base02}";
+      programs.kitty.settings.color20 = "#${cfg.base24.colors.base04}";
+      programs.kitty.settings.color21 = "#${cfg.base24.colors.base06}";
 
-      programs.kitty.settings.active_border_color = "#${cfg.base16.colors.base03}";
-      programs.kitty.settings.active_tab_background = "#${cfg.base16.colors.base00}";
-      programs.kitty.settings.active_tab_foreground = "#${cfg.base16.colors.base05}";
-      programs.kitty.settings.background = "#${cfg.base16.colors.base00}";
-      programs.kitty.settings.cursor = "#${cfg.base16.colors.base05}";
+      programs.kitty.settings.active_border_color = "#${cfg.base24.colors.base03}";
+      programs.kitty.settings.active_tab_background = "#${cfg.base24.colors.base00}";
+      programs.kitty.settings.active_tab_foreground = "#${cfg.base24.colors.base05}";
+      programs.kitty.settings.background = "#${cfg.base24.colors.base00}";
+      programs.kitty.settings.cursor = "#${cfg.base24.colors.base05}";
       programs.kitty.settings.cursor_blink_interval = 0;
       programs.kitty.settings.cursor_shape = "underline";
       programs.kitty.settings.disable_ligatures = "cursor";
-      programs.kitty.settings.foreground = "#${cfg.base16.colors.base05}";
+      programs.kitty.settings.foreground = "#${cfg.base24.colors.base05}";
       programs.kitty.settings.hide_window_decorations = true;
-      programs.kitty.settings.inactive_border_color = "#${cfg.base16.colors.base01}";
-      programs.kitty.settings.inactive_tab_background = "#${cfg.base16.colors.base01}";
-      programs.kitty.settings.inactive_tab_foreground = "#${cfg.base16.colors.base04}";
+      programs.kitty.settings.inactive_border_color = "#${cfg.base24.colors.base01}";
+      programs.kitty.settings.inactive_tab_background = "#${cfg.base24.colors.base01}";
+      programs.kitty.settings.inactive_tab_foreground = "#${cfg.base24.colors.base04}";
       programs.kitty.settings.macos_option_as_alt = true;
-      programs.kitty.settings.selection_background = "#${cfg.base16.colors.base05}";
-      programs.kitty.settings.selection_foreground = "#${cfg.base16.colors.base00}";
+      programs.kitty.settings.selection_background = "#${cfg.base24.colors.base05}";
+      programs.kitty.settings.selection_foreground = "#${cfg.base24.colors.base00}";
       programs.kitty.settings.tab_bar_edge = "top";
-      programs.kitty.settings.url_color = "#${cfg.base16.colors.base04}";
+      programs.kitty.settings.url_color = "#${cfg.base24.colors.base04}";
 
       programs.kitty.font.name = "Fira Code";
       programs.kitty.font.package = pkgs.fira-code;
@@ -843,30 +899,30 @@ in
       programs.waybar.systemd.enable = true;
       programs.waybar.systemd.targets = [ "sway-session.target" ];
 
-      programs.zathura.options.completion-bg = "#${cfg.base16.colors.base02}";
-      programs.zathura.options.completion-fg = "#${cfg.base16.colors.base0C}";
-      programs.zathura.options.completion-highlight-bg = "#${cfg.base16.colors.base0C}";
-      programs.zathura.options.completion-highlight-fg = "#${cfg.base16.colors.base02}";
-      programs.zathura.options.default-bg = "#${cfg.base16.colors.base00}";
-      programs.zathura.options.default-fg = "#${cfg.base16.colors.base01}";
-      programs.zathura.options.highlight-active-color = "#${cfg.base16.colors.base0D}";
-      programs.zathura.options.highlight-color = "#${cfg.base16.colors.base0A}";
-      programs.zathura.options.index-active-bg = "#${cfg.base16.colors.base0D}";
-      programs.zathura.options.inputbar-bg = "#${cfg.base16.colors.base00}";
-      programs.zathura.options.inputbar-fg = "#${cfg.base16.colors.base05}";
-      programs.zathura.options.notification-bg = "#${cfg.base16.colors.base0B}";
-      programs.zathura.options.notification-error-bg = "#${cfg.base16.colors.base08}";
-      programs.zathura.options.notification-error-fg = "#${cfg.base16.colors.base00}";
-      programs.zathura.options.notification-fg = "#${cfg.base16.colors.base00}";
-      programs.zathura.options.notification-warning-bg = "#${cfg.base16.colors.base08}";
-      programs.zathura.options.notification-warning-fg = "#${cfg.base16.colors.base00}";
+      programs.zathura.options.completion-bg = "#${cfg.base24.colors.base02}";
+      programs.zathura.options.completion-fg = "#${cfg.base24.colors.base0C}";
+      programs.zathura.options.completion-highlight-bg = "#${cfg.base24.colors.base0C}";
+      programs.zathura.options.completion-highlight-fg = "#${cfg.base24.colors.base02}";
+      programs.zathura.options.default-bg = "#${cfg.base24.colors.base00}";
+      programs.zathura.options.default-fg = "#${cfg.base24.colors.base01}";
+      programs.zathura.options.highlight-active-color = "#${cfg.base24.colors.base0D}";
+      programs.zathura.options.highlight-color = "#${cfg.base24.colors.base0A}";
+      programs.zathura.options.index-active-bg = "#${cfg.base24.colors.base0D}";
+      programs.zathura.options.inputbar-bg = "#${cfg.base24.colors.base00}";
+      programs.zathura.options.inputbar-fg = "#${cfg.base24.colors.base05}";
+      programs.zathura.options.notification-bg = "#${cfg.base24.colors.base0B}";
+      programs.zathura.options.notification-error-bg = "#${cfg.base24.colors.base08}";
+      programs.zathura.options.notification-error-fg = "#${cfg.base24.colors.base00}";
+      programs.zathura.options.notification-fg = "#${cfg.base24.colors.base00}";
+      programs.zathura.options.notification-warning-bg = "#${cfg.base24.colors.base08}";
+      programs.zathura.options.notification-warning-fg = "#${cfg.base24.colors.base00}";
       programs.zathura.options.recolor = true;
-      programs.zathura.options.recolor-darkcolor = "#${cfg.base16.colors.base06}";
+      programs.zathura.options.recolor-darkcolor = "#${cfg.base24.colors.base06}";
       programs.zathura.options.recolor-keephue = true;
-      programs.zathura.options.recolor-lightcolor = "#${cfg.base16.colors.base00}";
+      programs.zathura.options.recolor-lightcolor = "#${cfg.base24.colors.base00}";
       programs.zathura.options.selection-clipboard = "clipboard";
-      programs.zathura.options.statusbar-bg = "#${cfg.base16.colors.base01}";
-      programs.zathura.options.statusbar-fg = "#${cfg.base16.colors.base04}";
+      programs.zathura.options.statusbar-bg = "#${cfg.base24.colors.base01}";
+      programs.zathura.options.statusbar-fg = "#${cfg.base24.colors.base04}";
 
       programs.zsh.autocd = true;
       programs.zsh.cdpath = [
@@ -907,7 +963,7 @@ in
             direnv allow
           }
 
-          base16_tomorrow-night
+          source '${tinted-shell}/scripts/base24-${cfg.base24.theme}.sh'
 
           zstyle ':completion:*' completer _complete _correct _approximate
           zstyle ':completion:*' completer _expand_alias _complete _approximate
@@ -933,12 +989,6 @@ in
         ''
       ];
 
-      programs.zsh.plugins = [
-        {
-          name = "base16-shell";
-          src = base16-shell;
-        }
-      ];
       programs.zsh.sessionVariables.KEYTIMEOUT = "1";
       programs.zsh.shellAliases.bd = "popd";
       programs.zsh.shellAliases.dh = "dirs -v";
@@ -956,17 +1006,17 @@ in
       services.gpg-agent.maxCacheTtl = 43200;
       services.gpg-agent.maxCacheTtlSsh = 43200;
 
-      services.mako.settings."urgency=high".background-color = "#${cfg.base16.colors.base00}";
-      services.mako.settings."urgency=high".border-color = "#${cfg.base16.colors.base0D}";
-      services.mako.settings."urgency=high".text-color = "#${cfg.base16.colors.base08}";
-      services.mako.settings."urgency=low".background-color = "#${cfg.base16.colors.base00}";
-      services.mako.settings."urgency=low".border-color = "#${cfg.base16.colors.base0D}";
-      services.mako.settings."urgency=low".text-color = "#${cfg.base16.colors.base0A}";
-      services.mako.settings.background-color = "#${cfg.base16.colors.base00}";
-      services.mako.settings.border-color = "#${cfg.base16.colors.base0D}";
+      services.mako.settings."urgency=high".background-color = "#${cfg.base24.colors.base00}";
+      services.mako.settings."urgency=high".border-color = "#${cfg.base24.colors.base0D}";
+      services.mako.settings."urgency=high".text-color = "#${cfg.base24.colors.base08}";
+      services.mako.settings."urgency=low".background-color = "#${cfg.base24.colors.base00}";
+      services.mako.settings."urgency=low".border-color = "#${cfg.base24.colors.base0D}";
+      services.mako.settings."urgency=low".text-color = "#${cfg.base24.colors.base0A}";
+      services.mako.settings.background-color = "#${cfg.base24.colors.base00}";
+      services.mako.settings.border-color = "#${cfg.base24.colors.base0D}";
       services.mako.settings.default-timeout = 5000;
       services.mako.settings.font = "monospace 10";
-      services.mako.settings.text-color = "#${cfg.base16.colors.base05}";
+      services.mako.settings.text-color = "#${cfg.base24.colors.base05}";
 
       services.swayidle.events = [
         {
@@ -989,34 +1039,34 @@ in
       wayland.windowManager.sway.checkConfig = false;
       wayland.windowManager.sway.config.bars = [ ];
       # Based on https://github.com/khamer/base16-i3/blob/78292138812a3f88c3fc4794f615f5b36b0b6d7c/templates/default.mustache#L41-L48
-      wayland.windowManager.sway.config.colors.background = "#${cfg.base16.colors.base07}";
-      wayland.windowManager.sway.config.colors.focused.background = "#${cfg.base16.colors.base0D}";
-      wayland.windowManager.sway.config.colors.focused.border = "#${cfg.base16.colors.base05}";
-      wayland.windowManager.sway.config.colors.focused.childBorder = "#${cfg.base16.colors.base0C}";
-      wayland.windowManager.sway.config.colors.focused.indicator = "#${cfg.base16.colors.base0D}";
-      wayland.windowManager.sway.config.colors.focused.text = "#${cfg.base16.colors.base00}";
+      wayland.windowManager.sway.config.colors.background = "#${cfg.base24.colors.base07}";
+      wayland.windowManager.sway.config.colors.focused.background = "#${cfg.base24.colors.base0D}";
+      wayland.windowManager.sway.config.colors.focused.border = "#${cfg.base24.colors.base05}";
+      wayland.windowManager.sway.config.colors.focused.childBorder = "#${cfg.base24.colors.base0C}";
+      wayland.windowManager.sway.config.colors.focused.indicator = "#${cfg.base24.colors.base0D}";
+      wayland.windowManager.sway.config.colors.focused.text = "#${cfg.base24.colors.base00}";
       wayland.windowManager.sway.config.colors.focusedInactive.background =
-        "#${cfg.base16.colors.base01}";
-      wayland.windowManager.sway.config.colors.focusedInactive.border = "#${cfg.base16.colors.base01}";
+        "#${cfg.base24.colors.base01}";
+      wayland.windowManager.sway.config.colors.focusedInactive.border = "#${cfg.base24.colors.base01}";
       wayland.windowManager.sway.config.colors.focusedInactive.childBorder =
-        "#${cfg.base16.colors.base01}";
-      wayland.windowManager.sway.config.colors.focusedInactive.indicator = "#${cfg.base16.colors.base03}";
-      wayland.windowManager.sway.config.colors.focusedInactive.text = "#${cfg.base16.colors.base05}";
-      wayland.windowManager.sway.config.colors.placeholder.background = "#${cfg.base16.colors.base00}";
-      wayland.windowManager.sway.config.colors.placeholder.border = "#${cfg.base16.colors.base00}";
-      wayland.windowManager.sway.config.colors.placeholder.childBorder = "#${cfg.base16.colors.base00}";
-      wayland.windowManager.sway.config.colors.placeholder.indicator = "#${cfg.base16.colors.base00}";
-      wayland.windowManager.sway.config.colors.placeholder.text = "#${cfg.base16.colors.base05}";
-      wayland.windowManager.sway.config.colors.unfocused.background = "#${cfg.base16.colors.base00}";
-      wayland.windowManager.sway.config.colors.unfocused.border = "#${cfg.base16.colors.base01}";
-      wayland.windowManager.sway.config.colors.unfocused.childBorder = "#${cfg.base16.colors.base01}";
-      wayland.windowManager.sway.config.colors.unfocused.indicator = "#${cfg.base16.colors.base01}";
-      wayland.windowManager.sway.config.colors.unfocused.text = "#${cfg.base16.colors.base05}";
-      wayland.windowManager.sway.config.colors.urgent.background = "#${cfg.base16.colors.base08}";
-      wayland.windowManager.sway.config.colors.urgent.border = "#${cfg.base16.colors.base08}";
-      wayland.windowManager.sway.config.colors.urgent.childBorder = "#${cfg.base16.colors.base08}";
-      wayland.windowManager.sway.config.colors.urgent.indicator = "#${cfg.base16.colors.base08}";
-      wayland.windowManager.sway.config.colors.urgent.text = "#${cfg.base16.colors.base00}";
+        "#${cfg.base24.colors.base01}";
+      wayland.windowManager.sway.config.colors.focusedInactive.indicator = "#${cfg.base24.colors.base03}";
+      wayland.windowManager.sway.config.colors.focusedInactive.text = "#${cfg.base24.colors.base05}";
+      wayland.windowManager.sway.config.colors.placeholder.background = "#${cfg.base24.colors.base00}";
+      wayland.windowManager.sway.config.colors.placeholder.border = "#${cfg.base24.colors.base00}";
+      wayland.windowManager.sway.config.colors.placeholder.childBorder = "#${cfg.base24.colors.base00}";
+      wayland.windowManager.sway.config.colors.placeholder.indicator = "#${cfg.base24.colors.base00}";
+      wayland.windowManager.sway.config.colors.placeholder.text = "#${cfg.base24.colors.base05}";
+      wayland.windowManager.sway.config.colors.unfocused.background = "#${cfg.base24.colors.base00}";
+      wayland.windowManager.sway.config.colors.unfocused.border = "#${cfg.base24.colors.base01}";
+      wayland.windowManager.sway.config.colors.unfocused.childBorder = "#${cfg.base24.colors.base01}";
+      wayland.windowManager.sway.config.colors.unfocused.indicator = "#${cfg.base24.colors.base01}";
+      wayland.windowManager.sway.config.colors.unfocused.text = "#${cfg.base24.colors.base05}";
+      wayland.windowManager.sway.config.colors.urgent.background = "#${cfg.base24.colors.base08}";
+      wayland.windowManager.sway.config.colors.urgent.border = "#${cfg.base24.colors.base08}";
+      wayland.windowManager.sway.config.colors.urgent.childBorder = "#${cfg.base24.colors.base08}";
+      wayland.windowManager.sway.config.colors.urgent.indicator = "#${cfg.base24.colors.base08}";
+      wayland.windowManager.sway.config.colors.urgent.text = "#${cfg.base24.colors.base00}";
 
       wayland.windowManager.sway.config.floating.criteria = [
         { app_id = "^mpv$"; }
@@ -1138,39 +1188,39 @@ in
       xdg.configFile."godot/text_editor_themes/base16.tet".text = ''
         [color_theme]
 
-        background_color="ff${cfg.base16.colors.base00}"
-        base_type_color="ff${cfg.base16.colors.base0C}"
-        brace_mismatch_color="ff${cfg.base16.colors.base08}"
-        breakpoint_color="30${cfg.base16.colors.base0A}"
-        caret_background_color="ff${cfg.base16.colors.base05}"
-        caret_color="ff${cfg.base16.colors.base05}"
-        code_folding_color="ff${cfg.base16.colors.base04}"
-        comment_color="ff${cfg.base16.colors.base03}"
-        completion_background_color="ff${cfg.base16.colors.base01}"
-        completion_existing_color="40${cfg.base16.colors.base03}"
-        completion_font_color="ff${cfg.base16.colors.base04}"
-        completion_scroll_color="ff${cfg.base16.colors.base04}"
-        completion_selected_color="90${cfg.base16.colors.base02}"
-        current_line_color="25${cfg.base16.colors.base03}"
-        engine_type_color="ff${cfg.base16.colors.base0A}"
-        function_color="ff${cfg.base16.colors.base0D}"
-        gdscript/function_definition_color="ff${cfg.base16.colors.base0D}"
-        gdscript/node_path_color="ff${cfg.base16.colors.base0F}"
-        keyword_color="ff${cfg.base16.colors.base0E}"
-        line_length_guideline_color="ff${cfg.base16.colors.base01}"
-        line_number_color="ff${cfg.base16.colors.base03}"
+        background_color="ff${cfg.base24.colors.base00}"
+        base_type_color="ff${cfg.base24.colors.base0C}"
+        brace_mismatch_color="ff${cfg.base24.colors.base08}"
+        breakpoint_color="30${cfg.base24.colors.base0A}"
+        caret_background_color="ff${cfg.base24.colors.base05}"
+        caret_color="ff${cfg.base24.colors.base05}"
+        code_folding_color="ff${cfg.base24.colors.base04}"
+        comment_color="ff${cfg.base24.colors.base03}"
+        completion_background_color="ff${cfg.base24.colors.base01}"
+        completion_existing_color="40${cfg.base24.colors.base03}"
+        completion_font_color="ff${cfg.base24.colors.base04}"
+        completion_scroll_color="ff${cfg.base24.colors.base04}"
+        completion_selected_color="90${cfg.base24.colors.base02}"
+        current_line_color="25${cfg.base24.colors.base03}"
+        engine_type_color="ff${cfg.base24.colors.base0A}"
+        function_color="ff${cfg.base24.colors.base0D}"
+        gdscript/function_definition_color="ff${cfg.base24.colors.base0D}"
+        gdscript/node_path_color="ff${cfg.base24.colors.base0F}"
+        keyword_color="ff${cfg.base24.colors.base0E}"
+        line_length_guideline_color="ff${cfg.base24.colors.base01}"
+        line_number_color="ff${cfg.base24.colors.base03}"
         mark_color="40ff5555"
-        member_variable_color="ff${cfg.base16.colors.base08}"
-        number_color="ff${cfg.base16.colors.base09}"
-        safe_line_number_color="ff${cfg.base16.colors.base04}"
-        search_result_border_color="30${cfg.base16.colors.base0A}"
-        search_result_color="30${cfg.base16.colors.base0A}"
-        selection_color="90${cfg.base16.colors.base02}"
-        string_color="ff${cfg.base16.colors.base0B}"
-        symbol_color="ff${cfg.base16.colors.base05}"
-        text_color="ff${cfg.base16.colors.base05}"
-        text_selected_color="ff${cfg.base16.colors.base05}"
-        word_highlighted_color="25${cfg.base16.colors.base05}"
+        member_variable_color="ff${cfg.base24.colors.base08}"
+        number_color="ff${cfg.base24.colors.base09}"
+        safe_line_number_color="ff${cfg.base24.colors.base04}"
+        search_result_border_color="30${cfg.base24.colors.base0A}"
+        search_result_color="30${cfg.base24.colors.base0A}"
+        selection_color="90${cfg.base24.colors.base02}"
+        string_color="ff${cfg.base24.colors.base0B}"
+        symbol_color="ff${cfg.base24.colors.base05}"
+        text_color="ff${cfg.base24.colors.base05}"
+        text_selected_color="ff${cfg.base24.colors.base05}"
+        word_highlighted_color="25${cfg.base24.colors.base05}"
       '';
       xdg.configFile."user-dirs.locale".text = "en_US";
 
@@ -1188,48 +1238,48 @@ in
       xdg.userDirs.setSessionVariables = false;
       # TODO: Set MIME
 
-      xresources.properties."*.background" = "#${cfg.base16.colors.base00}";
-      xresources.properties."*.base00" = "#${cfg.base16.colors.base00}";
-      xresources.properties."*.base01" = "#${cfg.base16.colors.base01}";
-      xresources.properties."*.base02" = "#${cfg.base16.colors.base02}";
-      xresources.properties."*.base03" = "#${cfg.base16.colors.base03}";
-      xresources.properties."*.base04" = "#${cfg.base16.colors.base04}";
-      xresources.properties."*.base05" = "#${cfg.base16.colors.base05}";
-      xresources.properties."*.base06" = "#${cfg.base16.colors.base06}";
-      xresources.properties."*.base07" = "#${cfg.base16.colors.base07}";
-      xresources.properties."*.base08" = "#${cfg.base16.colors.base08}";
-      xresources.properties."*.base09" = "#${cfg.base16.colors.base09}";
-      xresources.properties."*.base0A" = "#${cfg.base16.colors.base0A}";
-      xresources.properties."*.base0B" = "#${cfg.base16.colors.base0B}";
-      xresources.properties."*.base0C" = "#${cfg.base16.colors.base0C}";
-      xresources.properties."*.base0D" = "#${cfg.base16.colors.base0D}";
-      xresources.properties."*.base0E" = "#${cfg.base16.colors.base0E}";
-      xresources.properties."*.base0F" = "#${cfg.base16.colors.base0F}";
-      xresources.properties."*.color0" = "#${cfg.base16.colors.base00}";
-      xresources.properties."*.color1" = "#${cfg.base16.colors.base08}";
-      xresources.properties."*.color2" = "#${cfg.base16.colors.base0B}";
-      xresources.properties."*.color3" = "#${cfg.base16.colors.base0A}";
-      xresources.properties."*.color4" = "#${cfg.base16.colors.base0D}";
-      xresources.properties."*.color5" = "#${cfg.base16.colors.base0E}";
-      xresources.properties."*.color6" = "#${cfg.base16.colors.base0C}";
-      xresources.properties."*.color7" = "#${cfg.base16.colors.base05}";
-      xresources.properties."*.color8" = "#${cfg.base16.colors.base03}";
-      xresources.properties."*.color9" = "#${cfg.base16.colors.base08}";
-      xresources.properties."*.color10" = "#${cfg.base16.colors.base0B}";
-      xresources.properties."*.color11" = "#${cfg.base16.colors.base0A}";
-      xresources.properties."*.color12" = "#${cfg.base16.colors.base0D}";
-      xresources.properties."*.color13" = "#${cfg.base16.colors.base0E}";
-      xresources.properties."*.color14" = "#${cfg.base16.colors.base0C}";
-      xresources.properties."*.color15" = "#${cfg.base16.colors.base07}";
-      xresources.properties."*.color16" = "#${cfg.base16.colors.base09}";
-      xresources.properties."*.color17" = "#${cfg.base16.colors.base0F}";
-      xresources.properties."*.color18" = "#${cfg.base16.colors.base01}";
-      xresources.properties."*.color19" = "#${cfg.base16.colors.base02}";
-      xresources.properties."*.color20" = "#${cfg.base16.colors.base04}";
-      xresources.properties."*.color21" = "#${cfg.base16.colors.base06}";
-      xresources.properties."*.cursorColor" = "#${cfg.base16.colors.base05}";
-      xresources.properties."*.foreground" = "#${cfg.base16.colors.base05}";
-      xresources.properties."ssh-askpass*background" = "#${cfg.base16.colors.base00}";
+      xresources.properties."*.background" = "#${cfg.base24.colors.base00}";
+      xresources.properties."*.base00" = "#${cfg.base24.colors.base00}";
+      xresources.properties."*.base01" = "#${cfg.base24.colors.base01}";
+      xresources.properties."*.base02" = "#${cfg.base24.colors.base02}";
+      xresources.properties."*.base03" = "#${cfg.base24.colors.base03}";
+      xresources.properties."*.base04" = "#${cfg.base24.colors.base04}";
+      xresources.properties."*.base05" = "#${cfg.base24.colors.base05}";
+      xresources.properties."*.base06" = "#${cfg.base24.colors.base06}";
+      xresources.properties."*.base07" = "#${cfg.base24.colors.base07}";
+      xresources.properties."*.base08" = "#${cfg.base24.colors.base08}";
+      xresources.properties."*.base09" = "#${cfg.base24.colors.base09}";
+      xresources.properties."*.base0A" = "#${cfg.base24.colors.base0A}";
+      xresources.properties."*.base0B" = "#${cfg.base24.colors.base0B}";
+      xresources.properties."*.base0C" = "#${cfg.base24.colors.base0C}";
+      xresources.properties."*.base0D" = "#${cfg.base24.colors.base0D}";
+      xresources.properties."*.base0E" = "#${cfg.base24.colors.base0E}";
+      xresources.properties."*.base0F" = "#${cfg.base24.colors.base0F}";
+      xresources.properties."*.color0" = "#${cfg.base24.colors.base00}";
+      xresources.properties."*.color1" = "#${cfg.base24.colors.base08}";
+      xresources.properties."*.color2" = "#${cfg.base24.colors.base0B}";
+      xresources.properties."*.color3" = "#${cfg.base24.colors.base0A}";
+      xresources.properties."*.color4" = "#${cfg.base24.colors.base0D}";
+      xresources.properties."*.color5" = "#${cfg.base24.colors.base0E}";
+      xresources.properties."*.color6" = "#${cfg.base24.colors.base0C}";
+      xresources.properties."*.color7" = "#${cfg.base24.colors.base05}";
+      xresources.properties."*.color8" = "#${cfg.base24.colors.base03}";
+      xresources.properties."*.color9" = "#${cfg.base24.colors.base08}";
+      xresources.properties."*.color10" = "#${cfg.base24.colors.base0B}";
+      xresources.properties."*.color11" = "#${cfg.base24.colors.base0A}";
+      xresources.properties."*.color12" = "#${cfg.base24.colors.base0D}";
+      xresources.properties."*.color13" = "#${cfg.base24.colors.base0E}";
+      xresources.properties."*.color14" = "#${cfg.base24.colors.base0C}";
+      xresources.properties."*.color15" = "#${cfg.base24.colors.base07}";
+      xresources.properties."*.color16" = "#${cfg.base24.colors.base09}";
+      xresources.properties."*.color17" = "#${cfg.base24.colors.base0F}";
+      xresources.properties."*.color18" = "#${cfg.base24.colors.base01}";
+      xresources.properties."*.color19" = "#${cfg.base24.colors.base02}";
+      xresources.properties."*.color20" = "#${cfg.base24.colors.base04}";
+      xresources.properties."*.color21" = "#${cfg.base24.colors.base06}";
+      xresources.properties."*.cursorColor" = "#${cfg.base24.colors.base05}";
+      xresources.properties."*.foreground" = "#${cfg.base24.colors.base05}";
+      xresources.properties."ssh-askpass*background" = "#${cfg.base24.colors.base00}";
     }
     (mkIf pkgs.stdenv.hostPlatform.isLinux {
       home.packages = [

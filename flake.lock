@@ -32,22 +32,6 @@
         "type": "github"
       }
     },
-    "base16-shell": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1663053609,
-        "narHash": "sha256-X89FsG9QICDw3jZvOCB/KsPBVOLUeE7xN3VCtf0DD3E=",
-        "owner": "chriskempson",
-        "repo": "base16-shell",
-        "rev": "588691ba71b47e75793ed9edfcfaa058326a6f41",
-        "type": "github"
-      },
-      "original": {
-        "owner": "chriskempson",
-        "repo": "base16-shell",
-        "type": "github"
-      }
-    },
     "bdwgc": {
       "flake": false,
       "locked": {
@@ -1434,7 +1418,6 @@
     },
     "root": {
       "inputs": {
-        "base16-shell": "base16-shell",
         "claude-code-nix": "claude-code-nix",
         "codex-cli-nix": "codex-cli-nix",
         "craft-profit": "craft-profit",
@@ -1472,6 +1455,7 @@
         "slack-darwin-aarch64": "slack-darwin-aarch64",
         "sops-nix": "sops-nix",
         "spotify-darwin-aarch64": "spotify-darwin-aarch64",
+        "tinted-shell": "tinted-shell",
         "tree-sitter-cedar": "tree-sitter-cedar",
         "wit-deps": "wit-deps",
         "yabai-status": "yabai-status"
@@ -1739,6 +1723,22 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "tinted-shell": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795933162,
+        "narHash": "sha256-n5F6iSW28Y68rPTcydghYJnKOHe2SGfDE9S992OJi9k=",
+        "owner": "tinted-theming",
+        "repo": "tinted-shell",
+        "rev": "e13e5017c8d6bd76edb9cef9e0b7c4f7f4e8435d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "tinted-theming",
+        "repo": "tinted-shell",
         "type": "github"
       }
     },

@@ -28,8 +28,6 @@
     "cache.flakehub.com-3:hJuILl5sVK4iKm86JzgdXW12Y2Hwd5G07qKtHTOcDCM="
   ];
 
-  inputs.base16-shell.flake = false;
-  inputs.base16-shell.url = "github:chriskempson/base16-shell";
   inputs.claude-code-nix.inputs.nixpkgs.follows = "nixpkgs-unstable";
   inputs.claude-code-nix.url = "github:sadjow/claude-code-nix";
   inputs.codex-cli-nix.inputs.flake-utils.follows = "flake-utils";
@@ -97,6 +95,8 @@
   inputs.sops-nix.url = "github:Mic92/sops-nix";
   inputs.spotify-darwin-aarch64.flake = false;
   inputs.spotify-darwin-aarch64.url = "file+https://download.scdn.co/SpotifyARM64.dmg";
+  inputs.tinted-shell.flake = false;
+  inputs.tinted-shell.url = "github:tinted-theming/tinted-shell";
   inputs.tree-sitter-cedar.flake = false;
   inputs.tree-sitter-cedar.url = "github:DuskSystems/tree-sitter-cedar";
   inputs.wit-deps.url = "github:bytecodealliance/wit-deps/v0.6.0";
