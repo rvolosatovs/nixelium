@@ -12,6 +12,11 @@ so it works the same with a controller.
 - **Recipes:** in the Professions window, next to `Reagents`, the cost of one
   craft: each reagent's cheapest buyout times the quantity needed. Reagents
   nobody is selling, such as vendor-only ones, are counted as unpriced.
+- **Vendor markup:** in the auction house's browse results, left of each
+  price, how much more the cheapest listing costs than a vendor pays for the
+  item, in green when it costs less. Handy for picking up upgrades you can
+  wear and then sell back to a vendor for nearly what you paid. Items vendors
+  don't buy show nothing.
 
 Prices are kept per realm, separately for your faction's auction house and the
 neutral ones (Booty Bay, Gadgetzan, Everlook), told apart by the auctioneer's

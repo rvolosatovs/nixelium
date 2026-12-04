@@ -142,3 +142,49 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_Professions", function()
     refresh()
   end)
 end)
+
+local labels = setmetatable({}, { __mode = "k" })
+local rows = setmetatable({}, { __mode = "k" })
+
+local function Coins(copper)
+  local gold = math.floor(copper / 10000)
+  local silver = math.floor(copper / 100) % 100
+  if gold > 0 then
+    return string.format("%d|cffffd700g|r %d|cffc7c7cfs|r", gold, silver)
+  end
+  if silver > 0 then
+    return string.format("%d|cffc7c7cfs|r %d|cffeda55fc|r", silver, copper % 100)
+  end
+  return string.format("%d|cffeda55fc|r", copper)
+end
+
+local function ShowMarkup(label, itemID, price)
+  local vendor = select(11, C_Item.GetItemInfo(itemID))
+  if not vendor or vendor == 0 then return end
+  local markup = price - vendor
+  if markup > 0 then
+    label:SetTextColor(1, 1, 1)
+    label:SetText("+" .. Coins(markup))
+  else
+    label:SetTextColor(0.1, 1, 0.1)
+    label:SetText("-" .. Coins(-markup))
+  end
+end
+
+EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
+  hooksecurefunc(AuctionHouseTableCellMinPriceMixin, "Populate", function(cell, rowData)
+    local label = labels[cell]
+    if not label then
+      label = cell:CreateFontString(nil, "OVERLAY", "NumberFontNormalSmall")
+      label:SetPoint("LEFT")
+      labels[cell] = label
+    end
+    label:SetText("")
+    rows[cell] = rowData
+    local itemID = rowData.itemKey and rowData.itemKey.itemID
+    if not itemID or rowData.totalQuantity == 0 or not rowData.minPrice then return end
+    Item:CreateFromItemID(itemID):ContinueOnItemLoad(function()
+      if rows[cell] == rowData then ShowMarkup(label, itemID, rowData.minPrice) end
+    end)
+  end)
+end)
