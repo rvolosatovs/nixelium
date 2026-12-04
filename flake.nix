@@ -41,7 +41,7 @@
   inputs.home-manager.inputs.nixpkgs.follows = "nixpkgs-nixos";
   inputs.home-manager.url = "github:nix-community/home-manager/release-26.05";
   inputs.improved-forever.flake = false;
-  inputs.improved-forever.url = "file+https://github.com/markgravity/ImprovedForever/releases/download/Core-v0.21.0/ImprovedForever-0.21.0.zip";
+  inputs.improved-forever.url = "file+https://github.com/markgravity/ImprovedForever/releases/download/Core-v0.21.1/ImprovedForever-0.21.1.zip";
   inputs.improved-forever-auction.flake = false;
   inputs.improved-forever-auction.url = "file+https://github.com/markgravity/ImprovedForever/releases/download/Auction-v0.10.3/ImprovedForever_Auction-0.10.3.zip";
   inputs.improved-forever-camp.flake = false;
