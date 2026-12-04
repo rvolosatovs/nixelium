@@ -1,11 +1,11 @@
 # World of Warcraft: Forever addons
 
-| Addon                                        | What it does                                                                           |
-| -------------------------------------------- | -------------------------------------------------------------------------------------- |
-| [Quest Giver Map](QuestGiverMap)             | Quest givers you can pick a quest up from now, on the world map. Needs QuestieDB.      |
-| [Recipe Skill Levels](RecipeSkillLevels)     | A recipe's yellow, green and grey skill levels in the Professions window.              |
-| [Nameplate Class Icons](NameplateClassIcons) | Class and talent spec icons above other players' nameplates.                           |
-| [Auction Prices](AuctionPrices)              | Auction prices on item tooltips and a recipe's reagent cost in the Professions window. |
+| Addon                                        | What it does                                                                                                                |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| [Quest Giver Map](QuestGiverMap)             | Quest givers you can pick a quest up from now, on the world map. Needs QuestieDB.                                           |
+| [Recipe Skill Levels](RecipeSkillLevels)     | A recipe's yellow, green and grey skill levels in the Professions window.                                                   |
+| [Nameplate Class Icons](NameplateClassIcons) | Class and talent spec icons above other players' nameplates.                                                                |
+| [Auction Prices](AuctionPrices)              | Auction prices on item tooltips, a recipe's reagent cost in the Professions window, and auctions' markup over vendor price. |
 
 ## Installing
 
