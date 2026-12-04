@@ -9,6 +9,12 @@ so it works the same with a controller.
 - **Tooltips:** every item shows an `Auction` line with how long ago the last
   scan ran and the cheapest buyout per item it found, `no listings` if it
   found none, or a reminder to open the auction house if no scan has run.
+- **Disenchanting:** green, blue and purple weapons and armor also show a
+  `Disenchant` line: what disenchanting them yields on average, priced at the
+  cheapest buyout of each dust, essence, shard and crystal. Results nobody is
+  selling are counted as unpriced. The odds are the classic disenchanting
+  tables, hardcoded, so the line also shows on the few items that can't be
+  disenchanted.
 - **Recipes:** in the Professions window, next to `Reagents`, the cost of one
   craft: each reagent's cheapest buyout times the quantity needed. Reagents
   nobody is selling, such as vendor-only ones, are counted as unpriced.

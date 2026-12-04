@@ -107,6 +107,66 @@ local function Line(tooltip, label, store, id)
     price and Money(price) or "|cff808080no listings|r", 1, 0.82, 0, 1, 1, 1)
 end
 
+local DISENCHANT = {
+  [Enum.ItemQuality.Uncommon] = {
+    min = 5,
+    { 15, { 10940, 1.5, 0.8, 0.2 }, { 10938, 1.5, 0.2, 0.8 } },
+    { 20, { 10940, 2.5, 0.75, 0.2 }, { 10939, 1.5, 0.2, 0.75 }, { 10978, 1, 0.05 } },
+    { 25, { 10940, 5, 0.75, 0.15 }, { 10998, 1.5, 0.15, 0.75 }, { 10978, 1, 0.1 } },
+    { 30, { 11083, 1.5, 0.75, 0.2 }, { 11082, 1.5, 0.2, 0.75 }, { 11084, 1, 0.05 } },
+    { 35, { 11083, 3.5, 0.75, 0.2 }, { 11134, 1.5, 0.2, 0.75 }, { 11138, 1, 0.05 } },
+    { 40, { 11137, 1.5, 0.75, 0.2 }, { 11135, 1.5, 0.2, 0.75 }, { 11139, 1, 0.05 } },
+    { 45, { 11137, 3.5, 0.75, 0.2 }, { 11174, 1.5, 0.2, 0.75 }, { 11177, 1, 0.05 } },
+    { 50, { 11176, 1.5, 0.75, 0.2 }, { 11175, 1.5, 0.2, 0.75 }, { 11178, 1, 0.05 } },
+    { 55, { 11176, 3.5, 0.75, 0.22 }, { 16202, 1.5, 0.2, 0.75 }, { 14343, 1, 0.05, 0.03 } },
+    { 60, { 16204, 1.5, 0.75, 0.22 }, { 16203, 1.5, 0.2, 0.75 }, { 14344, 1, 0.05, 0.03 } },
+    { 99, { 16204, 3.5, 0.75, 0.22 }, { 16203, 2.5, 0.2, 0.75 }, { 14344, 1, 0.05, 0.03 } },
+  },
+  [Enum.ItemQuality.Rare] = {
+    min = 5,
+    { 25, { 10978, 1, 1 } },
+    { 30, { 11084, 1, 1 } },
+    { 35, { 11138, 1, 1 } },
+    { 40, { 11139, 1, 1 } },
+    { 45, { 11177, 1, 1 } },
+    { 50, { 11178, 1, 1 } },
+    { 55, { 14343, 1, 1 } },
+    { 99, { 14344, 1, 0.995 }, { 20725, 1, 0.005 } },
+  },
+  [Enum.ItemQuality.Epic] = {
+    min = 40,
+    { 45, { 11177, 3, 1 } },
+    { 50, { 11178, 3, 1 } },
+    { 55, { 14343, 3, 1 } },
+    { 60, { 20725, 1, 1 } },
+    { 99, { 20725, 1.5, 1 } },
+  },
+}
+
+local function Disenchant(id)
+  local _, _, quality, level, _, _, _, _, _, _, _, class = C_Item.GetItemInfo(id)
+  if class ~= Enum.ItemClass.Armor and class ~= Enum.ItemClass.Weapon then return end
+  local brackets = DISENCHANT[quality]
+  if not brackets or level < brackets.min then return end
+  for _, bracket in ipairs(brackets) do
+    if level <= bracket[1] then
+      local total, priced, missing = 0, 0, 0
+      for i = 2, #bracket do
+        local item, quantity, armor, weapon = unpack(bracket[i])
+        local chance = class == Enum.ItemClass.Weapon and weapon or armor
+        local price = Price(item)
+        if price then
+          total = total + price * quantity * chance
+          priced = priced + 1
+        else
+          missing = missing + 1
+        end
+      end
+      return total, priced, missing
+    end
+  end
+end
+
 TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, function(tooltip, data)
   local id = data and data.id
   if not db or not id or (issecretvalue and issecretvalue(id)) then return end
@@ -116,6 +176,18 @@ TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, function(tool
     tooltip:AddDoubleLine("Auction", "|cff808080open the auction house to scan|r", 1, 0.82, 0)
   end
   if neutral ~= db and neutral.scanned then Line(tooltip, "Neutral", neutral, id) end
+  if not db.scanned then return end
+  local total, priced, missing = Disenchant(id)
+  if not total then return end
+  local text
+  if priced == 0 then
+    text = "|cff808080no listings|r"
+  elseif missing > 0 then
+    text = string.format("%s |cff808080+ %d unpriced|r", Money(math.floor(total)), missing)
+  else
+    text = Money(math.floor(total))
+  end
+  tooltip:AddDoubleLine("Disenchant", text, 1, 0.82, 0, 1, 1, 1)
 end)
 
 EventUtil.ContinueOnAddOnLoaded("Blizzard_Professions", function()
