@@ -11,6 +11,16 @@ local function Price(itemID)
   return db and db.prices[itemID]
 end
 
+local items = {}
+
+local function Info(itemID)
+  if items[itemID] then return items[itemID] end
+  local name, _, quality, level, _, _, _, _, _, texture, vendor, class = C_Item.GetItemInfo(itemID)
+  if not name then return end
+  items[itemID] = { name = name, quality = quality, level = level, texture = texture, vendor = vendor, class = class }
+  return items[itemID]
+end
+
 local function Money(copper)
   return GetMoneyString(copper, true)
 end
@@ -226,7 +236,9 @@ local DISENCHANT = {
 }
 
 local function Disenchant(id)
-  local _, _, quality, level, _, _, _, _, _, _, _, class = C_Item.GetItemInfo(id)
+  local info = Info(id)
+  if not info then return end
+  local quality, level, class = info.quality, info.level, info.class
   if class ~= Enum.ItemClass.Armor and class ~= Enum.ItemClass.Weapon then return end
   local brackets = DISENCHANT[quality]
   if not brackets or level < brackets.min then return end
@@ -318,7 +330,8 @@ local function Shade(label, good)
 end
 
 local function Fill(labels, itemID, price)
-  local vendor = select(11, C_Item.GetItemInfo(itemID))
+  local info = Info(itemID)
+  local vendor = info and info.vendor
   if vendor and vendor > 0 then
     local markup = price - vendor
     labels.markup:SetText(Signed(markup))
@@ -388,7 +401,7 @@ local GAINS = {
     if total and priced > 0 then return total - price end
   end,
   function(itemID, price)
-    local vendor = select(11, C_Item.GetItemInfo(itemID))
+    local vendor = Info(itemID).vendor
     if vendor and vendor > 0 then return vendor - price end
   end,
 }
@@ -411,7 +424,7 @@ local function Ranked(tab)
   for itemID, price in pairs(here.prices) do
     local _, _, _, _, _, class = C_Item.GetItemInfoInstant(itemID)
     if tab == 2 or class == Enum.ItemClass.Armor or class == Enum.ItemClass.Weapon then
-      if C_Item.GetItemInfo(itemID) then
+      if Info(itemID) then
         local gain = GAINS[tab](itemID, price)
         if gain then table.insert(ranked, { itemID, price, gain }) end
       elseif requested[itemID] == nil and C_Item.DoesItemExistByID(itemID) then
@@ -519,10 +532,10 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
       entry.row:SetShown(item ~= nil)
       if item then
         local itemID, price, gain = unpack(item)
-        local itemName, _, quality, _, _, _, _, _, _, texture = C_Item.GetItemInfo(itemID)
-        entry.icon:SetTexture(texture)
-        entry.name:SetText(itemName)
-        local r, g, b = C_Item.GetItemQualityColor(quality)
+        local info = Info(itemID)
+        entry.icon:SetTexture(info.texture)
+        entry.name:SetText(info.name)
+        local r, g, b = C_Item.GetItemQualityColor(info.quality)
         entry.name:SetTextColor(r, g, b)
         entry.price:SetText(Short(price))
         entry.profit:SetText(Signed(gain))
