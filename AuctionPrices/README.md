@@ -16,13 +16,17 @@ so it works the same with a controller.
   tables, hardcoded, so the line also shows on the few items that can't be
   disenchanted.
 - **Recipes:** in the Professions window, next to `Reagents`, the cost of one
-  craft: each reagent's cheapest buyout times the quantity needed. Reagents
-  nobody is selling, such as vendor-only ones, are counted as unpriced.
-- **Vendor markup:** in the auction house's browse results, left of each
-  price, how much more the cheapest listing costs than a vendor pays for the
-  item, in green when it costs less. Handy for picking up upgrades you can
-  wear and then sell back to a vendor for nearly what you paid. Items vendors
-  don't buy show nothing.
+  craft: each reagent's cheapest price times the quantity needed, whichever is
+  lower of the cheapest buyout and what a merchant charges. Merchant prices are
+  learned from the merchants you open, so a vendor reagent is counted as
+  unpriced until you've seen it for sale.
+- **Browse results:** the auction house's browse list gains two columns at the
+  right of the item name. `Markup` is how much more the cheapest listing costs
+  than a vendor pays for the item, in green when it costs less: handy for
+  picking up upgrades you can wear and then sell back to a vendor for nearly
+  what you paid. `Disenchant` is the item's disenchant value, as on its
+  tooltip, in green when it is worth more than the cheapest listing. Items
+  vendors don't buy, or that don't disenchant, leave the column empty.
 
 Prices are kept per realm, separately for your faction's auction house and the
 neutral ones (Booty Bay, Gadgetzan, Everlook), told apart by the auctioneer's

@@ -14,6 +14,12 @@ local function Money(copper)
   return GetMoneyString(copper, true)
 end
 
+local function Cheapest(itemID)
+  local auction, vendor = Price(itemID), AuctionPricesDB.vendor[itemID]
+  if auction and vendor then return math.min(auction, vendor) end
+  return auction or vendor
+end
+
 local function Cost(recipeID)
   local schematic = C_TradeSkillUI.GetRecipeSchematic(recipeID, false)
   local total, slots, missing = 0, 0, 0
@@ -22,7 +28,7 @@ local function Cost(recipeID)
       slots = slots + 1
       local best
       for _, reagent in ipairs(slot.reagents) do
-        local price = reagent.itemID and Price(reagent.itemID)
+        local price = reagent.itemID and Cheapest(reagent.itemID)
         if price and (not best or price < best) then best = price end
       end
       if best then
@@ -32,7 +38,7 @@ local function Cost(recipeID)
       end
     end
   end
-  return total, slots, missing
+  return math.ceil(total), slots, missing
 end
 
 local frame = CreateFrame("Frame")
@@ -61,6 +67,18 @@ local function Store(faction)
   return AuctionPricesDB[key]
 end
 
+local function Merchant()
+  for i = 1, GetMerchantNumItems() do
+    local info = C_MerchantFrame.GetItemInfo(i)
+    local itemID = GetMerchantItemID(i)
+    if info and itemID and not info.hasExtendedCost and info.price > 0 and info.stackCount > 0 then
+      local unit = info.price / info.stackCount
+      local known = AuctionPricesDB.vendor[itemID]
+      if not known or unit < known then AuctionPricesDB.vendor[itemID] = unit end
+    end
+  end
+end
+
 local function Scan()
   local faction = UnitFactionGroup("npc")
   local store = (faction == "Alliance" or faction == "Horde") and Store(faction) or neutral
@@ -84,16 +102,21 @@ end
 frame:SetScript("OnEvent", function(_, event)
   if event == "PLAYER_LOGIN" then
     AuctionPricesDB = AuctionPricesDB or {}
+    AuctionPricesDB.vendor = AuctionPricesDB.vendor or {}
     db = Store(UnitFactionGroup("player") or "Neutral")
     neutral = Store("Neutral")
   elseif event == "AUCTION_HOUSE_SHOW" then
     Scan()
   elseif event == "REPLICATE_ITEM_LIST_UPDATE" then
     Replicated()
+  elseif event == "MERCHANT_SHOW" or event == "MERCHANT_UPDATE" then
+    Merchant()
   end
 end)
 frame:RegisterEvent("PLAYER_LOGIN")
 frame:RegisterEvent("AUCTION_HOUSE_SHOW")
+frame:RegisterEvent("MERCHANT_SHOW")
+frame:RegisterEvent("MERCHANT_UPDATE")
 
 local function Age(seconds)
   if seconds < 3600 then return string.format("%d min ago", seconds / 60) end
@@ -200,7 +223,7 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_Professions", function()
     if recipeID then
       local total, slots, missing = Cost(recipeID)
       if missing == slots then
-        if slots > 0 then text = "|cff808080no auction prices|r" end
+        if slots > 0 then text = "|cff808080no prices|r" end
       elseif missing > 0 then
         text = string.format("%s |cff808080+ %d unpriced|r", Money(total), missing)
       else
@@ -215,48 +238,80 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_Professions", function()
   end)
 end)
 
-local labels = setmetatable({}, { __mode = "k" })
+local COLUMN = 80
+
+local function Short(copper)
+  copper = math.floor(copper)
+  if copper >= 10000 then copper = copper - copper % 100 end
+  return GetMoneyString(copper, true)
+end
+
+local function Shade(label, good)
+  if good then
+    label:SetTextColor(0.1, 1, 0.1)
+  else
+    label:SetTextColor(0.7, 0.7, 0.7)
+  end
+end
+
+local function Fill(labels, itemID, price)
+  local vendor = select(11, C_Item.GetItemInfo(itemID))
+  if vendor and vendor > 0 then
+    local markup = price - vendor
+    labels.markup:SetText((markup < 0 and "-" or "+") .. Short(math.abs(markup)))
+    Shade(labels.markup, markup < 0)
+  end
+  local total, priced = Disenchant(itemID)
+  if total and priced > 0 then
+    labels.disenchant:SetText(Short(total))
+    Shade(labels.disenchant, total > price)
+  end
+end
+
+local columns = setmetatable({}, { __mode = "k" })
 local rows = setmetatable({}, { __mode = "k" })
 
-local function Coins(copper)
-  local gold = math.floor(copper / 10000)
-  local silver = math.floor(copper / 100) % 100
-  if gold > 0 then
-    return string.format("%d|cffffd700g|r %d|cffc7c7cfs|r", gold, silver)
-  end
-  if silver > 0 then
-    return string.format("%d|cffc7c7cfs|r %d|cffeda55fc|r", silver, copper % 100)
-  end
-  return string.format("%d|cffeda55fc|r", copper)
-end
-
-local function ShowMarkup(label, itemID, price)
-  local vendor = select(11, C_Item.GetItemInfo(itemID))
-  if not vendor or vendor == 0 then return end
-  local markup = price - vendor
-  if markup > 0 then
-    label:SetTextColor(1, 1, 1)
-    label:SetText("+" .. Coins(markup))
-  else
-    label:SetTextColor(0.1, 1, 0.1)
-    label:SetText("-" .. Coins(-markup))
-  end
-end
-
 EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
-  hooksecurefunc(AuctionHouseTableCellMinPriceMixin, "Populate", function(cell, rowData)
-    local label = labels[cell]
-    if not label then
-      label = cell:CreateFontString(nil, "OVERLAY", "NumberFontNormalSmall")
-      label:SetPoint("LEFT")
-      labels[cell] = label
+  local list = AuctionHouseFrame.BrowseResultsFrame.ItemList
+  local headers = {}
+  for i, text in ipairs({ "Markup", "Disenchant" }) do
+    headers[i] = list:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    headers[i]:SetText(text)
+  end
+  hooksecurefunc(list, "UpdateTableBuilderLayout", function()
+    for _, column in ipairs(list.tableBuilder:GetColumns()) do
+      local header = column:GetHeaderFrame()
+      if header and header.sortOrder == Enum.AuctionHouseSortOrder.Name then
+        for i, label in ipairs(headers) do
+          label:SetParent(header)
+          label:SetPoint("RIGHT", header, "RIGHT", (i - #headers) * COLUMN, 0)
+        end
+      end
     end
-    label:SetText("")
+  end)
+
+  hooksecurefunc(AuctionHouseTableCellItemDisplayMixin, "HandleItemNameTruncation", function(cell)
+    cell.Text:SetPoint("RIGHT", cell.ExtraInfo, "LEFT")
+  end)
+  hooksecurefunc(AuctionHouseTableCellItemDisplayMixin, "Populate", function(cell, rowData)
+    local labels = columns[cell]
+    if not labels then
+      labels = {
+        markup = cell:CreateFontString(nil, "OVERLAY", "Number14FontWhite"),
+        disenchant = cell:CreateFontString(nil, "OVERLAY", "Number14FontWhite"),
+      }
+      labels.markup:SetPoint("RIGHT", -COLUMN, 0)
+      labels.disenchant:SetPoint("RIGHT")
+      cell.ExtraInfo:SetPoint("RIGHT", -2 * COLUMN, 0)
+      columns[cell] = labels
+    end
+    labels.markup:SetText("")
+    labels.disenchant:SetText("")
     rows[cell] = rowData
     local itemID = rowData.itemKey and rowData.itemKey.itemID
     if not itemID or rowData.totalQuantity == 0 or not rowData.minPrice then return end
     Item:CreateFromItemID(itemID):ContinueOnItemLoad(function()
-      if rows[cell] == rowData then ShowMarkup(label, itemID, rowData.minPrice) end
+      if rows[cell] == rowData then Fill(labels, itemID, rowData.minPrice) end
     end)
   end)
 end)
