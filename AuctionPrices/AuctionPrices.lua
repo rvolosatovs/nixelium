@@ -4,7 +4,7 @@ local REPLICATE_INTERVAL = 15 * 60
 
 local db, neutral, scanning, here
 local replicated = 0
-local refresh, redraw, repriced, timer, Loaded
+local refresh, redraw, repriced, refill, timer, Loaded
 local requested, loading = {}, 0
 
 local function Price(itemID)
@@ -169,6 +169,7 @@ frame:SetScript("OnEvent", function(_, event, ...)
     Merchant()
   elseif event == "ITEM_DATA_LOAD_RESULT" then
     Loaded(...)
+    if refill then refill(...) end
   elseif event == "AUCTION_HOUSE_BROWSE_RESULTS_UPDATED" or event == "AUCTION_HOUSE_BROWSE_RESULTS_ADDED" then
     Browsed()
   elseif event == "ITEM_SEARCH_RESULTS_UPDATED" then
@@ -386,10 +387,20 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
     rows[cell] = rowData
     local itemID = rowData.itemKey and rowData.itemKey.itemID
     if not itemID or rowData.totalQuantity == 0 or not rowData.minPrice then return end
-    Item:CreateFromItemID(itemID):ContinueOnItemLoad(function()
-      if rows[cell] == rowData then Fill(labels, itemID, rowData.minPrice) end
-    end)
+    if Info(itemID) then
+      Fill(labels, itemID, rowData.minPrice)
+    else
+      C_Item.RequestLoadItemDataByID(itemID)
+    end
   end)
+  refill = function(itemID)
+    if not Info(itemID) then return end
+    for cell, rowData in pairs(rows) do
+      if rowData.itemKey and rowData.itemKey.itemID == itemID and rowData.minPrice and rowData.totalQuantity > 0 then
+        Fill(columns[cell], itemID, rowData.minPrice)
+      end
+    end
+  end
 end)
 
 local ROWS = 21
@@ -496,11 +507,7 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
 
   local buttons = {}
   for i = 1, ROWS do
-    local row = CreateFrame("Button", nil, panel, "SecureActionButtonTemplate")
-    row:RegisterForClicks("AnyUp")
-    row:SetAttribute("useOnKeyDown", false)
-    row:SetAttribute("type", "click")
-    row:SetAttribute("clickbutton", AuctionHouseFrame.SearchBar.SearchButton)
+    local row = CreateFrame("Button", nil, panel)
     row:SetHeight(ROW_HEIGHT)
     row:SetPoint("TOPLEFT", 12, -40 - i * ROW_HEIGHT)
     row:SetPoint("TOPRIGHT", -12, -40 - i * ROW_HEIGHT)
@@ -518,14 +525,22 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
     name:SetJustifyH("LEFT")
     name:SetWordWrap(false)
     local entry = { row = row, icon = icon, name = name, price = price, profit = profit }
-    row:SetScript("PreClick", function()
-      AuctionHouseFrame.SearchBar.SearchBox:SetText(name:GetText())
+    row:SetScript("OnClick", function()
+      local filters = AuctionHouseFrame.SearchBar.FilterButton
+      local minLevel, maxLevel = filters:GetLevelRange()
+      C_AuctionHouse.SendBrowseQuery({
+        searchString = name:GetText(),
+        minLevel = minLevel,
+        maxLevel = maxLevel,
+        filters = filters:CalculateFiltersArray(),
+        sorts = { { sortOrder = Enum.AuctionHouseSortOrder.Price, reverseSort = false } },
+      })
     end)
     buttons[i] = entry
   end
 
   Draw = function()
-    if not panel:IsVisible() or InCombatLockdown() then return end
+    if not panel:IsVisible() then return end
     offset = math.max(0, math.min(offset, #ranked - ROWS))
     for i, entry in ipairs(buttons) do
       local item = ranked[offset + i]
@@ -552,7 +567,7 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
   end
 
   redraw = function()
-    if not panel:IsVisible() or InCombatLockdown() then return end
+    if not panel:IsVisible() then return end
     for i, tab in ipairs(tabs) do
       tab:SetButtonState(i == selected and "PUSHED" or "NORMAL", i == selected)
     end
