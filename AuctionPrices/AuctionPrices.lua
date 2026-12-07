@@ -2,9 +2,9 @@ local addonName = ...
 
 local REPLICATE_INTERVAL = 15 * 60
 
-local db, neutral, scanning
+local db, neutral, scanning, here
 local replicated = 0
-local refresh
+local refresh, redraw
 
 local function Price(itemID)
   return db and db.prices[itemID]
@@ -59,6 +59,7 @@ local function Replicated()
   for _ in pairs(prices) do items = items + 1 end
   print(string.format("%s: priced %d items%s", addonName, items, scanning == neutral and " (neutral)" or ""))
   if refresh then refresh() end
+  if redraw then redraw() end
 end
 
 local function Store(faction)
@@ -82,6 +83,8 @@ end
 local function Scan()
   local faction = UnitFactionGroup("npc")
   local store = (faction == "Alliance" or faction == "Horde") and Store(faction) or neutral
+  here = store
+  if redraw then redraw() end
   local now = time()
   if now - replicated < REPLICATE_INTERVAL then
     local wait = math.ceil((replicated + REPLICATE_INTERVAL - now) / 60)
@@ -246,6 +249,10 @@ local function Short(copper)
   return GetMoneyString(copper, true)
 end
 
+local function Signed(copper)
+  return (copper < 0 and "-" or "+") .. Short(math.abs(copper))
+end
+
 local function Shade(label, good)
   if good then
     label:SetTextColor(0.1, 1, 0.1)
@@ -258,7 +265,7 @@ local function Fill(labels, itemID, price)
   local vendor = select(11, C_Item.GetItemInfo(itemID))
   if vendor and vendor > 0 then
     local markup = price - vendor
-    labels.markup:SetText((markup < 0 and "-" or "+") .. Short(math.abs(markup)))
+    labels.markup:SetText(Signed(markup))
     Shade(labels.markup, markup < 0)
   end
   local total, priced = Disenchant(itemID)
@@ -314,4 +321,148 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
       if rows[cell] == rowData then Fill(labels, itemID, rowData.minPrice) end
     end)
   end)
+end)
+
+local ROWS = 22
+local ROW_HEIGHT = 20
+
+local GAINS = {
+  function(itemID, price)
+    local total, priced = Disenchant(itemID)
+    if total and priced > 0 then return total - price end
+  end,
+  function(itemID, price)
+    local vendor = select(11, C_Item.GetItemInfo(itemID))
+    if vendor and vendor > 0 then return vendor - price end
+  end,
+}
+
+local requested = {}
+local queued
+
+local function Loaded()
+  if queued then return end
+  queued = true
+  C_Timer.After(1, function()
+    queued = false
+    redraw()
+  end)
+end
+
+local function Ranked(tab)
+  local ranked = {}
+  for itemID, price in pairs(here.prices) do
+    local _, _, _, _, _, class = C_Item.GetItemInfoInstant(itemID)
+    if tab == 2 or class == Enum.ItemClass.Armor or class == Enum.ItemClass.Weapon then
+      if C_Item.GetItemInfo(itemID) then
+        local gain = GAINS[tab](itemID, price)
+        if gain then table.insert(ranked, { itemID, price, gain }) end
+      elseif not requested[itemID] then
+        requested[itemID] = true
+        Item:CreateFromItemID(itemID):ContinueOnItemLoad(Loaded)
+      end
+    end
+  end
+  table.sort(ranked, function(a, b) return a[3] > b[3] end)
+  return ranked
+end
+
+EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
+  local panel = CreateFrame("Frame", nil, AuctionHouseFrame, "BackdropTemplate")
+  panel:SetBackdrop(BACKDROP_DARK_DIALOG_32_32)
+  panel:SetWidth(380)
+  panel:SetPoint("TOPLEFT", AuctionHouseFrame, "TOPRIGHT")
+  panel:SetPoint("BOTTOMLEFT", AuctionHouseFrame, "BOTTOMRIGHT")
+
+  for i, text in ipairs({ "Disenchant", "Markup" }) do
+    local tab = CreateFrame("Button", nil, panel, "PanelTopTabButtonTemplate")
+    tab:SetText(text)
+    tab:SetID(i)
+    if i == 1 then
+      tab:SetPoint("BOTTOMLEFT", panel, "TOPLEFT", 12, -4)
+    else
+      tab:SetPoint("LEFT", panel.Tabs[i - 1], "RIGHT", 4, 0)
+    end
+    tab:SetScript("OnClick", function(self)
+      PanelTemplates_SetTab(panel, self:GetID())
+      redraw()
+    end)
+  end
+  PanelTemplates_SetNumTabs(panel, #panel.Tabs)
+  PanelTemplates_SetTab(panel, 1)
+
+  local headers = {}
+  for i, text in ipairs({ "Item", "Price", "Profit" }) do
+    headers[i] = panel:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    headers[i]:SetText(text)
+  end
+  headers[1]:SetPoint("TOPLEFT", 16, -16)
+  headers[2]:SetPoint("TOPRIGHT", -16 - COLUMN, -16)
+  headers[3]:SetPoint("TOPRIGHT", -16, -16)
+
+  local status = panel:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+  status:SetPoint("BOTTOMLEFT", 16, 14)
+  status:SetPoint("BOTTOMRIGHT", -16, 14)
+  status:SetJustifyH("LEFT")
+
+  local buttons = {}
+  for i = 1, ROWS do
+    local row = CreateFrame("Button", nil, panel)
+    row:SetHeight(ROW_HEIGHT)
+    row:SetPoint("TOPLEFT", 12, -12 - i * ROW_HEIGHT)
+    row:SetPoint("TOPRIGHT", -12, -12 - i * ROW_HEIGHT)
+    row:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
+    local icon = row:CreateTexture(nil, "ARTWORK")
+    icon:SetSize(ROW_HEIGHT - 4, ROW_HEIGHT - 4)
+    icon:SetPoint("LEFT", 4, 0)
+    local profit = row:CreateFontString(nil, "OVERLAY", "Number14FontWhite")
+    profit:SetPoint("RIGHT", -4, 0)
+    local price = row:CreateFontString(nil, "OVERLAY", "Number14FontWhite")
+    price:SetPoint("RIGHT", -4 - COLUMN, 0)
+    local name = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    name:SetPoint("LEFT", icon, "RIGHT", 4, 0)
+    name:SetPoint("RIGHT", -4 - 2 * COLUMN, 0)
+    name:SetJustifyH("LEFT")
+    name:SetWordWrap(false)
+    local entry = { row = row, icon = icon, name = name, price = price, profit = profit }
+    row:SetScript("OnEnter", function(self)
+      GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+      GameTooltip:SetItemByID(entry.itemID)
+      GameTooltip:Show()
+    end)
+    row:SetScript("OnLeave", function()
+      GameTooltip:Hide()
+    end)
+    row:SetScript("OnClick", function()
+      AuctionHouseFrame.SearchBar.SearchBox:SetText(name:GetText())
+    end)
+    buttons[i] = entry
+  end
+
+  redraw = function()
+    if not panel:IsVisible() then return end
+    local ranked = here and here.scanned and Ranked(PanelTemplates_GetSelectedTab(panel)) or {}
+    for i, entry in ipairs(buttons) do
+      local item = ranked[i]
+      entry.row:SetShown(item ~= nil)
+      if item then
+        local itemID, price, gain = unpack(item)
+        local itemName, _, quality, _, _, _, _, _, _, texture = C_Item.GetItemInfo(itemID)
+        entry.itemID = itemID
+        entry.icon:SetTexture(texture)
+        entry.name:SetText(itemName)
+        local r, g, b = C_Item.GetItemQualityColor(quality)
+        entry.name:SetTextColor(r, g, b)
+        entry.price:SetText(Short(price))
+        entry.profit:SetText(Signed(gain))
+        Shade(entry.profit, gain > 0)
+      end
+    end
+    if not here or not here.scanned then
+      status:SetText("Waiting for the first scan of this auction house")
+    else
+      status:SetText(string.format("%d items, prices from the scan %s", #ranked, Age(time() - here.scanned)))
+    end
+  end
+  panel:SetScript("OnShow", redraw)
 end)

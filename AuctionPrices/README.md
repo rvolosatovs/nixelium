@@ -27,6 +27,12 @@ so it works the same with a controller.
   what you paid. `Disenchant` is the item's disenchant value, as on its
   tooltip, in green when it is worth more than the cheapest listing. Items
   vendors don't buy, or that don't disenchant, leave the column empty.
+- **Deals:** a panel docked to the right of the auction house lists the most
+  profitable items of the last scan of that auction house. The `Disenchant`
+  tab ranks weapons and armor by their disenchant value minus the cheapest
+  listing, the `Markup` tab ranks every item by what a vendor pays minus the
+  cheapest listing. Hovering a row shows the item's tooltip; clicking it puts
+  the item's name in the auction house's search box, ready to search.
 
 Prices are kept per realm, separately for your faction's auction house and the
 neutral ones (Booty Bay, Gadgetzan, Everlook), told apart by the auctioneer's

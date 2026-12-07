@@ -1,6 +1,6 @@
 ## Interface: 16001, 16002, 16003, 16100, 16101, 16200
 ## Title: Auction Prices
-## Notes: Auction house prices and disenchant values on item tooltips, what a recipe's reagents cost in the Professions window, and markup over vendor price and disenchant value in the auction house's browse list.
+## Notes: Auction house prices and disenchant values on item tooltips, what a recipe's reagents cost in the Professions window, and markup over vendor price and disenchant value in the auction house's browse list, and tabs ranking the auction house's items by disenchant and vendor profit.
 ## IconTexture: Interface\Icons\INV_Misc_Coin_01
 ## Version: 0.1.0
 ## SavedVariables: AuctionPricesDB
