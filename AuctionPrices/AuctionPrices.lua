@@ -422,7 +422,11 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
 
   local buttons = {}
   for i = 1, ROWS do
-    local row = CreateFrame("Button", nil, panel)
+    local row = CreateFrame("Button", nil, panel, "SecureActionButtonTemplate")
+    row:RegisterForClicks("AnyUp")
+    row:SetAttribute("useOnKeyDown", false)
+    row:SetAttribute("type", "click")
+    row:SetAttribute("clickbutton", AuctionHouseFrame.SearchBar.SearchButton)
     row:SetHeight(ROW_HEIGHT)
     row:SetPoint("TOPLEFT", 12, -40 - i * ROW_HEIGHT)
     row:SetPoint("TOPRIGHT", -12, -40 - i * ROW_HEIGHT)
@@ -440,21 +444,19 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
     name:SetJustifyH("LEFT")
     name:SetWordWrap(false)
     local entry = { row = row, icon = icon, name = name, price = price, profit = profit }
-    row:SetScript("OnClick", function()
+    row:SetScript("PreClick", function()
       AuctionHouseFrame.SearchBar.SearchBox:SetText(name:GetText())
     end)
     buttons[i] = entry
   end
 
   redraw = function()
-    if not panel:IsVisible() then return end
+    if not panel:IsVisible() or InCombatLockdown() then return end
     for i, tab in ipairs(tabs) do
-      tab:SetEnabled(i ~= selected)
+      tab:SetButtonState(i == selected and "PUSHED" or "NORMAL", i == selected)
     end
     local ranked = here and here.scanned and Ranked(selected) or {}
     offset = math.max(0, math.min(offset, #ranked - ROWS))
-    previous:SetEnabled(offset > 0)
-    following:SetEnabled(offset + ROWS < #ranked)
     for i, entry in ipairs(buttons) do
       local item = ranked[offset + i]
       entry.row:SetShown(item ~= nil)
