@@ -323,7 +323,7 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
   end)
 end)
 
-local ROWS = 22
+local ROWS = 21
 local ROW_HEIGHT = 20
 
 local GAINS = {
@@ -374,31 +374,27 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
   panel:SetPoint("TOPLEFT", AuctionHouseFrame, "TOPRIGHT")
   panel:SetPoint("BOTTOMLEFT", AuctionHouseFrame, "BOTTOMRIGHT")
 
+  local tabs, selected = {}, 1
   for i, text in ipairs({ "Disenchant", "Markup" }) do
-    local tab = CreateFrame("Button", nil, panel, "PanelTopTabButtonTemplate")
+    local tab = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
+    tab:SetSize(120, 22)
     tab:SetText(text)
-    tab:SetID(i)
-    if i == 1 then
-      tab:SetPoint("BOTTOMLEFT", panel, "TOPLEFT", 12, -4)
-    else
-      tab:SetPoint("LEFT", panel.Tabs[i - 1], "RIGHT", 4, 0)
-    end
-    tab:SetScript("OnClick", function(self)
-      PanelTemplates_SetTab(panel, self:GetID())
+    tab:SetPoint("TOPLEFT", 16 + (i - 1) * 124, -14)
+    tab:SetScript("OnClick", function()
+      selected = i
       redraw()
     end)
+    tabs[i] = tab
   end
-  PanelTemplates_SetNumTabs(panel, #panel.Tabs)
-  PanelTemplates_SetTab(panel, 1)
 
   local headers = {}
   for i, text in ipairs({ "Item", "Price", "Profit" }) do
     headers[i] = panel:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     headers[i]:SetText(text)
   end
-  headers[1]:SetPoint("TOPLEFT", 16, -16)
-  headers[2]:SetPoint("TOPRIGHT", -16 - COLUMN, -16)
-  headers[3]:SetPoint("TOPRIGHT", -16, -16)
+  headers[1]:SetPoint("TOPLEFT", 16, -44)
+  headers[2]:SetPoint("TOPRIGHT", -16 - COLUMN, -44)
+  headers[3]:SetPoint("TOPRIGHT", -16, -44)
 
   local status = panel:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
   status:SetPoint("BOTTOMLEFT", 16, 14)
@@ -409,8 +405,8 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
   for i = 1, ROWS do
     local row = CreateFrame("Button", nil, panel)
     row:SetHeight(ROW_HEIGHT)
-    row:SetPoint("TOPLEFT", 12, -12 - i * ROW_HEIGHT)
-    row:SetPoint("TOPRIGHT", -12, -12 - i * ROW_HEIGHT)
+    row:SetPoint("TOPLEFT", 12, -40 - i * ROW_HEIGHT)
+    row:SetPoint("TOPRIGHT", -12, -40 - i * ROW_HEIGHT)
     row:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
     local icon = row:CreateTexture(nil, "ARTWORK")
     icon:SetSize(ROW_HEIGHT - 4, ROW_HEIGHT - 4)
@@ -441,7 +437,10 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
 
   redraw = function()
     if not panel:IsVisible() then return end
-    local ranked = here and here.scanned and Ranked(PanelTemplates_GetSelectedTab(panel)) or {}
+    for i, tab in ipairs(tabs) do
+      tab:SetEnabled(i ~= selected)
+    end
+    local ranked = here and here.scanned and Ranked(selected) or {}
     for i, entry in ipairs(buttons) do
       local item = ranked[i]
       entry.row:SetShown(item ~= nil)
