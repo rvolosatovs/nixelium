@@ -32,8 +32,9 @@ so it works the same with a controller.
   tab ranks weapons and armor by their disenchant value minus the cheapest
   listing, the `Markup` tab ranks every item by what a vendor pays minus the
   cheapest listing. `Previous` and `Next` (or the mouse wheel) page through
-  the list. Clicking a row searches the auction house for the item. The list
-  is ranked again once item details the game hadn't loaded yet arrive.
+  the list. Clicking a row searches the auction house for the item; prices
+  that search finds update their rows in place, `sold` once nothing is left,
+  and the list is ranked again when you reopen it or switch tabs.
 
 Prices are kept per realm, separately for your faction's auction house and the
 neutral ones (Booty Bay, Gadgetzan, Everlook), told apart by the auctioneer's

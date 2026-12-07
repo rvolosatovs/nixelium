@@ -4,7 +4,7 @@ local REPLICATE_INTERVAL = 15 * 60
 
 local db, neutral, scanning, here
 local replicated = 0
-local refresh, redraw, timer, Loaded
+local refresh, redraw, repriced, timer, Loaded
 local requested, loading = {}, 0
 
 local function Price(itemID)
@@ -118,7 +118,7 @@ local function Update(prices)
   for itemID, price in pairs(prices) do
     here.prices[itemID] = price or nil
   end
-  if redraw then redraw() end
+  if repriced then repriced(prices) end
 end
 
 local function Browsed()
@@ -537,9 +537,9 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
         entry.name:SetText(info.name)
         local r, g, b = C_Item.GetItemQualityColor(info.quality)
         entry.name:SetTextColor(r, g, b)
-        entry.price:SetText(Short(price))
-        entry.profit:SetText(Signed(gain))
-        Shade(entry.profit, gain > 0)
+        entry.price:SetText(price and Short(price) or "|cff808080sold|r")
+        entry.profit:SetText(gain and Signed(gain) or "")
+        Shade(entry.profit, gain and gain > 0)
       end
     end
     if not here or not here.scanned then
@@ -557,6 +557,16 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
       tab:SetButtonState(i == selected and "PUSHED" or "NORMAL", i == selected)
     end
     ranked = here and here.scanned and Ranked(selected) or {}
+    Draw()
+  end
+  repriced = function(prices)
+    for _, item in ipairs(ranked) do
+      local price = prices[item[1]]
+      if price ~= nil then
+        item[2] = price or nil
+        item[3] = price and GAINS[selected](item[1], price) or nil
+      end
+    end
     Draw()
   end
   panel:SetScript("OnShow", redraw)
