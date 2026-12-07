@@ -4,7 +4,8 @@ local REPLICATE_INTERVAL = 15 * 60
 
 local db, neutral, scanning, here
 local replicated = 0
-local refresh, redraw
+local refresh, redraw, queued, Loaded
+local requested = {}
 
 local function Price(itemID)
   return db and db.prices[itemID]
@@ -102,7 +103,7 @@ local function Scan()
   C_AuctionHouse.ReplicateItems()
 end
 
-frame:SetScript("OnEvent", function(_, event)
+frame:SetScript("OnEvent", function(_, event, ...)
   if event == "PLAYER_LOGIN" then
     AuctionPricesDB = AuctionPricesDB or {}
     AuctionPricesDB.vendor = AuctionPricesDB.vendor or {}
@@ -114,12 +115,15 @@ frame:SetScript("OnEvent", function(_, event)
     Replicated()
   elseif event == "MERCHANT_SHOW" or event == "MERCHANT_UPDATE" then
     Merchant()
+  elseif event == "ITEM_DATA_LOAD_RESULT" then
+    Loaded(...)
   end
 end)
 frame:RegisterEvent("PLAYER_LOGIN")
 frame:RegisterEvent("AUCTION_HOUSE_SHOW")
 frame:RegisterEvent("MERCHANT_SHOW")
 frame:RegisterEvent("MERCHANT_UPDATE")
+frame:RegisterEvent("ITEM_DATA_LOAD_RESULT")
 
 local function Age(seconds)
   if seconds < 3600 then return string.format("%d min ago", seconds / 60) end
@@ -337,11 +341,8 @@ local GAINS = {
   end,
 }
 
-local requested = {}
-local queued
-
-local function Loaded()
-  if queued then return end
+Loaded = function(itemID)
+  if queued or not requested[itemID] then return end
   queued = true
   C_Timer.After(1, function()
     queued = false
@@ -357,9 +358,9 @@ local function Ranked(tab)
       if C_Item.GetItemInfo(itemID) then
         local gain = GAINS[tab](itemID, price)
         if gain then table.insert(ranked, { itemID, price, gain }) end
-      elseif not requested[itemID] then
+      elseif not requested[itemID] and C_Item.DoesItemExistByID(itemID) then
         requested[itemID] = true
-        Item:CreateFromItemID(itemID):ContinueOnItemLoad(Loaded)
+        C_Item.RequestLoadItemDataByID(itemID)
       end
     end
   end
@@ -374,20 +375,36 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
   panel:SetPoint("TOPLEFT", AuctionHouseFrame, "TOPRIGHT")
   panel:SetPoint("BOTTOMLEFT", AuctionHouseFrame, "BOTTOMRIGHT")
 
-  local tabs, selected = {}, 1
+  local function Button(text, onClick)
+    local button = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
+    button:SetSize(120, 22)
+    button:SetText(text)
+    button:SetScript("OnEnter", nil)
+    button:SetScript("OnLeave", nil)
+    button:SetScript("OnClick", onClick)
+    return button
+  end
+
+  local tabs, selected, offset = {}, 1, 0
   for i, text in ipairs({ "Disenchant", "Markup" }) do
-    local tab = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
-    tab:SetSize(120, 22)
-    tab:SetText(text)
-    tab:SetScript("OnEnter", nil)
-    tab:SetScript("OnLeave", nil)
-    tab:SetPoint("TOPLEFT", 16 + (i - 1) * 124, -14)
-    tab:SetScript("OnClick", function()
+    tabs[i] = Button(text, function()
       selected = i
+      offset = 0
       redraw()
     end)
-    tabs[i] = tab
+    tabs[i]:SetPoint("TOPLEFT", 16 + (i - 1) * 124, -14)
   end
+
+  local function Scroll(rows)
+    offset = math.max(0, offset + rows)
+    redraw()
+  end
+  local previous = Button("Previous", function() Scroll(-ROWS) end)
+  previous:SetPoint("BOTTOMLEFT", 16, 32)
+  local following = Button("Next", function() Scroll(ROWS) end)
+  following:SetPoint("BOTTOMRIGHT", -16, 32)
+  panel:EnableMouseWheel(true)
+  panel:SetScript("OnMouseWheel", function(_, delta) Scroll(-3 * delta) end)
 
   local headers = {}
   for i, text in ipairs({ "Item", "Price", "Profit" }) do
@@ -401,7 +418,7 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
   local status = panel:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
   status:SetPoint("BOTTOMLEFT", 16, 14)
   status:SetPoint("BOTTOMRIGHT", -16, 14)
-  status:SetJustifyH("LEFT")
+  status:SetJustifyH("CENTER")
 
   local buttons = {}
   for i = 1, ROWS do
@@ -435,8 +452,11 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
       tab:SetEnabled(i ~= selected)
     end
     local ranked = here and here.scanned and Ranked(selected) or {}
+    offset = math.max(0, math.min(offset, #ranked - ROWS))
+    previous:SetEnabled(offset > 0)
+    following:SetEnabled(offset + ROWS < #ranked)
     for i, entry in ipairs(buttons) do
-      local item = ranked[i]
+      local item = ranked[offset + i]
       entry.row:SetShown(item ~= nil)
       if item then
         local itemID, price, gain = unpack(item)
@@ -453,7 +473,8 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
     if not here or not here.scanned then
       status:SetText("Waiting for the first scan of this auction house")
     else
-      status:SetText(string.format("%d items, prices from the scan %s", #ranked, Age(time() - here.scanned)))
+      status:SetText(string.format("%d-%d of %d items, prices from the scan %s", math.min(offset + 1, #ranked),
+        math.min(offset + ROWS, #ranked), #ranked, Age(time() - here.scanned)))
     end
   end
   panel:SetScript("OnShow", redraw)

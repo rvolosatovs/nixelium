@@ -31,8 +31,9 @@ so it works the same with a controller.
   profitable items of the last scan of that auction house. The `Disenchant`
   tab ranks weapons and armor by their disenchant value minus the cheapest
   listing, the `Markup` tab ranks every item by what a vendor pays minus the
-  cheapest listing. Clicking a row puts the item's name in the auction
-  house's search box, ready to search.
+  cheapest listing. `Previous` and `Next` (or the mouse wheel) page through
+  the list. Clicking a row puts the item's name in the auction house's search
+  box, ready to search.
 
 Prices are kept per realm, separately for your faction's auction house and the
 neutral ones (Booty Bay, Gadgetzan, Everlook), told apart by the auctioneer's
