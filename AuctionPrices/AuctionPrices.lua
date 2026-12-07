@@ -4,8 +4,8 @@ local REPLICATE_INTERVAL = 15 * 60
 
 local db, neutral, scanning, here
 local replicated = 0
-local refresh, redraw, queued, Loaded
-local requested = {}
+local refresh, redraw, timer, Loaded
+local requested, loading = {}, 0
 
 local function Price(itemID)
   return db and db.prices[itemID]
@@ -103,6 +103,48 @@ local function Scan()
   C_AuctionHouse.ReplicateItems()
 end
 
+local function Update(prices)
+  if not here then return end
+  for itemID, price in pairs(prices) do
+    here.prices[itemID] = price or nil
+  end
+  if redraw then redraw() end
+end
+
+local function Browsed()
+  local cheapest = {}
+  for _, result in ipairs(C_AuctionHouse.GetBrowseResults()) do
+    local itemID, price = result.itemKey.itemID, result.minPrice
+    if result.totalQuantity > 0 and (not cheapest[itemID] or price < cheapest[itemID]) then
+      cheapest[itemID] = price
+    end
+  end
+  Update(cheapest)
+end
+
+local function ItemSearched(itemKey)
+  local best
+  for i = 1, C_AuctionHouse.GetNumItemSearchResults(itemKey) do
+    local info = C_AuctionHouse.GetItemSearchResultInfo(itemKey, i)
+    if info and info.buyoutAmount and info.quantity > 0 then
+      local unit = math.ceil(info.buyoutAmount / info.quantity)
+      if not best or unit < best then best = unit end
+    end
+  end
+  if best or C_AuctionHouse.HasFullItemSearchResults(itemKey) then
+    Update({ [itemKey.itemID] = best or false })
+  end
+end
+
+local function CommoditySearched(itemID)
+  if C_AuctionHouse.GetNumCommoditySearchResults(itemID) > 0 then
+    local info = C_AuctionHouse.GetCommoditySearchResultInfo(itemID, 1)
+    if info then Update({ [itemID] = info.unitPrice }) end
+  elseif C_AuctionHouse.HasFullCommoditySearchResults(itemID) then
+    Update({ [itemID] = false })
+  end
+end
+
 frame:SetScript("OnEvent", function(_, event, ...)
   if event == "PLAYER_LOGIN" then
     AuctionPricesDB = AuctionPricesDB or {}
@@ -117,6 +159,12 @@ frame:SetScript("OnEvent", function(_, event, ...)
     Merchant()
   elseif event == "ITEM_DATA_LOAD_RESULT" then
     Loaded(...)
+  elseif event == "AUCTION_HOUSE_BROWSE_RESULTS_UPDATED" or event == "AUCTION_HOUSE_BROWSE_RESULTS_ADDED" then
+    Browsed()
+  elseif event == "ITEM_SEARCH_RESULTS_UPDATED" then
+    ItemSearched(...)
+  elseif event == "COMMODITY_SEARCH_RESULTS_UPDATED" then
+    CommoditySearched(...)
   end
 end)
 frame:RegisterEvent("PLAYER_LOGIN")
@@ -124,6 +172,10 @@ frame:RegisterEvent("AUCTION_HOUSE_SHOW")
 frame:RegisterEvent("MERCHANT_SHOW")
 frame:RegisterEvent("MERCHANT_UPDATE")
 frame:RegisterEvent("ITEM_DATA_LOAD_RESULT")
+frame:RegisterEvent("AUCTION_HOUSE_BROWSE_RESULTS_UPDATED")
+frame:RegisterEvent("AUCTION_HOUSE_BROWSE_RESULTS_ADDED")
+frame:RegisterEvent("ITEM_SEARCH_RESULTS_UPDATED")
+frame:RegisterEvent("COMMODITY_SEARCH_RESULTS_UPDATED")
 
 local function Age(seconds)
   if seconds < 3600 then return string.format("%d min ago", seconds / 60) end
@@ -342,12 +394,16 @@ local GAINS = {
 }
 
 Loaded = function(itemID)
-  if queued or not requested[itemID] then return end
-  queued = true
-  C_Timer.After(1, function()
-    queued = false
+  if not requested[itemID] then return end
+  requested[itemID] = false
+  loading = loading - 1
+  if timer then timer:Cancel() end
+  if loading == 0 then
+    timer = nil
     redraw()
-  end)
+  else
+    timer = C_Timer.NewTimer(3, redraw)
+  end
 end
 
 local function Ranked(tab)
@@ -358,13 +414,17 @@ local function Ranked(tab)
       if C_Item.GetItemInfo(itemID) then
         local gain = GAINS[tab](itemID, price)
         if gain then table.insert(ranked, { itemID, price, gain }) end
-      elseif not requested[itemID] and C_Item.DoesItemExistByID(itemID) then
+      elseif requested[itemID] == nil and C_Item.DoesItemExistByID(itemID) then
         requested[itemID] = true
+        loading = loading + 1
         C_Item.RequestLoadItemDataByID(itemID)
       end
     end
   end
-  table.sort(ranked, function(a, b) return a[3] > b[3] end)
+  table.sort(ranked, function(a, b)
+    if a[3] ~= b[3] then return a[3] > b[3] end
+    return a[1] < b[1]
+  end)
   return ranked
 end
 
@@ -395,9 +455,10 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
     tabs[i]:SetPoint("TOPLEFT", 16 + (i - 1) * 124, -14)
   end
 
+  local ranked, Draw = {}, nil
   local function Scroll(rows)
     offset = math.max(0, offset + rows)
-    redraw()
+    Draw()
   end
   local previous = Button("Previous", function() Scroll(-ROWS) end)
   previous:SetPoint("BOTTOMLEFT", 16, 32)
@@ -450,12 +511,8 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
     buttons[i] = entry
   end
 
-  redraw = function()
+  Draw = function()
     if not panel:IsVisible() or InCombatLockdown() then return end
-    for i, tab in ipairs(tabs) do
-      tab:SetButtonState(i == selected and "PUSHED" or "NORMAL", i == selected)
-    end
-    local ranked = here and here.scanned and Ranked(selected) or {}
     offset = math.max(0, math.min(offset, #ranked - ROWS))
     for i, entry in ipairs(buttons) do
       local item = ranked[offset + i]
@@ -475,9 +532,19 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
     if not here or not here.scanned then
       status:SetText("Waiting for the first scan of this auction house")
     else
-      status:SetText(string.format("%d-%d of %d items, prices from the scan %s", math.min(offset + 1, #ranked),
-        math.min(offset + ROWS, #ranked), #ranked, Age(time() - here.scanned)))
+      status:SetText(string.format("%d-%d of %d items, prices from the scan %s%s", math.min(offset + 1, #ranked),
+        math.min(offset + ROWS, #ranked), #ranked, Age(time() - here.scanned),
+        loading > 0 and string.format(", loading %d more", loading) or ""))
     end
+  end
+
+  redraw = function()
+    if not panel:IsVisible() or InCombatLockdown() then return end
+    for i, tab in ipairs(tabs) do
+      tab:SetButtonState(i == selected and "PUSHED" or "NORMAL", i == selected)
+    end
+    ranked = here and here.scanned and Ranked(selected) or {}
+    Draw()
   end
   panel:SetScript("OnShow", redraw)
 end)

@@ -32,11 +32,14 @@ so it works the same with a controller.
   tab ranks weapons and armor by their disenchant value minus the cheapest
   listing, the `Markup` tab ranks every item by what a vendor pays minus the
   cheapest listing. `Previous` and `Next` (or the mouse wheel) page through
-  the list. Clicking a row searches the auction house for the item.
+  the list. Clicking a row searches the auction house for the item. The list
+  is ranked again once item details the game hadn't loaded yet arrive.
 
 Prices are kept per realm, separately for your faction's auction house and the
 neutral ones (Booty Bay, Gadgetzan, Everlook), told apart by the auctioneer's
 faction. Tooltips add a `Neutral` line once a neutral auction house has been
 scanned; recipe costs use only your faction's prices. Each scan replaces the
 previous one for that auction house, so an item with no listings at scan time
-has no price until it is listed again.
+has no price until it is listed again. Between scans, searching the auction
+house updates the prices of the items it finds, and opening an item's listings
+updates its price or, once none are left, removes it.
