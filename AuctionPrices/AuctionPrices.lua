@@ -6,6 +6,7 @@ local db, neutral, scanning, here
 local replicated = 0
 local refresh, redraw, repriced, refill, timer, Loaded
 local requested, loading = {}, 0
+local panelSearch = false
 
 local function Price(itemID)
   return db and db.prices[itemID]
@@ -69,6 +70,7 @@ local function Replicated()
   local items = 0
   for _ in pairs(prices) do items = items + 1 end
   print(string.format("%s: priced %d items%s", addonName, items, scanning == neutral and " (neutral)" or ""))
+  scanning = nil
   if refresh then refresh() end
   if redraw then redraw() end
 end
@@ -91,34 +93,42 @@ local function Merchant()
   end
 end
 
-local function Scan()
+local function Opened()
   local faction = UnitFactionGroup("npc")
-  local store = (faction == "Alliance" or faction == "Horde") and Store(faction) or neutral
-  here = store
+  here = (faction == "Alliance" or faction == "Horde") and Store(faction) or neutral
   if redraw then redraw() end
+end
+
+local function Scan()
+  if not here then return end
   local now = time()
   if now - replicated < REPLICATE_INTERVAL then
     local wait = math.ceil((replicated + REPLICATE_INTERVAL - now) / 60)
-    if store.scanned then
+    if here.scanned then
       print(string.format("%s: prices are %d min old, next scan in %d min", addonName,
-        math.floor((now - store.scanned) / 60), wait))
+        math.floor((now - here.scanned) / 60), wait))
     else
       print(string.format("%s: next scan in %d min", addonName, wait))
     end
     return
   end
   replicated = now
-  scanning = store
+  scanning = here
+  if redraw then redraw() end
   frame:RegisterEvent("REPLICATE_ITEM_LIST_UPDATE")
   C_AuctionHouse.ReplicateItems()
 end
 
-local function Update(prices)
+local function Update(prices, rerank)
   if not here then return end
   for itemID, price in pairs(prices) do
     here.prices[itemID] = price or nil
   end
-  if repriced then repriced(prices) end
+  if rerank then
+    if redraw then redraw() end
+  elseif repriced then
+    repriced(prices)
+  end
 end
 
 local function Browsed()
@@ -129,7 +139,7 @@ local function Browsed()
       cheapest[itemID] = price
     end
   end
-  Update(cheapest)
+  Update(cheapest, not panelSearch)
 end
 
 local function ItemSearched(itemKey)
@@ -161,7 +171,13 @@ frame:SetScript("OnEvent", function(_, event, ...)
     db = Store(UnitFactionGroup("player") or "Neutral")
     neutral = Store("Neutral")
   elseif event == "AUCTION_HOUSE_SHOW" then
-    Scan()
+    Opened()
+  elseif event == "AUCTION_HOUSE_CLOSED" then
+    if scanning then
+      frame:UnregisterEvent("REPLICATE_ITEM_LIST_UPDATE")
+      scanning = nil
+      replicated = 0
+    end
   elseif event == "REPLICATE_ITEM_LIST_UPDATE" then
     Replicated()
   elseif event == "MERCHANT_SHOW" or event == "MERCHANT_UPDATE" then
@@ -179,6 +195,7 @@ frame:SetScript("OnEvent", function(_, event, ...)
 end)
 frame:RegisterEvent("PLAYER_LOGIN")
 frame:RegisterEvent("AUCTION_HOUSE_SHOW")
+frame:RegisterEvent("AUCTION_HOUSE_CLOSED")
 frame:RegisterEvent("MERCHANT_SHOW")
 frame:RegisterEvent("MERCHANT_UPDATE")
 frame:RegisterEvent("ITEM_DATA_LOAD_RESULT")
@@ -276,7 +293,7 @@ TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, function(tool
   if db.scanned then
     Line(tooltip, "Auction", db, id, count)
   else
-    tooltip:AddDoubleLine("Auction", "|cff808080open the auction house to scan|r", 1, 0.82, 0)
+    tooltip:AddDoubleLine("Auction", "|cff808080press Scan at the auction house|r", 1, 0.82, 0)
   end
   if neutral ~= db and neutral.scanned then Line(tooltip, "Neutral", neutral, id, count) end
   if not db.scanned then return end
@@ -460,6 +477,8 @@ local function Ranked(tab)
   return ranked
 end
 
+hooksecurefunc(C_AuctionHouse, "SendBrowseQuery", function() panelSearch = false end)
+
 EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
   local panel = CreateFrame("Frame", nil, AuctionHouseFrame, "BackdropTemplate")
   panel:SetBackdrop(BACKDROP_DARK_DIALOG_32_32)
@@ -486,6 +505,10 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
     end)
     tabs[i]:SetPoint("TOPLEFT", 16 + (i - 1) * 124, -14)
   end
+
+  local scan = Button("Scan", Scan)
+  scan:SetWidth(80)
+  scan:SetPoint("TOPRIGHT", -16, -14)
 
   local ranked, Draw = {}, nil
   local function Scroll(rows)
@@ -543,6 +566,7 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
         filters = filters:CalculateFiltersArray(),
         sorts = { { sortOrder = Enum.AuctionHouseSortOrder.Price, reverseSort = false } },
       })
+      panelSearch = true
     end)
     buttons[i] = entry
   end
@@ -565,11 +589,12 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
         Shade(entry.profit, gain and gain > 0)
       end
     end
-    if not here or not here.scanned then
-      status:SetText("Waiting for the first scan of this auction house")
+    if scanning then
+      status:SetText("Scanning, posting auctions waits until it finishes")
     else
-      status:SetText(string.format("%d-%d of %d items, prices from the scan %s%s", math.min(offset + 1, #ranked),
-        math.min(offset + ROWS, #ranked), #ranked, Age(time() - here.scanned),
+      status:SetText(string.format("%d-%d of %d items, %s%s", math.min(offset + 1, #ranked),
+        math.min(offset + ROWS, #ranked), #ranked,
+        here and here.scanned and "prices from the scan " .. Age(time() - here.scanned) or "searches only, press Scan",
         loading > 0 and string.format(", loading %d more", loading) or ""))
     end
   end
@@ -579,7 +604,7 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
     for i, tab in ipairs(tabs) do
       tab:SetButtonState(i == selected and "PUSHED" or "NORMAL", i == selected)
     end
-    ranked = here and here.scanned and Ranked(selected) or {}
+    ranked = here and Ranked(selected) or {}
     Draw()
   end
   repriced = function(prices)
