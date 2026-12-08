@@ -136,9 +136,8 @@ local function ItemSearched(itemKey)
   local best
   for i = 1, C_AuctionHouse.GetNumItemSearchResults(itemKey) do
     local info = C_AuctionHouse.GetItemSearchResultInfo(itemKey, i)
-    if info and info.buyoutAmount and info.quantity > 0 then
-      local unit = math.ceil(info.buyoutAmount / info.quantity)
-      if not best or unit < best then best = unit end
+    if info and info.buyoutAmount and info.quantity > 0 and (not best or info.buyoutAmount < best) then
+      best = info.buyoutAmount
     end
   end
   if best or C_AuctionHouse.HasFullItemSearchResults(itemKey) then
