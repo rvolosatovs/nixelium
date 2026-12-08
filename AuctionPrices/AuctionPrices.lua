@@ -212,8 +212,13 @@ end
 
 local function Line(tooltip, label, store, id, count)
   local price = store.prices[id]
-  tooltip:AddDoubleLine(label .. " |cff808080" .. Age(time() - store.scanned) .. "|r",
-    price and Money(price * count) or "|cff808080no listings|r", 1, 0.82, 0, 1, 1, 1)
+  local text = "|cff808080no listings|r"
+  if price and count > 1 then
+    text = string.format("%s (%s each)", Money(price * count), Money(price))
+  elseif price then
+    text = Money(price)
+  end
+  tooltip:AddDoubleLine(label .. " |cff808080" .. Age(time() - store.scanned) .. "|r", text, 1, 0.82, 0, 1, 1, 1)
 end
 
 local function Count(data)

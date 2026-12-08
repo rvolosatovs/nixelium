@@ -10,7 +10,8 @@ the auction house's side, so it works the same with a controller.
   prices are and when the next scan can run.
 - **Tooltips:** every item shows an `Auction` line with how long ago the last
   scan ran and the cheapest buyout it found for the hovered stack (per item
-  times the stack's size, like the sell price), `no listings` if it found
+  times the stack's size, like the sell price, with the per-item price in
+  parentheses for stacks of more than one), `no listings` if it found
   none, or a reminder to scan if no scan has run.
 - **Disenchanting:** green, blue and purple weapons and armor also show a
   `Disenchant` line: what disenchanting them yields on average, priced at the
