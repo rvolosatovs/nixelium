@@ -193,10 +193,18 @@ local function Age(seconds)
   return string.format("%d days ago", seconds / 86400)
 end
 
-local function Line(tooltip, label, store, id)
+local function Line(tooltip, label, store, id, count)
   local price = store.prices[id]
   tooltip:AddDoubleLine(label .. " |cff808080" .. Age(time() - store.scanned) .. "|r",
-    price and Money(price) or "|cff808080no listings|r", 1, 0.82, 0, 1, 1, 1)
+    price and Money(price * count) or "|cff808080no listings|r", 1, 0.82, 0, 1, 1, 1)
+end
+
+local function Count(data)
+  local guid = data.guid
+  if not guid or (issecretvalue and issecretvalue(guid)) then return 1 end
+  local location = C_Item.GetItemLocation(guid)
+  if not location or not location:IsValid() then return 1 end
+  return C_Item.GetStackCount(location)
 end
 
 local DISENCHANT = {
@@ -264,12 +272,13 @@ end
 TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, function(tooltip, data)
   local id = data and data.id
   if not db or not id or (issecretvalue and issecretvalue(id)) then return end
+  local count = Count(data)
   if db.scanned then
-    Line(tooltip, "Auction", db, id)
+    Line(tooltip, "Auction", db, id, count)
   else
     tooltip:AddDoubleLine("Auction", "|cff808080open the auction house to scan|r", 1, 0.82, 0)
   end
-  if neutral ~= db and neutral.scanned then Line(tooltip, "Neutral", neutral, id) end
+  if neutral ~= db and neutral.scanned then Line(tooltip, "Neutral", neutral, id, count) end
   if not db.scanned then return end
   local total, priced, missing = Disenchant(id)
   if not total then return end

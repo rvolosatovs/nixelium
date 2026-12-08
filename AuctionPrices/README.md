@@ -7,8 +7,9 @@ so it works the same with a controller.
   most once every 15 minutes (the game's limit). The chat says how many items
   were priced, or how old the prices are and when the next scan can run.
 - **Tooltips:** every item shows an `Auction` line with how long ago the last
-  scan ran and the cheapest buyout per item it found, `no listings` if it
-  found none, or a reminder to open the auction house if no scan has run.
+  scan ran and the cheapest buyout it found for the hovered stack (per item
+  times the stack's size, like the sell price), `no listings` if it found
+  none, or a reminder to open the auction house if no scan has run.
 - **Disenchanting:** green, blue and purple weapons and armor also show a
   `Disenchant` line: what disenchanting them yields on average, priced at the
   cheapest buyout of each dust, essence, shard and crystal. Results nobody is
