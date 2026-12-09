@@ -3,11 +3,12 @@
 Auction house prices for World of Warcraft: Forever, with its few buttons on
 the auction house's side, so it works the same with a controller.
 
-- **Scanning:** the `Scan` button in the deals panel starts a full scan of
-  the open auction house, at most once every 15 minutes (the game's limit).
-  The game holds back posting auctions until the scan finishes, so it never
-  starts on its own. The chat says how many items were priced, or how old the
-  prices are and when the next scan can run.
+- **Scanning:** opening an auction house starts a full scan of it, as does
+  the `Scan` button in the deals panel, at most once every 15 minutes (the
+  game's limit). The game holds back posting auctions until the scan
+  finishes, so `Scan when the auction house opens` in the addon's settings
+  turns the automatic scan off. The chat says when a scan starts, how many
+  items it priced, or how old the prices are and when the next scan can run.
 - **Tooltips:** every item shows an `Auction` line with how long ago the last
   scan ran and the cheapest buyout it found for the hovered stack (per item
   times the stack's size, like the sell price, with the per-item price in

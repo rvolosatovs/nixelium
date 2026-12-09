@@ -1,5 +1,3 @@
-local addonName = ...
-
 local REPLICATE_INTERVAL = 15 * 60
 
 local db, neutral, scanning, here
@@ -20,6 +18,10 @@ local function Info(itemID)
   if not name then return end
   items[itemID] = { name = name, quality = quality, level = level, texture = texture, vendor = vendor, class = class }
   return items[itemID]
+end
+
+local function Print(text, ...)
+  print("|cffffd100Auction Prices|r: " .. string.format(text, ...))
 end
 
 local function Money(copper)
@@ -69,7 +71,7 @@ local function Replicated()
   scanning.scanned = time()
   local items = 0
   for _ in pairs(prices) do items = items + 1 end
-  print(string.format("%s: priced %d items%s", addonName, items, scanning == neutral and " (neutral)" or ""))
+  Print("priced %d items%s", items, scanning == neutral and " (neutral)" or "")
   scanning = nil
   if refresh then refresh() end
   if redraw then redraw() end
@@ -101,19 +103,24 @@ end
 
 local function Scan()
   if not here then return end
+  if scanning then
+    Print("a scan is already running")
+    return
+  end
   local now = time()
   if now - replicated < REPLICATE_INTERVAL then
     local wait = math.ceil((replicated + REPLICATE_INTERVAL - now) / 60)
     if here.scanned then
-      print(string.format("%s: prices are %d min old, next scan in %d min", addonName,
-        math.floor((now - here.scanned) / 60), wait))
+      Print("prices are %d min old, next scan in %d min", math.floor((now - here.scanned) / 60), wait)
     else
-      print(string.format("%s: next scan in %d min", addonName, wait))
+      Print("next scan in %d min", wait)
     end
     return
   end
   replicated = now
   scanning = here
+  Print("scanning the auction house%s, posting auctions waits until it finishes",
+    here == neutral and " (neutral)" or "")
   if redraw then redraw() end
   frame:RegisterEvent("REPLICATE_ITEM_LIST_UPDATE")
   C_AuctionHouse.ReplicateItems()
@@ -172,6 +179,7 @@ frame:SetScript("OnEvent", function(_, event, ...)
     neutral = Store("Neutral")
   elseif event == "AUCTION_HOUSE_SHOW" then
     Opened()
+    if AuctionPricesDB.autoScan ~= false then Scan() end
   elseif event == "AUCTION_HOUSE_CLOSED" then
     if scanning then
       frame:UnregisterEvent("REPLICATE_ITEM_LIST_UPDATE")
@@ -481,6 +489,13 @@ local function Ranked(tab)
   end)
   return ranked
 end
+
+local category = Settings.RegisterVerticalLayoutCategory("Auction Prices")
+Settings.CreateCheckbox(category, Settings.RegisterProxySetting(category, "AUCTIONPRICES_AUTOSCAN", "boolean",
+  "Scan when the auction house opens", true,
+  function() return AuctionPricesDB.autoScan ~= false end,
+  function(value) AuctionPricesDB.autoScan = value end))
+Settings.RegisterAddOnCategory(category)
 
 hooksecurefunc(C_AuctionHouse, "SendBrowseQuery", function() panelSearch = false end)
 
