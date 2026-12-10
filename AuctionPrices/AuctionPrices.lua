@@ -406,7 +406,7 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
   end)
 
   hooksecurefunc(AuctionHouseTableCellItemDisplayMixin, "HandleItemNameTruncation", function(cell)
-    cell.Text:SetPoint("RIGHT", cell.ExtraInfo, "LEFT")
+    cell.Text:SetPoint("RIGHT", cell, "RIGHT", -2 * COLUMN, 0)
   end)
   hooksecurefunc(AuctionHouseTableCellItemDisplayMixin, "Populate", function(cell, rowData)
     local labels = columns[cell]
@@ -417,7 +417,6 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
       }
       labels.markup:SetPoint("RIGHT", -COLUMN, 0)
       labels.disenchant:SetPoint("RIGHT")
-      cell.ExtraInfo:SetPoint("RIGHT", -2 * COLUMN, 0)
       columns[cell] = labels
     end
     labels.markup:SetText("")
