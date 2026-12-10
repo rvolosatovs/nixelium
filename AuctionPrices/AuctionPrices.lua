@@ -560,7 +560,7 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
   panel:SetScript("OnMouseWheel", function(_, delta) Scroll(-3 * delta) end)
 
   local headers = {}
-  for i, text in ipairs({ "Item", "Price", "Profit" }) do
+  for i, text in ipairs({ "Item", "Price", "" }) do
     headers[i] = panel:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     headers[i]:SetText(text)
   end
@@ -640,7 +640,9 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
     if not panel:IsVisible() then return end
     for i, tab in ipairs(tabs) do
       tab:SetButtonState(i == selected and "PUSHED" or "NORMAL", i == selected)
+      if i == selected then tab:LockHighlight() else tab:UnlockHighlight() end
     end
+    headers[3]:SetText(selected == 1 and "Disenchant profit" or "Vendor profit")
     ranked = here and Ranked(selected) or {}
     Draw()
   end
