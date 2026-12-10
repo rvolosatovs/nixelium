@@ -240,11 +240,11 @@
         "rust-analyzer-src": "rust-analyzer-src"
       },
       "locked": {
-        "lastModified": 1796752607,
-        "narHash": "sha256-fsHtWGlzD4cx1wy2cyavo0f1/ZEitjp9VJBNIRedrRw=",
+        "lastModified": 1796847597,
+        "narHash": "sha256-sz/IVfFG4pbViSw7UQ07py1tynsW2caK4wpML25m3Uw=",
         "owner": "nix-community",
         "repo": "fenix",
-        "rev": "ede7beb86fc1342d2d268cff54ca39b382058e11",
+        "rev": "c7cbd0843bb781ce7dd246241b030e87b2331a54",
         "type": "github"
       },
       "original": {
@@ -262,11 +262,11 @@
         "rust-analyzer-src": "rust-analyzer-src_2"
       },
       "locked": {
-        "lastModified": 1796484281,
-        "narHash": "sha256-LkrxyGSBiEPMoyyZInspgR3rn3ERvQ/lyUzAog47bxw=",
+        "lastModified": 1796609779,
+        "narHash": "sha256-oyRqVb4WXNxSMTSL3dsuFyu0l5DXxHalHYDGZiFotaI=",
         "owner": "nix-community",
         "repo": "fenix",
-        "rev": "d15e3153dbda6a8522483f696395d68618ff45a9",
+        "rev": "c57518d5cda127bfc584a97a0e6f3dc40ca61953",
         "type": "github"
       },
       "original": {
@@ -330,11 +330,11 @@
       },
       "locked": {
         "dir": "pkgs/firefox-addons",
-        "lastModified": 1796788972,
-        "narHash": "sha256-1iytXllryyyrfn45WwFtAlEznsbh6Qx53br0viSC2H8=",
+        "lastModified": 1796875381,
+        "narHash": "sha256-w1g/M0gUSm2nHX/qw7r1YpD3B1zLLyMPtPOgoaQ4b24=",
         "owner": "rycee",
         "repo": "nur-expressions",
-        "rev": "1078dce9f0397341d558818aad5a4c931ce4ce93",
+        "rev": "f028aeaeaf6772febd56bd94579021c5f05aff85",
         "type": "gitlab"
       },
       "original": {
@@ -979,11 +979,11 @@
         "rust-overlay": "rust-overlay_3"
       },
       "locked": {
-        "lastModified": 1796788482,
-        "narHash": "sha256-CQndVpVbcXZSnsPaqVTuFao00uDekQFiKJJJXrAjFEM=",
+        "lastModified": 1796875284,
+        "narHash": "sha256-CLlkMNG7Vr+raRv7b5uGRHwzZiadyV/HllfLZH3lFkE=",
         "owner": "rvolosatovs",
         "repo": "nixify",
-        "rev": "f45fd455fc0e3a68f289b3b58cdc88726b71d23b",
+        "rev": "ccfc506b18713518e310479d0a93facf22a17b3d",
         "type": "github"
       },
       "original": {
@@ -1115,11 +1115,11 @@
         "nixpkgs": "nixpkgs_6"
       },
       "locked": {
-        "lastModified": 1796585350,
-        "narHash": "sha256-Dk0+iKrFuEIWe8OwbFun2M5pZ5+ddsqcqAa0bO6/alk=",
+        "lastModified": 1796859093,
+        "narHash": "sha256-51FTui4/k5GFl9Zg+sKkLd/wzJeqkpzS8jzzxhT1dms=",
         "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "14eac95b1e36fede3d2c7e4f4c659b2ceb5307c1",
+        "rev": "1a1580fdca23cb28a98e75784529a189542ab01e",
         "type": "github"
       },
       "original": {
@@ -1192,11 +1192,11 @@
     },
     "nixpkgs-nixos": {
       "locked": {
-        "lastModified": 1796497007,
-        "narHash": "sha256-OLXAYm7X3o5DT6GcQrD/RzZ5EzR1gPrAja/KVTvVoYI=",
+        "lastModified": 1796799557,
+        "narHash": "sha256-rrW2cA6jM5VYd2NOOsqf+MhcY+SbEPWKqzGN5HQ7pIY=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "3c1b4aef12b6d7161428c0a4caf721a9ebc69277",
+        "rev": "1a679097240bd2402722c2ee3340320ee9b770c5",
         "type": "github"
       },
       "original": {
@@ -1240,11 +1240,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1796459985,
-        "narHash": "sha256-AZFmkgxVzf8pAhn1IBXYyU2NJbHI5o0zg+6ptEIfHbA=",
+        "lastModified": 1796739320,
+        "narHash": "sha256-rBwpUr767wnbGsb/7X+EfDzkbY//HPduw1gSK2M5jGI=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "81aaf405385a4a2b475fa9983647adf5e057f87b",
+        "rev": "9215894a320ddc5c43b6bae70a5aee66b7fe061a",
         "type": "github"
       },
       "original": {
@@ -1286,11 +1286,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1796087880,
-        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+        "lastModified": 1796541329,
+        "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+        "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
         "type": "github"
       },
       "original": {
@@ -1447,11 +1447,11 @@
     "rust-analyzer-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796684114,
-        "narHash": "sha256-SDPoRNxnBrBw1m8s3IoezI5m59e18uidfJRKhe3UIOY=",
+        "lastModified": 1796728614,
+        "narHash": "sha256-1sQLwiHE30zhpflae209aeetcdlBctcoQmSvq60zVHU=",
         "owner": "rust-lang",
         "repo": "rust-analyzer",
-        "rev": "61fcfbf31ffa6a0ae7b9155c6ef9175ad32a0b29",
+        "rev": "c8e2fba1449f4b3435d914dfd54339d4c61a7d07",
         "type": "github"
       },
       "original": {
@@ -1464,11 +1464,11 @@
     "rust-analyzer-src_2": {
       "flake": false,
       "locked": {
-        "lastModified": 1796297203,
-        "narHash": "sha256-Ey/L3zgovrxMa62LMsJReikBRVKFs/ZNGDaZBaceQsM=",
+        "lastModified": 1796499972,
+        "narHash": "sha256-fNGYi66o5X8i9zzaIiTPjlUW5mekpgVaQsP/JjhEMxU=",
         "owner": "rust-lang",
         "repo": "rust-analyzer",
-        "rev": "8331f2ce9a3b914946c6ae16befe4d13b4c2cfc4",
+        "rev": "ab4c80c6aaef780c7f046b53bf5ecb54be4715ea",
         "type": "github"
       },
       "original": {
@@ -1570,11 +1570,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796466421,
-        "narHash": "sha256-INKS/ZtvjXLYYer6IiYuZWTOlThOO5mYU5YprZkA4jc=",
+        "lastModified": 1796551691,
+        "narHash": "sha256-6bXEjVZ9ZLtXiCQEyTBYIllCpCq3DokJT1bHLCYoWbw=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "3c1261f35bbe790053bfd44c4878ff968f70842e",
+        "rev": "3634862b2b099c01fad1fad1be7896458f22a279",
         "type": "github"
       },
       "original": {
@@ -1640,7 +1640,7 @@
     "spotify-darwin-aarch64": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-nXPP/TaNHHPVCsKAPkBw6jAmpG6J/XUn+GdibFrstY4=",
+        "narHash": "sha256-ZgrcSbFiuniCi+Pbm+F8McCBb9hCQuuVsYvotoPc+vU=",
         "type": "file",
         "url": "https://download.scdn.co/SpotifyARM64.dmg"
       },
