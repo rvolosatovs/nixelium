@@ -1,14 +1,13 @@
 local ids = {}
 local modules = {
   Expansions = { Era = 1, Tbc = 2, Wotlk = 3, Cata = 4, MoP = 5, Current = 1 },
-  ContentPhases = { activePhases = {} },
 }
 QuestieLoader = {
   CreateModule = function(_, name) modules[name] = modules[name] or {} return modules[name] end,
   ImportModule = function(_, name) modules[name] = modules[name] or {} return modules[name] end,
 }
 Questie = { IsForever = true, Debug = function() end }
-dofile(arg[1])
+for _, file in ipairs(arg) do dofile(file) end
 local hidden = {}
 for id, hide in pairs(modules.QuestieQuestBlacklist:Load()) do
   if hide then hidden[id] = true end
