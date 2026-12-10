@@ -2,7 +2,7 @@ local REPLICATE_INTERVAL = 15 * 60
 
 local db, neutral, scanning, here
 local replicated = 0
-local refresh, redraw, repriced, refill, timer, Loaded
+local refresh, redraw, repriced, refill, rename, timer, Loaded
 local requested, loading = {}, 0
 local panelSearch = false
 
@@ -193,6 +193,8 @@ frame:SetScript("OnEvent", function(_, event, ...)
   elseif event == "ITEM_DATA_LOAD_RESULT" then
     Loaded(...)
     if refill then refill(...) end
+  elseif event == "ITEM_KEY_ITEM_INFO_RECEIVED" then
+    if rename then rename(...) end
   elseif event == "AUCTION_HOUSE_BROWSE_RESULTS_UPDATED" or event == "AUCTION_HOUSE_BROWSE_RESULTS_ADDED" then
     Browsed()
   elseif event == "ITEM_SEARCH_RESULTS_UPDATED" then
@@ -207,6 +209,7 @@ frame:RegisterEvent("AUCTION_HOUSE_CLOSED")
 frame:RegisterEvent("MERCHANT_SHOW")
 frame:RegisterEvent("MERCHANT_UPDATE")
 frame:RegisterEvent("ITEM_DATA_LOAD_RESULT")
+frame:RegisterEvent("ITEM_KEY_ITEM_INFO_RECEIVED")
 frame:RegisterEvent("AUCTION_HOUSE_BROWSE_RESULTS_UPDATED")
 frame:RegisterEvent("AUCTION_HOUSE_BROWSE_RESULTS_ADDED")
 frame:RegisterEvent("ITEM_SEARCH_RESULTS_UPDATED")
@@ -405,7 +408,22 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_AuctionHouseUI", function()
     end
   end)
 
+  local function Name(cell)
+    local rowData = rows[cell]
+    if not rowData or not rowData.itemKey or (cell.Text:GetText() or "") ~= "" then return end
+    local info = C_AuctionHouse.GetItemKeyInfo(rowData.itemKey, cell.restrictQualityToFilter)
+    if not info then return end
+    cell.Text:SetText(AuctionHouseUtil.GetItemDisplayTextFromItemKey(rowData.itemKey, info, cell.hideItemLevel))
+    cell.Icon:SetTexture(info.iconFileID)
+    cell.Icon:Show()
+  end
+  rename = function(itemID)
+    for cell, rowData in pairs(rows) do
+      if rowData.itemKey and rowData.itemKey.itemID == itemID then Name(cell) end
+    end
+  end
   hooksecurefunc(AuctionHouseTableCellItemDisplayMixin, "HandleItemNameTruncation", function(cell)
+    Name(cell)
     cell.Text:SetPoint("RIGHT", cell, "RIGHT", -2 * COLUMN, 0)
   end)
   hooksecurefunc(AuctionHouseTableCellItemDisplayMixin, "Populate", function(cell, rowData)
