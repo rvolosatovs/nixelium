@@ -86,7 +86,7 @@
   inputs.nixvm.inputs.nixify.follows = "nixify";
   inputs.nixvm.url = "github:rvolosatovs/nixvm";
   inputs.questie.flake = false;
-  inputs.questie.url = "file+https://github.com/Questie/Questie/releases/download/bundle/v12.19.0%2Bv1.1.12/Questie-v12.19.0%2Bv1.1.12.zip";
+  inputs.questie.url = "file+https://github.com/Questie/Questie/releases/download/bundle/v12.19.1%2Bv1.1.13/Questie-v12.19.1%2Bv1.1.13.zip";
   inputs.slack-darwin-aarch64.flake = false;
   inputs.slack-darwin-aarch64.url = "file+https://slack.com/ssb/download-osx-silicon";
   inputs.sops-nix.inputs.nixpkgs.follows = "nixpkgs-unstable";
