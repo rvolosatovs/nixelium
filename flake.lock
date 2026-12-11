@@ -1391,13 +1391,13 @@
     "questie": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-j2G+VKVTBRY0OjLP6dxv+VjTLLg1njx4rIcl2x1lurA=",
+        "narHash": "sha256-vX+aU08eEEokzEWRc271X2+e9pcQxc6+WeN+qj0QLGw=",
         "type": "file",
-        "url": "https://github.com/Questie/Questie/releases/download/bundle/v12.19.0%2Bv1.1.12/Questie-v12.19.0%2Bv1.1.12.zip"
+        "url": "https://github.com/Questie/Questie/releases/download/bundle/v12.19.1%2Bv1.1.13/Questie-v12.19.1%2Bv1.1.13.zip"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/Questie/Questie/releases/download/bundle/v12.19.0%2Bv1.1.12/Questie-v12.19.0%2Bv1.1.12.zip"
+        "url": "https://github.com/Questie/Questie/releases/download/bundle/v12.19.1%2Bv1.1.13/Questie-v12.19.1%2Bv1.1.13.zip"
       }
     },
     "root": {
