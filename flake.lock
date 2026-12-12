@@ -550,13 +550,13 @@
     "improved-forever": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-ilqu+WpBlbw9wzJzgwUwyuo6o3bIauJWMNR1GZKqMdE=",
+        "narHash": "sha256-BwKdcjluNknrL6V0K8IXKeuvGXjo5+pi6VXFIeQBDdM=",
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Core-v0.21.2/ImprovedForever-0.21.2.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Core-v0.21.3/ImprovedForever-0.21.3.zip"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Core-v0.21.2/ImprovedForever-0.21.2.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Core-v0.21.3/ImprovedForever-0.21.3.zip"
       }
     },
     "improved-forever-auction": {
