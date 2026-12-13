@@ -63,7 +63,7 @@
   inputs.improved-forever-quest-tracker.flake = false;
   inputs.improved-forever-quest-tracker.url = "file+https://github.com/markgravity/ImprovedForever/releases/download/QuestTracker-v0.6.8/ImprovedForever_QuestTracker-0.6.8.zip";
   inputs.improved-forever-vibration.flake = false;
-  inputs.improved-forever-vibration.url = "file+https://github.com/markgravity/ImprovedForever/releases/download/Vibration-v0.7.0/ImprovedForever_Vibration-0.7.0.zip";
+  inputs.improved-forever-vibration.url = "file+https://github.com/markgravity/ImprovedForever/releases/download/Vibration-v0.7.1/ImprovedForever_Vibration-0.7.1.zip";
   inputs.improved-forever-wheel.flake = false;
   inputs.improved-forever-wheel.url = "file+https://github.com/markgravity/ImprovedForever/releases/download/Wheel-v0.13.3/ImprovedForever_Wheel-0.13.3.zip";
   inputs.improved-forever-wiki.flake = false;
@@ -86,7 +86,7 @@
   inputs.nixvm.inputs.nixify.follows = "nixify";
   inputs.nixvm.url = "github:rvolosatovs/nixvm";
   inputs.questie.flake = false;
-  inputs.questie.url = "file+https://github.com/Questie/Questie/releases/download/bundle/v12.19.1%2Bv1.1.13/Questie-v12.19.1%2Bv1.1.13.zip";
+  inputs.questie.url = "file+https://github.com/Questie/Questie/releases/download/bundle/v12.20.0%2Bv1.1.14/Questie-v12.20.0%2Bv1.1.14.zip";
   inputs.slack-darwin-aarch64.flake = false;
   inputs.slack-darwin-aarch64.url = "file+https://slack.com/ssb/download-osx-silicon";
   inputs.sops-nix.inputs.nixpkgs.follows = "nixpkgs-unstable";
