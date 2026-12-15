@@ -43,7 +43,7 @@
   inputs.improved-forever.flake = false;
   inputs.improved-forever.url = "file+https://github.com/markgravity/ImprovedForever/releases/download/Core-v0.21.3/ImprovedForever-0.21.3.zip";
   inputs.improved-forever-auction.flake = false;
-  inputs.improved-forever-auction.url = "file+https://github.com/markgravity/ImprovedForever/releases/download/Auction-v0.11.0/ImprovedForever_Auction-0.11.0.zip";
+  inputs.improved-forever-auction.url = "file+https://github.com/markgravity/ImprovedForever/releases/download/Auction-v0.12.0/ImprovedForever_Auction-0.12.0.zip";
   inputs.improved-forever-camp.flake = false;
   inputs.improved-forever-camp.url = "file+https://github.com/markgravity/ImprovedForever/releases/download/Camp-v0.2.1/ImprovedForever_Camp-0.2.1.zip";
   inputs.improved-forever-chat.flake = false;
@@ -55,7 +55,7 @@
   inputs.improved-forever-journal.flake = false;
   inputs.improved-forever-journal.url = "file+https://github.com/markgravity/ImprovedForever/releases/download/Journal-v0.1.0/ImprovedForever_Journal-0.1.0.zip";
   inputs.improved-forever-junk.flake = false;
-  inputs.improved-forever-junk.url = "file+https://github.com/markgravity/ImprovedForever/releases/download/Junk-v0.8.2/ImprovedForever_Junk-0.8.2.zip";
+  inputs.improved-forever-junk.url = "file+https://github.com/markgravity/ImprovedForever/releases/download/Junk-v0.9.0/ImprovedForever_Junk-0.9.0.zip";
   inputs.improved-forever-map.flake = false;
   inputs.improved-forever-map.url = "file+https://github.com/markgravity/ImprovedForever/releases/download/Map-v0.8.1/ImprovedForever_Map-0.8.1.zip";
   inputs.improved-forever-minimap.flake = false;

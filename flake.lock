@@ -562,13 +562,13 @@
     "improved-forever-auction": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-u6xy8VilkcZb4rE+PMC/LY2yZoJXgDQ2GOg8haXqfuk=",
+        "narHash": "sha256-D1+FxsqKGjSGS0gsUiAQ1/23jxUXaHADr3ia3AVosGk=",
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Auction-v0.11.0/ImprovedForever_Auction-0.11.0.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Auction-v0.12.0/ImprovedForever_Auction-0.12.0.zip"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Auction-v0.11.0/ImprovedForever_Auction-0.11.0.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Auction-v0.12.0/ImprovedForever_Auction-0.12.0.zip"
       }
     },
     "improved-forever-camp": {
@@ -634,13 +634,13 @@
     "improved-forever-junk": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-wRc+jPPU7zGEgMExtilsn2QUPOR2yEEEzmXTlU4onw4=",
+        "narHash": "sha256-aDBxCCfzzK3SJs9+001PtznBYHzur5BWzHeTgQRA3J4=",
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Junk-v0.8.2/ImprovedForever_Junk-0.8.2.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Junk-v0.9.0/ImprovedForever_Junk-0.9.0.zip"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Junk-v0.8.2/ImprovedForever_Junk-0.8.2.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Junk-v0.9.0/ImprovedForever_Junk-0.9.0.zip"
       }
     },
     "improved-forever-map": {
