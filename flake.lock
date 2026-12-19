@@ -550,13 +550,13 @@
     "improved-forever": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-BwKdcjluNknrL6V0K8IXKeuvGXjo5+pi6VXFIeQBDdM=",
+        "narHash": "sha256-nvv6oHV9Oq/1Q8YxCyzdklvz6+Sjy+Wy2tW5hABQQ+c=",
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Core-v0.21.3/ImprovedForever-0.21.3.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Core-v0.21.4/ImprovedForever-0.21.4.zip"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Core-v0.21.3/ImprovedForever-0.21.3.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Core-v0.21.4/ImprovedForever-0.21.4.zip"
       }
     },
     "improved-forever-auction": {
@@ -610,13 +610,13 @@
     "improved-forever-immersion": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-XRprfVA5uwlu2Yx4xNx9ZeSoKQbKqsRMeJbYSOXj/Rw=",
+        "narHash": "sha256-Wdt6z+WAJmb2Xu/0SAGK+A5QSxM1vaYzvXz/7kFrRSc=",
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Immersion-v0.16.0/ImprovedForever_Immersion-0.16.0.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Immersion-v0.16.1/ImprovedForever_Immersion-0.16.1.zip"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Immersion-v0.16.0/ImprovedForever_Immersion-0.16.0.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Immersion-v0.16.1/ImprovedForever_Immersion-0.16.1.zip"
       }
     },
     "improved-forever-journal": {
@@ -694,13 +694,13 @@
     "improved-forever-wheel": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-PWx2/SasqzMpA7kFu80lr1L8DTDhOISKnROmjohP5gQ=",
+        "narHash": "sha256-wK/1BXjHB07VyQuWYWNUbx7HJnBJjEDH80AYFbJKZlI=",
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Wheel-v0.13.3/ImprovedForever_Wheel-0.13.3.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Wheel-v0.13.4/ImprovedForever_Wheel-0.13.4.zip"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Wheel-v0.13.3/ImprovedForever_Wheel-0.13.3.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Wheel-v0.13.4/ImprovedForever_Wheel-0.13.4.zip"
       }
     },
     "improved-forever-wiki": {
