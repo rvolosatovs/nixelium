@@ -2,7 +2,7 @@
 ## Title: Quest Giver Map
 ## Notes: Quest givers you can pick a quest up from now, with the quests' levels, on the world map. Data from QuestieDB.
 ## IconAtlas: QuestNormal
-## Version: 0.2.0
+## Version: 0.1.0
 ## Dependencies: QuestieDB
 ## X-Curse-Required-Dependencies: questiedb
 ## SavedVariables: QuestGiverMapDB
