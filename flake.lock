@@ -550,25 +550,25 @@
     "improved-forever": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-nvv6oHV9Oq/1Q8YxCyzdklvz6+Sjy+Wy2tW5hABQQ+c=",
+        "narHash": "sha256-SF2eprTrG/NQS6fiMlRG6iFJiRXtxT6wKzF3cGiuIg8=",
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Core-v0.21.4/ImprovedForever-0.21.4.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Core-v0.21.6/ImprovedForever-0.21.6.zip"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Core-v0.21.4/ImprovedForever-0.21.4.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Core-v0.21.6/ImprovedForever-0.21.6.zip"
       }
     },
     "improved-forever-auction": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-D1+FxsqKGjSGS0gsUiAQ1/23jxUXaHADr3ia3AVosGk=",
+        "narHash": "sha256-jEXrdn+uB1aSBDK8cMkXl1ItmI/9pkLPPn8POoTWVvs=",
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Auction-v0.12.0/ImprovedForever_Auction-0.12.0.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Auction-v0.12.1/ImprovedForever_Auction-0.12.1.zip"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Auction-v0.12.0/ImprovedForever_Auction-0.12.0.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Auction-v0.12.1/ImprovedForever_Auction-0.12.1.zip"
       }
     },
     "improved-forever-camp": {
@@ -610,13 +610,13 @@
     "improved-forever-immersion": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-Wdt6z+WAJmb2Xu/0SAGK+A5QSxM1vaYzvXz/7kFrRSc=",
+        "narHash": "sha256-PjYrwvPknwBlbWRBb6MB/N//mn3z+CcPpPa5RlsQrIQ=",
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Immersion-v0.16.1/ImprovedForever_Immersion-0.16.1.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Immersion-v1.0.0/ImprovedForever_Immersion-1.0.0.zip"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Immersion-v0.16.1/ImprovedForever_Immersion-0.16.1.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Immersion-v1.0.0/ImprovedForever_Immersion-1.0.0.zip"
       }
     },
     "improved-forever-journal": {
@@ -646,25 +646,25 @@
     "improved-forever-map": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-LyDX/O69S+Mu9jFQFn12vpB6O2vyXTPyVjc6BIXL1Hs=",
+        "narHash": "sha256-y3xKOgHD5wIi+QiULqP0eSrN9rER/47laUyz3JbNqJY=",
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Map-v0.8.1/ImprovedForever_Map-0.8.1.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Map-v0.8.2/ImprovedForever_Map-0.8.2.zip"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Map-v0.8.1/ImprovedForever_Map-0.8.1.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Map-v0.8.2/ImprovedForever_Map-0.8.2.zip"
       }
     },
     "improved-forever-minimap": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-cfC4u3QcazBX6AAXpcMGEQ+c6coH8tMGdpkJUB2S9hU=",
+        "narHash": "sha256-RnWe7TMTV4ASvyrcPj3C2B7WIVydRmVgzhXwseM8Low=",
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Minimap-v0.7.1/ImprovedForever_Minimap-0.7.1.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Minimap-v0.7.2/ImprovedForever_Minimap-0.7.2.zip"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Minimap-v0.7.1/ImprovedForever_Minimap-0.7.1.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Minimap-v0.7.2/ImprovedForever_Minimap-0.7.2.zip"
       }
     },
     "improved-forever-quest-tracker": {
@@ -694,13 +694,13 @@
     "improved-forever-wheel": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-wK/1BXjHB07VyQuWYWNUbx7HJnBJjEDH80AYFbJKZlI=",
+        "narHash": "sha256-190jpt1pqPZu90ibYgTyvBa3xhjJx68TXdKTg0EgyEY=",
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Wheel-v0.13.4/ImprovedForever_Wheel-0.13.4.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Wheel-v0.13.7/ImprovedForever_Wheel-0.13.7.zip"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Wheel-v0.13.4/ImprovedForever_Wheel-0.13.4.zip"
+        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Wheel-v0.13.7/ImprovedForever_Wheel-0.13.7.zip"
       }
     },
     "improved-forever-wiki": {
