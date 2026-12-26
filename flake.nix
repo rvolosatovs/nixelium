@@ -28,6 +28,8 @@
     "cache.flakehub.com-3:hJuILl5sVK4iKm86JzgdXW12Y2Hwd5G07qKtHTOcDCM="
   ];
 
+  inputs.bopad.flake = false;
+  inputs.bopad.url = "file+https://mediafilez.forgecdn.net/files/10527/546/BoPad-0.5.0.zip";
   inputs.claude-code-nix.inputs.nixpkgs.follows = "nixpkgs-unstable";
   inputs.claude-code-nix.url = "github:sadjow/claude-code-nix";
   inputs.codex-cli-nix.inputs.flake-utils.follows = "flake-utils";

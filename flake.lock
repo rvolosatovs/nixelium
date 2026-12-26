@@ -49,6 +49,18 @@
         "type": "github"
       }
     },
+    "bopad": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-XUKstb7uAUV11m7/oDkgBEC8gYW89ikRhf4sWqIdKxY=",
+        "type": "file",
+        "url": "https://mediafilez.forgecdn.net/files/10527/546/BoPad-0.5.0.zip"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://mediafilez.forgecdn.net/files/10527/546/BoPad-0.5.0.zip"
+      }
+    },
     "claude-code-nix": {
       "inputs": {
         "nixpkgs": [
@@ -1436,6 +1448,7 @@
     },
     "root": {
       "inputs": {
+        "bopad": "bopad",
         "claude-code-nix": "claude-code-nix",
         "codex-cli-nix": "codex-cli-nix",
         "determinate": "determinate",

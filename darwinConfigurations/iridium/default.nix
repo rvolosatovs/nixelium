@@ -1,5 +1,6 @@
 {
   self,
+  bopad,
   flake-utils,
   improved-forever-auction,
   improved-forever-camp,
@@ -39,6 +40,7 @@ nix-darwin.lib.darwinSystem {
         nixelium.profile.dev.enable = true;
         nixelium.profile.laptop.enable = true;
         nixelium.wow.forever.addons = [
+          bopad
           pkgs.wow-forever-improved-forever
           improved-forever-auction
           improved-forever-camp
