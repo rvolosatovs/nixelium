@@ -59,6 +59,7 @@ nix-darwin.lib.darwinSystem {
           lueur
           questie
           pkgs.wow-forever-auction-prices
+          pkgs.wow-forever-auto-sell-junk
           pkgs.wow-forever-nameplate-class-icons
           pkgs.wow-forever-quest-giver-map
           pkgs.wow-forever-recipe-skill-levels
