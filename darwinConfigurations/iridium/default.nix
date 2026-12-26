@@ -15,6 +15,7 @@
   improved-forever-vibration,
   improved-forever-wheel,
   improved-forever-wiki,
+  lueur,
   nix-darwin,
   questie,
   ...
@@ -55,6 +56,7 @@ nix-darwin.lib.darwinSystem {
           improved-forever-vibration
           improved-forever-wheel
           improved-forever-wiki
+          lueur
           questie
           pkgs.wow-forever-auction-prices
           pkgs.wow-forever-nameplate-class-icons

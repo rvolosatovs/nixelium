@@ -767,6 +767,18 @@
         "type": "github"
       }
     },
+    "lueur": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-GEJHQq0Hj3acvnMMCywwVX3acgs+v4Jx9nzwyDpAF0s=",
+        "type": "file",
+        "url": "https://mediafilez.forgecdn.net/files/10084/248/Lueur-2.2.1.zip"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://mediafilez.forgecdn.net/files/10084/248/Lueur-2.2.1.zip"
+      }
+    },
     "macos-sdk": {
       "flake": false,
       "locked": {
@@ -1472,6 +1484,7 @@
         "improved-forever-wiki": "improved-forever-wiki",
         "ioquake3-mac-install": "ioquake3-mac-install",
         "lanzaboote": "lanzaboote",
+        "lueur": "lueur",
         "nix-darwin": "nix-darwin",
         "nix-flake-tests": "nix-flake-tests",
         "nixify": "nixify",
