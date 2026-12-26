@@ -1,0 +1,64 @@
+--- a/ImprovedForever/Actions.lua
++++ b/ImprovedForever/Actions.lua
+@@ -409,6 +409,39 @@
+ -- What a slot can take (the picker's lists): spells by spellbook tab,
+ -- usable items in the bags and equipped, macros, emotes
+ ---------------------------------------------------------------------------
++-- (the professions' tracking, Find Minerals...: not in the spellbook's tabs)
++local function AddTracking(entries)
++    local seen = {}
++    for _, e in ipairs(entries) do seen[e.name or ""] = true end
++    local header
++    for i = 1, C_Minimap.GetNumTrackingTypes() or 0 do
++        local info = C_Minimap.GetTrackingInfo(i)
++        if info and info.type == "spell" and info.spellID and not seen[info.name] then
++            seen[info.name] = true
++            if not header then
++                header = { header = "Tracking" }
++                entries[#entries + 1] = header
++            end
++            entries[#entries + 1] = { action = "spell:" .. info.spellID, name = info.name, icon = info.texture }
++        end
++    end
++end
++
++-- (the mounts collected, by the spell that summons each)
++local function AddMounts(entries)
++    local mounts = {}
++    for _, id in ipairs(C_MountJournal.GetMountIDs() or {}) do
++        local name, spellID, icon, _, _, _, _, _, _, hidden, collected = C_MountJournal.GetMountInfoByID(id)
++        if collected and not hidden then
++            mounts[#mounts + 1] = { action = "spell:" .. spellID, name = name, icon = icon }
++        end
++    end
++    if #mounts == 0 then return end
++    table.sort(mounts, function(a, b) return a.name < b.name end)
++    entries[#entries + 1] = { header = "Mounts" }
++    for _, mount in ipairs(mounts) do entries[#entries + 1] = mount end
++end
++
+ local function SpellEntries()
+     local entries, lastTab = {}, nil
+     for _, spell in ipairs(IF.GetSpellbookSpells()) do
+@@ -421,6 +454,8 @@
+                 ranks = #spell.ranks > 1 and spell.ranks or nil }
+         end
+     end
++    AddTracking(entries)
++    AddMounts(entries)
+     return entries
+ end
+ 
+--- a/ImprovedForever/Native.lua
++++ b/ImprovedForever/Native.lua
+@@ -236,6 +236,10 @@
+     local kind, id = GetActionInfo(storage)
+     if kind == "spell" then return "spell:" .. id end
+     if kind == "item" then return "item:" .. id end
++    if kind == "summonmount" then
++        local _, spellID = C_MountJournal.GetMountInfoByID(id)
++        return spellID and "spell:" .. spellID or nil
++    end
+     if kind == "macro" then
+         local name = GetMacroInfo(id)
+         if not name then return nil end

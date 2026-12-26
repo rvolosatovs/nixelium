@@ -17,6 +17,7 @@ import ../../wow-addons/nix/overlay.nix { inherit questie; } final prev
       ''
         unzip -q ${improved-forever}
         patch -p1 < ${./improved-forever-bank.patch}
+        patch -p1 < ${./improved-forever-tracking-mounts.patch}
         zip -qr $out ImprovedForever
       '';
 }
