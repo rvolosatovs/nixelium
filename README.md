@@ -7,6 +7,7 @@
 | [Nameplate Class Icons](NameplateClassIcons) | Class and talent spec icons above other players' nameplates.                                                                |
 | [Auction Prices](AuctionPrices)              | Auction prices on item tooltips, a recipe's reagent cost in the Professions window, and auctions' markup over vendor price. |
 | [Auto Sell Junk](AutoSellJunk)               | Sells your junk when you open a vendor, as its Sell All Junk button does.                                                   |
+| [Loot Roll Tooltip](LootRollTooltip)         | Keeps the selected item's tooltip up in the controller loot roll window.                                                    |
 
 ## Installing
 
@@ -23,6 +24,7 @@ nix build .#recipe-skill-levels
 nix build .#nameplate-class-icons
 nix build .#auction-prices
 nix build .#auto-sell-junk
+nix build .#loot-roll-tooltip
 ```
 
 Each zip holds one top-level directory, the addon folder. Some files are

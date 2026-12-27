@@ -30,6 +30,7 @@
         {
           auction-prices = pkgs.wow-forever-auction-prices;
           auto-sell-junk = pkgs.wow-forever-auto-sell-junk;
+          loot-roll-tooltip = pkgs.wow-forever-loot-roll-tooltip;
           nameplate-class-icons = pkgs.wow-forever-nameplate-class-icons;
           quest-giver-map = pkgs.wow-forever-quest-giver-map;
           recipe-skill-levels = pkgs.wow-forever-recipe-skill-levels;
