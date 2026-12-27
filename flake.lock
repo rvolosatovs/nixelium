@@ -621,18 +621,6 @@
         "url": "https://github.com/markgravity/ImprovedForever/releases/download/Fishing-v1.0.0/ImprovedForever_Fishing-1.0.0.zip"
       }
     },
-    "improved-forever-immersion": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-iRxlbyLIKLrW11Yg889cKVCz7HBst9pjOJyhiAx8P7w=",
-        "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Immersion-v1.0.2/ImprovedForever_Immersion-1.0.2.zip"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Immersion-v1.0.2/ImprovedForever_Immersion-1.0.2.zip"
-      }
-    },
     "improved-forever-journal": {
       "flake": false,
       "locked": {
@@ -1473,7 +1461,6 @@
         "improved-forever-camp": "improved-forever-camp",
         "improved-forever-chat": "improved-forever-chat",
         "improved-forever-fishing": "improved-forever-fishing",
-        "improved-forever-immersion": "improved-forever-immersion",
         "improved-forever-journal": "improved-forever-journal",
         "improved-forever-junk": "improved-forever-junk",
         "improved-forever-map": "improved-forever-map",

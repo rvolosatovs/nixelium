@@ -6,7 +6,6 @@
   improved-forever-camp,
   improved-forever-chat,
   improved-forever-fishing,
-  improved-forever-immersion,
   improved-forever-journal,
   improved-forever-junk,
   improved-forever-map,
@@ -47,7 +46,6 @@ nix-darwin.lib.darwinSystem {
           improved-forever-camp
           improved-forever-chat
           improved-forever-fishing
-          improved-forever-immersion
           improved-forever-journal
           improved-forever-junk
           improved-forever-map

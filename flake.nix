@@ -52,8 +52,6 @@
   inputs.improved-forever-chat.url = "file+https://github.com/markgravity/ImprovedForever/releases/download/Chat-v0.7.0/ImprovedForever_Chat-0.7.0.zip";
   inputs.improved-forever-fishing.flake = false;
   inputs.improved-forever-fishing.url = "file+https://github.com/markgravity/ImprovedForever/releases/download/Fishing-v1.0.0/ImprovedForever_Fishing-1.0.0.zip";
-  inputs.improved-forever-immersion.flake = false;
-  inputs.improved-forever-immersion.url = "file+https://github.com/markgravity/ImprovedForever/releases/download/Immersion-v1.0.2/ImprovedForever_Immersion-1.0.2.zip";
   inputs.improved-forever-journal.flake = false;
   inputs.improved-forever-journal.url = "file+https://github.com/markgravity/ImprovedForever/releases/download/Journal-v0.1.0/ImprovedForever_Journal-0.1.0.zip";
   inputs.improved-forever-junk.flake = false;
