@@ -16,7 +16,6 @@
   improved-forever-wiki,
   lueur,
   nix-darwin,
-  questie,
   ...
 }:
 with flake-utils.lib.system;
@@ -55,12 +54,12 @@ nix-darwin.lib.darwinSystem {
           improved-forever-wheel
           improved-forever-wiki
           lueur
-          questie
           pkgs.wow-forever-auction-prices
           pkgs.wow-forever-auto-sell-junk
           pkgs.wow-forever-loot-roll-tooltip
           pkgs.wow-forever-nameplate-class-icons
           pkgs.wow-forever-quest-giver-map
+          pkgs.wow-forever-questie-db
           pkgs.wow-forever-recipe-skill-levels
         ];
 

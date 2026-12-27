@@ -20,4 +20,17 @@ import ../../wow-addons/nix/overlay.nix { inherit questie; } final prev
         patch -p1 < ${./improved-forever-tracking-mounts.patch}
         zip -qr $out ImprovedForever
       '';
+
+  wow-forever-questie-db =
+    final.runCommand "QuestieDB.zip"
+      {
+        nativeBuildInputs = [
+          final.unzip
+          final.zip
+        ];
+      }
+      ''
+        unzip -q ${questie} 'QuestieDB/*'
+        zip -qr $out QuestieDB
+      '';
 }
