@@ -793,6 +793,18 @@
         "url": "https://github.com/roblabla/MacOSX-SDKs/releases/download/macosx14.0/MacOSX14.0.sdk.tar.xz"
       }
     },
+    "need": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-be2g5PbbHJod0MFIpNOSJ1ilBej/Ue+a3KtNaxLx/D0=",
+        "type": "file",
+        "url": "https://mediafilez.forgecdn.net/files/10210/69/Need-0.9.13.zip"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://mediafilez.forgecdn.net/files/10210/69/Need-0.9.13.zip"
+      }
+    },
     "nix": {
       "inputs": {
         "bdwgc": "bdwgc",
@@ -1496,6 +1508,7 @@
         "ioquake3-mac-install": "ioquake3-mac-install",
         "lanzaboote": "lanzaboote",
         "lueur": "lueur",
+        "need": "need",
         "nix-darwin": "nix-darwin",
         "nix-flake-tests": "nix-flake-tests",
         "nixify": "nixify",

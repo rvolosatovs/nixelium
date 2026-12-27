@@ -73,6 +73,8 @@
   inputs.lanzaboote.url = "github:nix-community/lanzaboote/v1.1.0";
   inputs.lueur.flake = false;
   inputs.lueur.url = "file+https://mediafilez.forgecdn.net/files/10084/248/Lueur-2.2.1.zip";
+  inputs.need.flake = false;
+  inputs.need.url = "file+https://mediafilez.forgecdn.net/files/10210/69/Need-0.9.13.zip";
   inputs.nix-darwin.inputs.nixpkgs.follows = "nixpkgs-darwin";
   inputs.nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
   inputs.nix-flake-tests.url = "github:antifuchs/nix-flake-tests";
