@@ -87,6 +87,8 @@
   inputs.nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
   inputs.nixvm.inputs.nixify.follows = "nixify";
   inputs.nixvm.url = "github:rvolosatovs/nixvm";
+  inputs.opcows-buff-reminder.flake = false;
+  inputs.opcows-buff-reminder.url = "file+https://mediafilez.forgecdn.net/files/10317/391/OpcowsBuffReminder-v2.23-forever.zip";
   inputs.pawn.flake = false;
   inputs.pawn.url = "file+https://github.com/VgerMods/Pawn/releases/download/Pawn-2.14.12/Pawn-2.14.12-Forever.zip";
   inputs.questie.flake = false;

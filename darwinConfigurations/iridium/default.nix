@@ -16,6 +16,7 @@
   improved-forever-wiki,
   lueur,
   nix-darwin,
+  opcows-buff-reminder,
   pawn,
   ...
 }:
@@ -55,6 +56,7 @@ nix-darwin.lib.darwinSystem {
           improved-forever-wheel
           improved-forever-wiki
           lueur
+          opcows-buff-reminder
           pawn
           pkgs.wow-forever-auction-prices
           pkgs.wow-forever-auto-sell-junk

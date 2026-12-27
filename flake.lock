@@ -1411,6 +1411,18 @@
         "type": "github"
       }
     },
+    "opcows-buff-reminder": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-3nd6NCf58DC7vyB9UOl2o73Cd7/GDtmOWWE2ARBNldI=",
+        "type": "file",
+        "url": "https://mediafilez.forgecdn.net/files/10317/391/OpcowsBuffReminder-v2.23-forever.zip"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://mediafilez.forgecdn.net/files/10317/391/OpcowsBuffReminder-v2.23-forever.zip"
+      }
+    },
     "pawn": {
       "flake": false,
       "locked": {
@@ -1493,6 +1505,7 @@
         "nixpkgs-nixos": "nixpkgs-nixos",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "nixvm": "nixvm",
+        "opcows-buff-reminder": "opcows-buff-reminder",
         "pawn": "pawn",
         "questie": "questie",
         "slack-darwin-aarch64": "slack-darwin-aarch64",
