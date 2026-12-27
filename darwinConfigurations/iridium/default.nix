@@ -16,6 +16,7 @@
   improved-forever-wiki,
   lueur,
   nix-darwin,
+  pawn,
   ...
 }:
 with flake-utils.lib.system;
@@ -54,6 +55,7 @@ nix-darwin.lib.darwinSystem {
           improved-forever-wheel
           improved-forever-wiki
           lueur
+          pawn
           pkgs.wow-forever-auction-prices
           pkgs.wow-forever-auto-sell-junk
           pkgs.wow-forever-loot-roll-tooltip

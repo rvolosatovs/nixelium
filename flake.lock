@@ -1411,6 +1411,18 @@
         "type": "github"
       }
     },
+    "pawn": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-Fr6RN/j/NAW9QXkT7MzgixLS237J7z3drEy+v+j636M=",
+        "type": "file",
+        "url": "https://github.com/VgerMods/Pawn/releases/download/Pawn-2.14.12/Pawn-2.14.12-Forever.zip"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/VgerMods/Pawn/releases/download/Pawn-2.14.12/Pawn-2.14.12-Forever.zip"
+      }
+    },
     "pre-commit": {
       "inputs": {
         "flake-compat": "flake-compat_2",
@@ -1481,6 +1493,7 @@
         "nixpkgs-nixos": "nixpkgs-nixos",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "nixvm": "nixvm",
+        "pawn": "pawn",
         "questie": "questie",
         "slack-darwin-aarch64": "slack-darwin-aarch64",
         "sops-nix": "sops-nix",

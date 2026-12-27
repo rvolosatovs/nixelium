@@ -87,6 +87,8 @@
   inputs.nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
   inputs.nixvm.inputs.nixify.follows = "nixify";
   inputs.nixvm.url = "github:rvolosatovs/nixvm";
+  inputs.pawn.flake = false;
+  inputs.pawn.url = "file+https://github.com/VgerMods/Pawn/releases/download/Pawn-2.14.12/Pawn-2.14.12-Forever.zip";
   inputs.questie.flake = false;
   inputs.questie.url = "file+https://github.com/Questie/Questie/releases/download/bundle/v12.23.0%2Bv1.1.18/Questie-v12.23.0%2Bv1.1.18.zip";
   inputs.slack-darwin-aarch64.flake = false;
