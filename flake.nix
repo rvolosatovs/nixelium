@@ -41,7 +41,7 @@
   inputs.home-manager.inputs.nixpkgs.follows = "nixpkgs-nixos";
   inputs.home-manager.url = "github:nix-community/home-manager/release-26.05";
   inputs.improved-forever.flake = false;
-  inputs.improved-forever.url = "file+https://github.com/markgravity/ImprovedForever/releases/download/Core-v1.0.0/ImprovedForever-1.0.0.zip";
+  inputs.improved-forever.url = "file+https://github.com/markgravity/ImprovedForever/releases/download/Core-v1.0.1/ImprovedForever-1.0.1.zip";
   inputs.improved-forever-auction.flake = false;
   inputs.improved-forever-auction.url = "file+https://github.com/markgravity/ImprovedForever/releases/download/Auction-v1.0.0/ImprovedForever_Auction-1.0.0.zip";
   inputs.improved-forever-camp.flake = false;
@@ -51,11 +51,11 @@
   inputs.improved-forever-fishing.flake = false;
   inputs.improved-forever-fishing.url = "file+https://github.com/markgravity/ImprovedForever/releases/download/Fishing-v1.0.0/ImprovedForever_Fishing-1.0.0.zip";
   inputs.improved-forever-immersion.flake = false;
-  inputs.improved-forever-immersion.url = "file+https://github.com/markgravity/ImprovedForever/releases/download/Immersion-v1.0.1/ImprovedForever_Immersion-1.0.1.zip";
+  inputs.improved-forever-immersion.url = "file+https://github.com/markgravity/ImprovedForever/releases/download/Immersion-v1.0.2/ImprovedForever_Immersion-1.0.2.zip";
   inputs.improved-forever-journal.flake = false;
   inputs.improved-forever-journal.url = "file+https://github.com/markgravity/ImprovedForever/releases/download/Journal-v0.1.0/ImprovedForever_Journal-0.1.0.zip";
   inputs.improved-forever-junk.flake = false;
-  inputs.improved-forever-junk.url = "file+https://github.com/markgravity/ImprovedForever/releases/download/Junk-v1.0.1/ImprovedForever_Junk-1.0.1.zip";
+  inputs.improved-forever-junk.url = "file+https://github.com/markgravity/ImprovedForever/releases/download/Junk-v1.0.2/ImprovedForever_Junk-1.0.2.zip";
   inputs.improved-forever-map.flake = false;
   inputs.improved-forever-map.url = "file+https://github.com/markgravity/ImprovedForever/releases/download/Map-v0.8.2/ImprovedForever_Map-0.8.2.zip";
   inputs.improved-forever-minimap.flake = false;
@@ -86,7 +86,7 @@
   inputs.nixvm.inputs.nixify.follows = "nixify";
   inputs.nixvm.url = "github:rvolosatovs/nixvm";
   inputs.questie.flake = false;
-  inputs.questie.url = "file+https://github.com/Questie/Questie/releases/download/bundle/v12.22.0%2Bv1.1.16/Questie-v12.22.0%2Bv1.1.16.zip";
+  inputs.questie.url = "file+https://github.com/Questie/Questie/releases/download/bundle/v12.23.0%2Bv1.1.18/Questie-v12.23.0%2Bv1.1.18.zip";
   inputs.slack-darwin-aarch64.flake = false;
   inputs.slack-darwin-aarch64.url = "file+https://slack.com/ssb/download-osx-silicon";
   inputs.sops-nix.inputs.nixpkgs.follows = "nixpkgs-unstable";
