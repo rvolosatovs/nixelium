@@ -1,5 +1,6 @@
 {
   self,
+  determinate,
   flake-utils,
   nixos-wsl,
   nixpkgs-nixos,
@@ -9,6 +10,7 @@ with flake-utils.lib.system;
 nixpkgs-nixos.lib.nixosSystem {
   system = x86_64-linux;
   modules = [
+    determinate.nixosModules.default
     nixos-wsl.nixosModules.default
     (
       {
@@ -18,11 +20,6 @@ nixpkgs-nixos.lib.nixosSystem {
       }:
       {
         networking.hostName = "wsl";
-
-        nix.settings.experimental-features = [
-          "flakes"
-          "nix-command"
-        ];
 
         nixpkgs.overlays = [ self.overlays.wow-forever ];
 
