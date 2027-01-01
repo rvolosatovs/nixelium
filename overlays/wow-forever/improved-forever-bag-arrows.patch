@@ -1,0 +1,10 @@
+--- a/ImprovedForever/Upgrades.lua
++++ b/ImprovedForever/Upgrades.lua
+@@ -438,7 +438,6 @@
+ end
+ 
+ IF.OnLogin(function()
+-    HookBags()
+     local f = CreateFrame("Frame")
+     for _, event in ipairs({ "BAG_UPDATE_DELAYED", "PLAYER_EQUIPMENT_CHANGED", "PLAYER_LEVEL_UP",
+         "GET_ITEM_INFO_RECEIVED", "SKILL_LINES_CHANGED", "CHARACTER_POINTS_CHANGED", "PLAYER_TALENT_UPDATE" }) do

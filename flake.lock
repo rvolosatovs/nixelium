@@ -573,30 +573,6 @@
         "url": "https://github.com/markgravity/ImprovedForever/releases/download/Core-v1.0.1/ImprovedForever-1.0.1.zip"
       }
     },
-    "improved-forever-auction": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-7YsEsGlb4uXyzPcjrx2gqZsVOWtwS+BcQW72w48qXKI=",
-        "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Auction-v1.0.0/ImprovedForever_Auction-1.0.0.zip"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Auction-v1.0.0/ImprovedForever_Auction-1.0.0.zip"
-      }
-    },
-    "improved-forever-camp": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-hZ9p/5BGh+7uhlgaXSnivn73TfXjvr3SBEyLq1hzks0=",
-        "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Camp-v0.2.1/ImprovedForever_Camp-0.2.1.zip"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Camp-v0.2.1/ImprovedForever_Camp-0.2.1.zip"
-      }
-    },
     "improved-forever-chat": {
       "flake": false,
       "locked": {
@@ -609,54 +585,6 @@
         "url": "https://github.com/markgravity/ImprovedForever/releases/download/Chat-v0.7.0/ImprovedForever_Chat-0.7.0.zip"
       }
     },
-    "improved-forever-fishing": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-xqde7bZgXK2QDKkwZX64yPWA78lLU1364/qwv0kRoiI=",
-        "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Fishing-v1.0.0/ImprovedForever_Fishing-1.0.0.zip"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Fishing-v1.0.0/ImprovedForever_Fishing-1.0.0.zip"
-      }
-    },
-    "improved-forever-journal": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-Wekos4Y0NvU86PxKXWiZaFOBIA/LBRjeBy9p/SI0lSc=",
-        "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Journal-v0.1.0/ImprovedForever_Journal-0.1.0.zip"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Journal-v0.1.0/ImprovedForever_Journal-0.1.0.zip"
-      }
-    },
-    "improved-forever-junk": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-DrQzBT90t8TRB7DkN8pn4s+n9D3vz+uB/FUxEiLAcUc=",
-        "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Junk-v1.0.2/ImprovedForever_Junk-1.0.2.zip"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Junk-v1.0.2/ImprovedForever_Junk-1.0.2.zip"
-      }
-    },
-    "improved-forever-map": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-y3xKOgHD5wIi+QiULqP0eSrN9rER/47laUyz3JbNqJY=",
-        "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Map-v0.8.2/ImprovedForever_Map-0.8.2.zip"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/Map-v0.8.2/ImprovedForever_Map-0.8.2.zip"
-      }
-    },
     "improved-forever-minimap": {
       "flake": false,
       "locked": {
@@ -667,18 +595,6 @@
       "original": {
         "type": "file",
         "url": "https://github.com/markgravity/ImprovedForever/releases/download/Minimap-v0.7.2/ImprovedForever_Minimap-0.7.2.zip"
-      }
-    },
-    "improved-forever-quest-tracker": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-lJ6EsMXSygkn6PUCiS8u6pl8FQ2obepi70uCGZ3cY/A=",
-        "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/QuestTracker-v1.0.2/ImprovedForever_QuestTracker-1.0.2.zip"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://github.com/markgravity/ImprovedForever/releases/download/QuestTracker-v1.0.2/ImprovedForever_QuestTracker-1.0.2.zip"
       }
     },
     "improved-forever-vibration": {
@@ -1493,15 +1409,8 @@
         "flake-utils": "flake-utils",
         "home-manager": "home-manager",
         "improved-forever": "improved-forever",
-        "improved-forever-auction": "improved-forever-auction",
-        "improved-forever-camp": "improved-forever-camp",
         "improved-forever-chat": "improved-forever-chat",
-        "improved-forever-fishing": "improved-forever-fishing",
-        "improved-forever-journal": "improved-forever-journal",
-        "improved-forever-junk": "improved-forever-junk",
-        "improved-forever-map": "improved-forever-map",
         "improved-forever-minimap": "improved-forever-minimap",
-        "improved-forever-quest-tracker": "improved-forever-quest-tracker",
         "improved-forever-vibration": "improved-forever-vibration",
         "improved-forever-wheel": "improved-forever-wheel",
         "improved-forever-wiki": "improved-forever-wiki",

@@ -1,15 +1,8 @@
 {
   bopad,
   improved-forever,
-  improved-forever-auction,
-  improved-forever-camp,
   improved-forever-chat,
-  improved-forever-fishing,
-  improved-forever-journal,
-  improved-forever-junk,
-  improved-forever-map,
   improved-forever-minimap,
-  improved-forever-quest-tracker,
   improved-forever-vibration,
   improved-forever-wheel,
   improved-forever-wiki,
@@ -33,6 +26,7 @@ import ../../wow-addons/nix/overlay.nix { inherit questie; } final prev
       }
       ''
         unzip -q ${improved-forever}
+        patch -p1 < ${./improved-forever-bag-arrows.patch}
         patch -p1 < ${./improved-forever-bank.patch}
         patch -p1 < ${./improved-forever-tracking-mounts.patch}
         zip -qr $out ImprovedForever
@@ -55,15 +49,8 @@ import ../../wow-addons/nix/overlay.nix { inherit questie; } final prev
     addons = [
       bopad
       final.wow-forever-improved-forever
-      improved-forever-auction
-      improved-forever-camp
       improved-forever-chat
-      improved-forever-fishing
-      improved-forever-journal
-      improved-forever-junk
-      improved-forever-map
       improved-forever-minimap
-      improved-forever-quest-tracker
       improved-forever-vibration
       improved-forever-wheel
       improved-forever-wiki
