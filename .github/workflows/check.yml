@@ -28,6 +28,7 @@ jobs:
           build: >-
             .#nixosConfigurations.cobalt.config.system.build.toplevel
             .#nixosConfigurations.osmium.config.system.build.toplevel
+            .#nixosConfigurations.wsl.config.system.build.toplevel
         - host: ubuntu-24.04-arm
           build: .#nixosConfigurations.aarch64-vm-nixvm.config.system.build.toplevel
     runs-on: ${{ matrix.platform.host }}

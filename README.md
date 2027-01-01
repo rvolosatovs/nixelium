@@ -10,6 +10,7 @@
 - `nixosConfigurations` contains all NixOS system definitions
     - `cobalt` - Lenovo x395
     - `osmium` - System76 Galago Pro (galp6)
+    - `wsl` - NixOS-WSL with World of Warcraft: Forever addons
 - `nixosModules` contains all NixOS modules
 - `overlays` contains nixpkgs overlays (e.g. tooling scripts)
     - `images` - install ISOs
@@ -31,7 +32,13 @@ containing `_forever_`:
 nix run github:rvolosatovs/nixelium#wow-forever-addons-install -- "<World of Warcraft folder>"
 ```
 
-On macOS, `nixelium.wow.forever.enable = true` does so on activation.
+On macOS, `nixelium.wow.forever.enable = true` does so on activation. On
+NixOS-WSL, the `wsl` host does so on activation and on every start:
+
+```sh
+sudo nixos-rebuild switch --flake github:rvolosatovs/nixelium#wsl
+journalctl -u wow-forever-addons
+```
 
 Close the game first. Addons installed by other means are left alone, unless
 they share a folder name, in which case they are moved to `AddOns.bak`.
