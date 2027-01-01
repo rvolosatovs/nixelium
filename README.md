@@ -24,22 +24,14 @@
 `overlays/wow-forever/default.nix` lists the addons. Every install prints the
 same fingerprint if, and only if, it installed the same files.
 
-- macOS: `nixelium.wow.forever.enable = true`
-- WSL, by default to `C:\Program Files (x86)\World of Warcraft`:
+Install them on any system with Nix, including WSL, by passing the folder
+containing `_forever_`:
 
-    ```sh
-    nix run github:rvolosatovs/nixelium#wow-forever-addons-install
-    nix run github:rvolosatovs/nixelium#wow-forever-addons-install -- "/mnt/d/World of Warcraft"
-    ```
+```sh
+nix run github:rvolosatovs/nixelium#wow-forever-addons-install -- "<World of Warcraft folder>"
+```
 
-- Windows without Nix: build `.#wow-forever-addons-windows` elsewhere, copy
-  `result/wow-forever-addons.zip` over, extract it and run in the extracted
-  folder:
-
-    ```powershell
-    powershell -ExecutionPolicy Bypass -File install.ps1
-    powershell -ExecutionPolicy Bypass -File install.ps1 -Wow "D:\World of Warcraft"
-    ```
+On macOS, `nixelium.wow.forever.enable = true` does so on activation.
 
 Close the game first. Addons installed by other means are left alone, unless
 they share a folder name, in which case they are moved to `AddOns.bak`.

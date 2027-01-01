@@ -14,13 +14,11 @@ writeShellApplication {
   ];
   text = ''
     src=${wow-forever-addons}
-    wow=''${1:-/mnt/c/Program Files (x86)/World of Warcraft}
-    if [ ! -d "$wow/_forever_" ]; then
-      echo "World of Warcraft: Forever not found in $wow" >&2
-      echo "usage: wow-forever-addons-install [World of Warcraft folder]" >&2
+    if [ $# -ne 1 ] || [ ! -d "$1/_forever_" ]; then
+      echo "usage: wow-forever-addons-install <World of Warcraft folder, containing _forever_>" >&2
       exit 1
     fi
-    interface=$wow/_forever_/Interface
+    interface=$1/_forever_/Interface
     addons=$interface/AddOns
     backup=$interface/AddOns.bak
 

@@ -82,6 +82,4 @@ import ../../wow-addons/nix/overlay.nix { inherit questie; } final prev
   };
 
   wow-forever-addons-install = final.callPackage ./install.nix { };
-
-  wow-forever-addons-windows = final.callPackage ./windows.nix { };
 }
