@@ -272,8 +272,8 @@ in
       + optionalString config.nixelium.wow.forever.enable ''
 
         if [ -d "/Applications/World of Warcraft/_forever_" ]; then
-          ${pkgs.wow-forever-addons-install}/bin/wow-forever-addons-install "/Applications/World of Warcraft"
-          chown -R ${username} "/Applications/World of Warcraft/_forever_/Interface"
+          sudo -u ${username} ${pkgs.wow-forever-addons-install}/bin/wow-forever-addons-install "/Applications/World of Warcraft" ||
+            echo "failed to install WoW Forever addons" >&2
         fi
       '';
 
