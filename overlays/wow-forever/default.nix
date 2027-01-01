@@ -1,5 +1,22 @@
 {
+  bopad,
   improved-forever,
+  improved-forever-auction,
+  improved-forever-camp,
+  improved-forever-chat,
+  improved-forever-fishing,
+  improved-forever-journal,
+  improved-forever-junk,
+  improved-forever-map,
+  improved-forever-minimap,
+  improved-forever-quest-tracker,
+  improved-forever-vibration,
+  improved-forever-wheel,
+  improved-forever-wiki,
+  lueur,
+  need,
+  opcows-buff-reminder,
+  pawn,
   questie,
   ...
 }:
@@ -33,4 +50,38 @@ import ../../wow-addons/nix/overlay.nix { inherit questie; } final prev
         unzip -q ${questie} 'QuestieDB/*'
         zip -qr $out QuestieDB
       '';
+
+  wow-forever-addons = final.callPackage ./addons.nix {
+    addons = [
+      bopad
+      final.wow-forever-improved-forever
+      improved-forever-auction
+      improved-forever-camp
+      improved-forever-chat
+      improved-forever-fishing
+      improved-forever-journal
+      improved-forever-junk
+      improved-forever-map
+      improved-forever-minimap
+      improved-forever-quest-tracker
+      improved-forever-vibration
+      improved-forever-wheel
+      improved-forever-wiki
+      lueur
+      need
+      opcows-buff-reminder
+      pawn
+      final.wow-forever-auction-prices
+      final.wow-forever-auto-sell-junk
+      final.wow-forever-loot-roll-tooltip
+      final.wow-forever-nameplate-class-icons
+      final.wow-forever-quest-giver-map
+      final.wow-forever-questie-db
+      final.wow-forever-recipe-skill-levels
+    ];
+  };
+
+  wow-forever-addons-install = final.callPackage ./install.nix { };
+
+  wow-forever-addons-windows = final.callPackage ./windows.nix { };
 }

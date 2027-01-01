@@ -40,26 +40,6 @@ let
   gopass = "${config.home-manager.users.${username}.programs.password-store.package}/bin/gopass";
   choose = "${pkgs.choose-gui}/bin/choose";
 
-  wowForeverAddons = pkgs.runCommand "wow-forever-addons" { } ''
-    mkdir $out
-    ${concatMapStringsSep "\n" (
-      zip:
-      let
-        addon = pkgs.runCommand "wow-forever-addon" { nativeBuildInputs = [ pkgs.unzip ]; } ''
-          unzip -q ${zip} -d $out
-          for dir in $out/*/; do
-            echo ${zip} > "$dir"/.nixelium
-          done
-        '';
-      in
-      ''
-        for dir in ${addon}/*/; do
-          ln -s "''${dir%/}" $out/
-        done
-      ''
-    ) config.nixelium.wow.forever.addons}
-  '';
-
   typeStdin = pkgs.writeShellScript "nixelium-type-stdin" ''
     NIXELIUM_PASS_TEXT=$(cat)
     export NIXELIUM_PASS_TEXT
@@ -77,11 +57,7 @@ in
   options.nixelium.profile.laptop.enable = mkEnableOption "laptop profile";
   options.nixelium.profile.vm.enable = mkEnableOption "VM profile";
   options.nixelium.system.isVirtual = mkEnableOption "system virtualization";
-  options.nixelium.wow.forever.addons = mkOption {
-    type = with types; listOf path;
-    default = [ ];
-    description = "Addon release zips to unpack into the World of Warcraft: Forever AddOns folder";
-  };
+  options.nixelium.wow.forever.enable = mkEnableOption "World of Warcraft: Forever addons";
 
   config = mkMerge [
     {
@@ -292,45 +268,12 @@ in
 
       system.activationScripts.postActivation.text = ''
         ${config.services.yabai.package}/bin/yabai --load-sa || true
+      ''
+      + optionalString config.nixelium.wow.forever.enable ''
 
         if [ -d "/Applications/World of Warcraft/_forever_" ]; then
-          interface="/Applications/World of Warcraft/_forever_/Interface"
-          addons="$interface/AddOns"
-          backup="$interface/AddOns.bak"
-          for dir in "$interface" "$addons"; do
-            if [ ! -d "$dir" ]; then
-              mkdir "$dir"
-              chown ${username} "$dir"
-            fi
-          done
-          find "$addons" -maxdepth 1 -type l -lname '/nix/store/*' -delete
-          for marker in "$addons"/*/.nixelium; do
-            [ -e "$marker" ] || continue
-            dir=$(dirname "$marker")
-            if ! cmp -s "$marker" "${wowForeverAddons}/$(basename "$dir")/.nixelium"; then
-              rm -rf "$dir"
-            fi
-          done
-          rm -rf "$addons"/.*.nixelium
-          for addon in ${wowForeverAddons}/*; do
-            [ -e "$addon" ] || continue
-            name=$(basename "$addon")
-            [ -e "$addons/$name/.nixelium" ] && continue
-            tmp="$addons/.$name.nixelium"
-            cp -RL "$addon" "$tmp"
-            chmod -R u+w "$tmp"
-            chown -R ${username} "$tmp"
-            if [ -e "$addons/$name" ] || [ -L "$addons/$name" ]; then
-              if [ ! -d "$backup" ]; then
-                mkdir "$backup"
-                chown ${username} "$backup"
-              fi
-              dest="$backup/$name.$(date +%Y%m%d%H%M%S)"
-              echo "moving existing WoW Forever addon $addons/$name to $dest" >&2
-              mv "$addons/$name" "$dest"
-            fi
-            mv "$tmp" "$addons/$name"
-          done
+          ${pkgs.wow-forever-addons-install}/bin/wow-forever-addons-install "/Applications/World of Warcraft"
+          chown -R ${username} "/Applications/World of Warcraft/_forever_/Interface"
         fi
       '';
 

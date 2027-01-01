@@ -172,6 +172,9 @@
               nix-flake-update-releases
               partition-osmium
               ssh-for-each
+              wow-forever-addons
+              wow-forever-addons-install
+              wow-forever-addons-windows
               ;
           };
       };

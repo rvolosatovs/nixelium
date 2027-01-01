@@ -18,3 +18,28 @@
     - `neovim` - `neovim` configuration
     - `quake3` - quake3e with HD textures and sounds
     - `scripts` - day-to-day scripts
+
+## World of Warcraft: Forever addons
+
+`overlays/wow-forever/default.nix` lists the addons. Every install prints the
+same fingerprint if, and only if, it installed the same files.
+
+- macOS: `nixelium.wow.forever.enable = true`
+- WSL, by default to `C:\Program Files (x86)\World of Warcraft`:
+
+    ```sh
+    nix run github:rvolosatovs/nixelium#wow-forever-addons-install
+    nix run github:rvolosatovs/nixelium#wow-forever-addons-install -- "/mnt/d/World of Warcraft"
+    ```
+
+- Windows without Nix: build `.#wow-forever-addons-windows` elsewhere, copy
+  `result/wow-forever-addons.zip` over, extract it and run in the extracted
+  folder:
+
+    ```powershell
+    powershell -ExecutionPolicy Bypass -File install.ps1
+    powershell -ExecutionPolicy Bypass -File install.ps1 -Wow "D:\World of Warcraft"
+    ```
+
+Close the game first. Addons installed by other means are left alone, unless
+they share a folder name, in which case they are moved to `AddOns.bak`.
