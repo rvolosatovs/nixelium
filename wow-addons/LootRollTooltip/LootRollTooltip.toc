@@ -1,0 +1,7 @@
+## Interface: 16001, 16002, 16003, 16100, 16101, 16200
+## Title: Loot Roll Tooltip
+## Notes: Keeps the selected item's tooltip up in the controller loot roll window.
+## IconTexture: Interface\Icons\INV_Misc_Dice_01
+## Version: 0.1.0
+
+LootRollTooltip.lua
