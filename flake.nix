@@ -70,6 +70,8 @@
   inputs.nixify.url = "github:rvolosatovs/nixify";
   inputs.nixlib.url = "github:nix-community/nixpkgs.lib";
   inputs.nixos-hardware.url = "github:NixOS/nixos-hardware";
+  inputs.nixos-wsl.inputs.nixpkgs.follows = "nixpkgs-nixos";
+  inputs.nixos-wsl.url = "github:nix-community/NixOS-WSL/release-26.05";
   inputs.nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
   inputs.nixpkgs-nixos.url = "github:NixOS/nixpkgs/nixos-26.05";
   inputs.nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";

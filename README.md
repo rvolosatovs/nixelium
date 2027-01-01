@@ -10,6 +10,7 @@
 - `nixosConfigurations` contains all NixOS system definitions
     - `cobalt` - Lenovo x395
     - `osmium` - System76 Galago Pro (galp6)
+    - `wsl` - NixOS-WSL
 - `nixosModules` contains all NixOS modules
 - `overlays` contains nixpkgs overlays (e.g. tooling scripts)
     - `images` - install ISOs

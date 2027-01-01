@@ -7,4 +7,5 @@ inputs: {
 
   cobalt = import ./cobalt inputs;
   osmium = import ./osmium inputs;
+  wsl = import ./wsl inputs;
 }
